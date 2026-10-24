@@ -1,0 +1,439 @@
+[
+  {
+    "id": "ds-skate-01",
+    "name": "DreamSkates Pro Junior Adjustable Inline Skates",
+    "slug": "dreamskates-pro-junior-adjustable-skates",
+    "category": "Inline Skates",
+    "price": 149,
+    "originalPrice": 189,
+    "rating": 4.9,
+    "reviewCount": 84,
+    "image": "/2.webp",
+    "badge": "Best Seller",
+    "inStock": true,
+    "stock": 35,
+    "description": "Our signature 4-size adjustable inline skate trusted by over 500+ academy students. Engineered with aerospace-grade CNC aluminum frames, smooth 82A high-rebound polyurethane wheels, and micro-ratchet buckles for rock-solid ankle stabilization.",
+    "features": [
+      "Expandable push-button sizing across 4 shoe sizes",
+      "Rigid polymer cuff for maximum zero-fear ankle support",
+      "CNC Aircraft Aluminum frame for precision stride response",
+      "ABEC-7 chrome bearings with silent rolling tolerance",
+      "Removable memory foam inner boot with breathable mesh"
+    ],
+    "sizes": [
+      "EU 28-31 (Small)",
+      "EU 32-35 (Medium)",
+      "EU 36-39 (Large)"
+    ],
+    "colors": [
+      "Neon Blue / Cyber Black",
+      "Electric Pink / Pearl White"
+    ],
+    "specs": {
+      "Frame": "CNC Extruded Aircraft Aluminum",
+      "Wheels": "72mm / 76mm 82A High-Rebound Urethane",
+      "Bearings": "ABEC-7 High-Precision Chrome",
+      "Closure": "Safety Lock Buckle + 45° Powerstrap + Lacing",
+      "Brake": "Removable TPR heel brake included"
+    }
+  },
+  {
+    "id": "ds-skate-02",
+    "name": "Veloce Carbon Freestyle & Slalom Pro Skates",
+    "slug": "veloce-carbon-freestyle-slalom-skates",
+    "category": "Inline Skates",
+    "price": 289,
+    "originalPrice": 349,
+    "rating": 5,
+    "reviewCount": 42,
+    "image": "/4.webp",
+    "badge": "Staff Pick",
+    "inStock": true,
+    "stock": 18,
+    "description": "Engineered for slalom trick carves, cone maneuvers, and urban street agility. Features a stiff carbon-composite composite lower shell for instant energy transfer and a rockered 4-wheel frame setup.",
+    "features": [
+      "Rigid carbon-glass composite responsive boot shell",
+      "Pre-rockered freestyle slalom frame geometry",
+      "Integrated shock absorber in heel cup",
+      "Premium micro-adjustable spider ratchet buckle",
+      "ILQ-9 Slalom Pro bearings for maximum rotation speed"
+    ],
+    "sizes": [
+      "EU 36",
+      "EU 37",
+      "EU 38",
+      "EU 39",
+      "EU 40",
+      "EU 41",
+      "EU 42",
+      "EU 43"
+    ],
+    "colors": [
+      "Stealth Black / Blue Chrome"
+    ],
+    "specs": {
+      "Shell": "Carbon-Glass Composite Stiff Matrix",
+      "Frame": "231mm / 243mm Rockered CNC 7000 Series",
+      "Wheels": "76mm-80mm 85A Slalom Compound",
+      "Bearings": "ILQ-9 TwinCam Pro",
+      "Weight": "1.32 kg per boot"
+    }
+  },
+  {
+    "id": "ds-skate-03",
+    "name": "AeroStride 3x110 Urban Speed Triskate",
+    "slug": "aerostride-3x110-urban-speed-triskate",
+    "category": "Inline Skates",
+    "price": 329,
+    "originalPrice": 399,
+    "rating": 4.8,
+    "reviewCount": 31,
+    "image": "/6.webp",
+    "badge": "Hot",
+    "inStock": true,
+    "stock": 12,
+    "description": "Command the East Coast Park connector pathways with 110mm big wheels. Effortless cruising speed, superior vibration dampening over rough tiles, and supreme stride efficiency for adults and fitness skaters.",
+    "features": [
+      "3-Wheel Triskate design for maximum top speed and agility",
+      "110mm 86A Super High Rebound (SHR) race wheels",
+      "Breathable MyFit heat-moldable dual-fit liner",
+      "Trinity low-center-of-gravity 3-point mounting system",
+      "Wicked ABEC-9 chrome steel bearings"
+    ],
+    "sizes": [
+      "EU 38-39",
+      "EU 40-41",
+      "EU 42-43",
+      "EU 44-45"
+    ],
+    "colors": [
+      "Matte Slate / Cyan Electric"
+    ],
+    "specs": {
+      "Frame": "Cast Aluminum 270mm Trinity Mount",
+      "Wheels": "3x110mm 86A High Speed Polyurethane",
+      "Bearings": "Wicked ABEC-9 Precision",
+      "Brake": "Optional height-adjustable brake compatible"
+    }
+  },
+  {
+    "id": "ds-skate-04",
+    "name": "DreamSkates Starter Glide Beginners Skate",
+    "slug": "dreamskates-starter-glide-beginners-skate",
+    "category": "Inline Skates",
+    "price": 119,
+    "originalPrice": 149,
+    "rating": 4.7,
+    "reviewCount": 67,
+    "image": "/8.webp",
+    "badge": "Sale",
+    "inStock": true,
+    "stock": 40,
+    "description": "The perfect starting pair for kids or adult first-timers. Soft boot comfort combined with reinforced lateral ankle support to ensure comfortable, blister-free beginner progression sessions.",
+    "features": [
+      "Padded anatomical mesh comfort boot",
+      "Reinforced composite frame absorbing road vibration",
+      "Controlled roll speed bearings for beginner safety",
+      "Built-in right-foot heel brake for predictable stopping"
+    ],
+    "sizes": [
+      "EU 30-33",
+      "EU 34-37",
+      "EU 38-41"
+    ],
+    "colors": [
+      "Royal Blue / Solar Yellow",
+      "Berry Pink / White"
+    ],
+    "specs": {
+      "Frame": "Durable Composite Monocoque",
+      "Wheels": "70mm / 72mm 80A Soft Grip",
+      "Bearings": "ABEC-5 Sealed Bearings",
+      "Brake": "TPR Rubber stopper installed"
+    }
+  },
+  {
+    "id": "ds-gear-01",
+    "name": "ArmorShield Certified Triple-Pad Set (Knee, Elbow, Wrist)",
+    "slug": "armorshield-certified-triple-pad-set",
+    "category": "Protective Gear",
+    "price": 49,
+    "originalPrice": 65,
+    "rating": 4.9,
+    "reviewCount": 118,
+    "image": "/10.webp",
+    "badge": "Best Seller",
+    "inStock": true,
+    "stock": 85,
+    "description": "Essential protection certified to EN 14120 standard. High-density curved PE caps disperse impact forces while dual elastic straps and sleeve-style neoprene socks prevent the pads from shifting during falls.",
+    "features": [
+      "Includes 2x Knee Guards, 2x Elbow Guards, 2x Splint Wrist Guards",
+      "Contoured palm splints preventing wrist hyperextension",
+      "Breathable perforated neoprene sleeve with dual strap locks",
+      "EVA foam multi-density interior cushioning layer"
+    ],
+    "sizes": [
+      "Kids Small (3-6 yrs)",
+      "Junior Medium (7-12 yrs)",
+      "Adult Large (13+ yrs)"
+    ],
+    "colors": [
+      "Carbon Black",
+      "Ocean Blue",
+      "Sakura Pink"
+    ],
+    "specs": {
+      "Certification": "CE EN 14120 Level 1 Skate Protection",
+      "Material": "Ballistic Nylon 600D + High Impact PE Caps",
+      "Fastening": "Dual wrap-around elastic hook-and-loop straps"
+    }
+  },
+  {
+    "id": "ds-gear-02",
+    "name": "AeroVent Pro Urban Skating Helmet",
+    "slug": "aerovent-pro-urban-skating-helmet",
+    "category": "Protective Gear",
+    "price": 59,
+    "originalPrice": 79,
+    "rating": 4.9,
+    "reviewCount": 73,
+    "image": "/12.webp",
+    "badge": "Staff Pick",
+    "inStock": true,
+    "stock": 50,
+    "description": "Dual-certified CPSC and EN 1078 skate helmet with in-mold EPS foam liner and durable ABS outer shell. 12 aerodynamic cooling channels keep skaters cool in Singapore's tropical climate.",
+    "features": [
+      "Rear dial-fit micro adjustment knob for snug 360° fit",
+      "Deep occipital coverage shielding the back of the head",
+      "12 oversized air vents with insect mesh in front ports",
+      "Magnetic fidlock quick-release chin buckle (pinch-free)",
+      "Reflective rear safety stickers for night skating"
+    ],
+    "sizes": [
+      "S (48-54cm)",
+      "M (54-58cm)",
+      "L (58-62cm)"
+    ],
+    "colors": [
+      "Matte Black",
+      "Cobalt Blue",
+      "Gloss White"
+    ],
+    "specs": {
+      "Certifications": "CE EN 1078 + CPSC Safety Standard",
+      "Shell": "High Density Injected ABS Shell",
+      "Liner": "Expanded Polystyrene (EPS) Shock Absorber",
+      "Weight": "385 grams"
+    }
+  },
+  {
+    "id": "ds-gear-03",
+    "name": "ImpactFlex Padded Crash Shorts",
+    "slug": "impactflex-padded-crash-shorts",
+    "category": "Protective Gear",
+    "price": 38,
+    "originalPrice": 48,
+    "rating": 4.8,
+    "reviewCount": 45,
+    "image": "/14.webp",
+    "badge": "New",
+    "inStock": true,
+    "stock": 25,
+    "description": "Ergonomically placed 15mm EVA padding protects the tailbone, hips, and thighs. Worn discreetly under pants or over leggings to give beginners total confidence on the rink.",
+    "features": [
+      "15mm high-resilience EVA pads on tailbone and hips",
+      "Breathable Lycra moisture-wicking stretch fabric",
+      "Elastic waistband with anti-slip silicone leg hems",
+      "Machine washable on gentle cycle"
+    ],
+    "sizes": [
+      "XS (Waist 20-23\")",
+      "S (Waist 24-27\")",
+      "M (Waist 28-32\")",
+      "L (Waist 33-37\")"
+    ],
+    "colors": [
+      "Stealth Black"
+    ],
+    "specs": {
+      "Padding": "15mm Segmented EVA Foam",
+      "Fabric": "85% Polyester / 15% Spandex",
+      "Protection": "Tailbone, Coccyx, Ischium, Outer Thigh"
+    }
+  },
+  {
+    "id": "ds-wheel-01",
+    "name": "GlowTrack LED Magnetic Light-Up Wheels (Pack of 4)",
+    "slug": "glowtrack-led-magnetic-light-up-wheels",
+    "category": "Wheels & Bearings",
+    "price": 42,
+    "originalPrice": 55,
+    "rating": 5,
+    "reviewCount": 94,
+    "image": "/16.webp",
+    "badge": "Hot",
+    "inStock": true,
+    "stock": 60,
+    "description": "Illuminate night skating sessions with kinetic-powered luminous LED wheels. No batteries needed — internal magnetic spacers generate bright multi-color lights as you roll.",
+    "features": [
+      "Zero batteries needed — powered by rolling kinetic dynamo",
+      "High quality 85A urethane compound for grip and outdoor longevity",
+      "Includes 4x magnetic floating generator core spacers",
+      "Vibrant multi-color LED illumination visible from 100+ meters"
+    ],
+    "sizes": [
+      "72mm / 85A",
+      "76mm / 85A",
+      "80mm / 85A"
+    ],
+    "colors": [
+      "Multi-Color RGB",
+      "Aqua Cyan Glow",
+      "Neon Violet"
+    ],
+    "specs": {
+      "Durometer": "85A High-Rebound Urethane",
+      "Generator": "Magnetic Core Kinetic Dynamo",
+      "Profile": "Round Bullet Slalom / Urban Profile",
+      "Pack": "4 Wheels + 4 Magnetic Spacers"
+    }
+  },
+  {
+    "id": "ds-wheel-02",
+    "name": "TwinCam ILQ-9 Slalom Pro Bearings (Set of 16)",
+    "slug": "twincam-ilq-9-slalom-pro-bearings",
+    "category": "Wheels & Bearings",
+    "price": 39,
+    "originalPrice": 49,
+    "rating": 4.9,
+    "reviewCount": 58,
+    "image": "/18.webp",
+    "badge": "Staff Pick",
+    "inStock": true,
+    "stock": 45,
+    "description": "Professional 608RS inline skate bearings engineered with 6 oversized chrome steel balls for lower friction, higher load capacity, and sustained high-speed rolling glide.",
+    "features": [
+      "6-ball design reduces frictional torque by 20%",
+      "Removable non-contact rubber shield for easy maintenance & cleaning",
+      "Pre-lubricated with Japanese high-speed synthetic synthetic racing oil",
+      "Packaged in airtight protective metal collector tin"
+    ],
+    "sizes": [
+      "Standard 608 (8mm Axle)"
+    ],
+    "colors": [
+      "Gold Chrome Shields"
+    ],
+    "specs": {
+      "Precision": "ILQ-9 Slalom Pro Rating",
+      "Balls": "6 High-Carbon Chrome Steel Balls",
+      "Shields": "Removable Rubber SCRS Shields",
+      "Quantity": "16 Bearings (Complete 8-Wheel Set)"
+    }
+  },
+  {
+    "id": "ds-acc-01",
+    "name": "DreamSkates Pro Tri-Carrier Skate Backpack",
+    "slug": "dreamskates-pro-tri-carrier-backpack",
+    "category": "Bags & Accessories",
+    "price": 68,
+    "originalPrice": 89,
+    "rating": 4.8,
+    "reviewCount": 39,
+    "image": "/20.webp",
+    "badge": "Best Seller",
+    "inStock": true,
+    "stock": 28,
+    "description": "The ultimate gear hauler for skaters. Dual exterior heavy-duty side straps hold your skates outside to keep interior clothes fresh, with specialized helmet pouch and water bottle pocket.",
+    "features": [
+      "External skate mount straps with buckle locks for sizes EU 28-46",
+      "Waterproof tarpaulin base protecting gear from wet park grass",
+      "Dedicated ventilated internal compartment for helmet and pads",
+      "Padded air-mesh shoulder harness with chest stabilizer strap"
+    ],
+    "sizes": [
+      "One Size (30L Capacity)"
+    ],
+    "colors": [
+      "Midnight Navy / Electric Blue",
+      "Stealth Charcoal"
+    ],
+    "specs": {
+      "Capacity": "30 Litres Heavy Duty",
+      "Fabric": "Water-Resistant 900D Oxford Fabric",
+      "Skate Carry": "External Dual-Side Tri-Strap System",
+      "Laptop Pocket": "Padded sleeve fits up to 15.6\" laptops"
+    }
+  },
+  {
+    "id": "ds-acc-02",
+    "name": "Slalom Wind-Proof Training Cones (Set of 20)",
+    "slug": "slalom-wind-proof-training-cones",
+    "category": "Bags & Accessories",
+    "price": 24,
+    "originalPrice": 32,
+    "rating": 4.9,
+    "reviewCount": 51,
+    "image": "/22.webp",
+    "badge": "Sale",
+    "inStock": true,
+    "stock": 65,
+    "description": "Essential equipment for slalom tricks, agility weaving, and precision brake training. Aerodynamic hole cut-outs prevent cones from blowing away in coastal winds at East Coast Park.",
+    "features": [
+      "Aerodynamic wind vents prevent blowing away",
+      "Flexible shatter-proof soft PE plastic won't crack when stepped on",
+      "Stackable design with included mesh drawstring carry bag",
+      "High visibility neon colors for daytime and night training"
+    ],
+    "sizes": [
+      "Set of 20 (Height 8cm)"
+    ],
+    "colors": [
+      "Assorted Neon (Orange, Yellow, Cyan, Pink)"
+    ],
+    "specs": {
+      "Material": "Flexible Shockproof Low-Density PE",
+      "Height": "7.8 cm / Base 7.5 cm",
+      "Set": "20 Cones + Breathable Mesh Carry Bag"
+    }
+  },
+  {
+    "id": "ds-apparel-01",
+    "name": "DreamSkates Official Academy Dry-Fit Jersey",
+    "slug": "dreamskates-official-academy-dry-fit-jersey",
+    "category": "Academy Apparel",
+    "price": 35,
+    "originalPrice": 45,
+    "rating": 4.9,
+    "reviewCount": 88,
+    "image": "/1.webp",
+    "badge": "Staff Pick",
+    "inStock": true,
+    "stock": 70,
+    "description": "The official student and coach jersey of DreamSkates Academy Singapore. Lightweight, 4-way stretch micro-mesh keeps skaters cool, dry, and looking sharp during weekend sessions.",
+    "features": [
+      "Quick-dry AeroCool micro-mesh fabric",
+      "Sublimated gradient DreamSkates logo that will never peel or crack",
+      "UPF 50+ sun protection for outdoor sessions",
+      "Athletic cut optimized for arm and torso skate stride mobility"
+    ],
+    "sizes": [
+      "Kids S (4-6 yrs)",
+      "Kids M (7-9 yrs)",
+      "Kids L (10-12 yrs)",
+      "Adult S",
+      "Adult M",
+      "Adult L",
+      "Adult XL"
+    ],
+    "colors": [
+      "Electric Blue / White Gradient",
+      "Deep Navy / Neon Cyan"
+    ],
+    "specs": {
+      "Fabric": "100% Breathable AeroCool Polyester",
+      "Protection": "UPF 50+ UV Sun Shield",
+      "Fit": "Performance Athletic Raglan Sleeve"
+    }
+  }
+]

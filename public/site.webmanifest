@@ -1,0 +1,14 @@
+{
+  "name": "DreamSkates Academy Singapore",
+  "short_name": "DreamSkates",
+  "icons": [
+    {
+      "src": "/dreamskate-logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#2563eb",
+  "background_color": "#06090e",
+  "display": "standalone"
+}

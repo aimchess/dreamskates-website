@@ -1,0 +1,67 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id            String   @id @default(cuid())
+  name          String
+  slug          String   @unique
+  category      String
+  price         Float
+  originalPrice Float?
+  rating        Float    @default(5.0)
+  reviewCount   Int      @default(1)
+  image         String
+  badge         String?
+  inStock       Boolean  @default(true)
+  stock         Int      @default(10)
+  description   String
+  features      String[]
+  sizes         String[]
+  colors        String[]
+  specs         Json?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Order {
+  id              String   @id @default(cuid())
+  customerName    String
+  email           String
+  phone           String
+  address         String
+  postalCode      String
+  unitNumber      String?
+  items           Json
+  subtotal        Float
+  shipping        Float
+  total           Float
+  status          String   @default("Pending")
+  paymentMethod   String   @default("stripe")
+  stripeSessionId String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Review {
+  id           String   @id @default(cuid())
+  platform     String   // "google" | "facebook"
+  name         String
+  avatar       String
+  badge        String
+  timeAgo      String
+  rating       Int?     @default(5)
+  location     String
+  text         String
+  helpfulCount Int?     @default(0)
+  reactions    String?
+  isFeatured   Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
