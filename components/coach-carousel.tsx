@@ -196,7 +196,7 @@ export default function CoachCarousel() {
         {/* Outer scrolling container with manual drag / scroll fallback */}
         <div 
           ref={scrollContainerRef}
-          className="overflow-x-auto no-scrollbar scroll-smooth py-3"
+          className="overflow-x-auto no-scrollbar scroll-smooth py-3 touch-pan-x"
           style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >
           {/* Animated Marquee Flex Track */}
@@ -215,10 +215,10 @@ export default function CoachCarousel() {
       </div>
 
       {/* Subtle Bottom Trust Bar */}
-      <div className="container mx-auto px-4 max-w-7xl mt-8 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4 text-xs font-semibold text-slate-500">
+      <div className="container mx-auto px-4 max-w-7xl mt-8 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 text-xs font-semibold text-slate-500">
         <div className="flex items-center gap-2">
           <ShieldCheck className="w-4 h-4 text-blue-600 shrink-0" />
-          <span>All coaches certified in CPR/First Aid & ICP Coaching Standards</span>
+          <span>All coaches certified in CPR/First Aid &amp; ICP Coaching Standards</span>
         </div>
         <button
           onClick={openDemoModal}

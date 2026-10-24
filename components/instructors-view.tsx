@@ -232,7 +232,7 @@ export default function InstructorsView({ bannerVariant = "instructors" }: Instr
 
           {/* Grand Founder Feature Card */}
           <div className="bg-white rounded-3xl lg:rounded-[2.5rem] shadow-xl border border-slate-200/80 overflow-hidden">
-            <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center p-6 sm:p-8 lg:p-12">
+            <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center p-5 sm:p-8 lg:p-12">
               
               {/* Founder Image (5 Columns) */}
               <div className="lg:col-span-5 relative">
@@ -320,10 +320,10 @@ export default function InstructorsView({ bannerVariant = "instructors" }: Instr
                 </div>
 
                 {/* Actions */}
-                <div className="pt-3 flex flex-wrap items-center gap-4">
+                <div className="pt-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
                   <button
                     onClick={openDemoModal}
-                    className="bg-gradient-to-r from-blue-600 via-sky-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white px-6 py-3 rounded-full text-xs sm:text-sm font-black uppercase tracking-wider shadow-lg shadow-blue-500/25 active:scale-95 transition-all cursor-pointer flex items-center gap-2"
+                    className="w-full sm:w-auto bg-gradient-to-r from-blue-600 via-sky-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white px-6 py-3 rounded-full text-xs sm:text-sm font-black uppercase tracking-wider shadow-lg shadow-blue-500/25 active:scale-95 transition-all cursor-pointer flex items-center justify-center gap-2"
                   >
                     <span>Book Trial Class</span>
                     <ArrowRight className="w-4 h-4" />
@@ -333,7 +333,7 @@ export default function InstructorsView({ bannerVariant = "instructors" }: Instr
                     href="https://sg.linkedin.com/in/viviensiow"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-slate-100 hover:bg-[#0077b5] text-slate-700 hover:text-white border border-slate-200 hover:border-[#0077b5] text-xs sm:text-sm font-bold tracking-wide transition-all group cursor-pointer shadow-xs"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-slate-100 hover:bg-[#0077b5] text-slate-700 hover:text-white border border-slate-200 hover:border-[#0077b5] text-xs sm:text-sm font-bold tracking-wide transition-all group cursor-pointer shadow-xs"
                   >
                     <svg className="w-4 h-4 fill-current group-hover:text-white text-[#0077b5] transition-colors" viewBox="0 0 24 24">
                       <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
@@ -380,11 +380,11 @@ export default function InstructorsView({ bannerVariant = "instructors" }: Instr
                   key={coach.id}
                   className="bg-white rounded-3xl sm:rounded-[2.5rem] shadow-xl border border-slate-200/80 overflow-hidden hover:border-blue-200 transition-all duration-300"
                 >
-                  <div className="grid lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center p-6 sm:p-8 lg:p-10">
+                  <div className="grid lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center p-5 sm:p-8 lg:p-10">
                     
                     {/* COACH IMAGE (4 or 5 Columns, alternating for rich rhythm on desktop) */}
                     <div className={`lg:col-span-5 ${isEven ? 'lg:order-2' : 'lg:order-1'}`}>
-                      <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden aspect-[4/5] max-h-[440px] bg-slate-900 shadow-xl border-4 border-slate-50 group">
+                      <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden aspect-[4/3] sm:aspect-[4/5] max-h-[440px] bg-slate-900 shadow-xl border-4 border-slate-50 group">
                         <Image
                           src={coach.image}
                           alt={coach.name}
@@ -509,7 +509,7 @@ export default function InstructorsView({ bannerVariant = "instructors" }: Instr
                       <div className="pt-2">
                         <button
                           onClick={openDemoModal}
-                          className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-full text-xs sm:text-sm font-black uppercase tracking-wider shadow-md shadow-blue-500/25 active:scale-95 transition-all cursor-pointer flex items-center gap-2"
+                          className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-full text-xs sm:text-sm font-black uppercase tracking-wider shadow-md shadow-blue-500/25 active:scale-95 transition-all cursor-pointer flex items-center justify-center gap-2"
                         >
                           <span>Book Session with {coach.name.split(' ')[1] || coach.name}</span>
                           <ArrowRight className="w-4 h-4" />

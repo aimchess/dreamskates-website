@@ -129,8 +129,8 @@ export default function BookDemoModal() {
   };
 
   return (
-    <div className="fixed inset-0 bg-slate-950/75 backdrop-blur-md flex items-center justify-center z-[1000] p-3 sm:p-5 overflow-y-auto">
-      <div className="bg-white rounded-[2rem] sm:rounded-[2.5rem] w-full max-w-2xl relative animate-in fade-in zoom-in-95 duration-300 shadow-2xl flex flex-col max-h-[92vh] overflow-hidden border border-slate-100 my-auto">
+    <div className="fixed inset-0 bg-slate-950/75 backdrop-blur-md flex items-center justify-center z-[1000] p-2.5 sm:p-5 overflow-y-auto">
+      <div className="bg-white rounded-[2rem] sm:rounded-[2.5rem] w-full max-w-2xl relative animate-in fade-in zoom-in-95 duration-300 shadow-2xl flex flex-col max-h-[92dvh] sm:max-h-[90vh] overflow-hidden border border-slate-100 my-auto">
         
         {/* Top Progress Accent Bar */}
         <div className="h-1.5 w-full bg-slate-100 shrink-0">
@@ -138,7 +138,7 @@ export default function BookDemoModal() {
         </div>
 
         {/* Modal Header */}
-        <div className="p-6 sm:p-8 pb-4 flex items-start justify-between shrink-0 border-b border-slate-100 bg-gradient-to-b from-slate-50/70 to-white">
+        <div className="p-4 sm:p-8 pb-3 sm:pb-4 flex items-start justify-between shrink-0 border-b border-slate-100 bg-gradient-to-b from-slate-50/70 to-white">
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 mb-2">
               <Sparkles size={13} className="text-blue-600 animate-pulse" />
@@ -168,7 +168,7 @@ export default function BookDemoModal() {
         </div>
 
         {/* Body Content */}
-        <div className="p-6 sm:p-8 pt-4 overflow-y-auto">
+        <div className="p-4 sm:p-8 pt-3 sm:pt-4 overflow-y-auto">
           {submitStatus === "success" ? (
             /* =============================================================
                SUCCESS CONFIRMATION SCREEN
@@ -488,7 +488,10 @@ export default function BookDemoModal() {
                     </>
                   ) : (
                     <>
-                      <span>Book Trial Class &amp; Add to Coach Schedule</span>
+                      <span>
+                        <span className="hidden sm:inline">Book Trial Class &amp; Add to Coach Schedule</span>
+                        <span className="sm:hidden">Book Trial Class Now</span>
+                      </span>
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </>
                   )}
@@ -516,10 +519,15 @@ export default function BookDemoModal() {
           border: 1.5px solid #e2e8f0;
           border-radius: 0.85rem;
           font-weight: 600;
-          font-size: 0.825rem;
+          font-size: 16px;
           color: #0f172a;
           outline: none;
           transition: all 0.2s ease;
+        }
+        @media (min-width: 640px) {
+          .modal-input {
+            font-size: 0.825rem;
+          }
         }
         .modal-input:focus {
           border-color: #2563eb;
@@ -529,7 +537,7 @@ export default function BookDemoModal() {
         .modal-input::placeholder {
           color: #94a3b8;
           font-weight: 500;
-          font-size: 0.8rem;
+          font-size: 0.85rem;
         }
       `}} />
     </div>

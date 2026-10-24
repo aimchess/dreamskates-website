@@ -161,7 +161,7 @@ export default function ShopPage() {
           </div>
 
           {/* Category Filter Pills */}
-          <div className="pt-2 border-t border-slate-100 flex items-center gap-2 overflow-x-auto pb-1 scrollbar-hide">
+          <div className="pt-2 border-t border-slate-100 flex items-center gap-2 overflow-x-auto pb-1 scrollbar-hide touch-pan-x">
             {CATEGORIES.map((cat) => {
               const isSelected = selectedCategory === cat;
               return (

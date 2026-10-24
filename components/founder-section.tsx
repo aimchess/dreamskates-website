@@ -165,10 +165,10 @@ export default function FounderSection() {
               </div>
 
               {/* Compact Action Buttons */}
-              <div className="pt-2 flex flex-wrap items-center gap-3">
+              <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                 <button
                   onClick={openDemoModal}
-                  className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-wider shadow-md shadow-blue-500/25 active:scale-95 transition-all cursor-pointer flex items-center gap-1.5"
+                  className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-wider shadow-md shadow-blue-500/25 active:scale-95 transition-all cursor-pointer flex items-center justify-center gap-1.5"
                 >
                   <span>Book Trial Class</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -178,7 +178,7 @@ export default function FounderSection() {
                   href="https://sg.linkedin.com/in/viviensiow"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-slate-100 hover:bg-[#0077b5] text-slate-700 hover:text-white border border-slate-200 hover:border-[#0077b5] text-xs font-bold transition-all group shadow-xs cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-slate-100 hover:bg-[#0077b5] text-slate-700 hover:text-white border border-slate-200 hover:border-[#0077b5] text-xs font-bold transition-all group shadow-xs cursor-pointer"
                   title="View Vivien Siow on LinkedIn"
                 >
                   <svg className="w-3.5 h-3.5 fill-current group-hover:text-white text-[#0077b5] transition-colors" viewBox="0 0 24 24">

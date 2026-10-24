@@ -89,12 +89,12 @@ export default function DemoBookingCTA() {
               </div>
 
               {/* Dual Action Buttons */}
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-2">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-2">
                 
                 {/* 1. Primary: Book Free Trial (Triggers Modal) */}
                 <button
                   onClick={openDemoModal}
-                  className="inline-flex items-center gap-2.5 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-black uppercase italic tracking-wider py-3 px-6 sm:px-7 rounded-2xl shadow-xl shadow-blue-600/35 active:scale-95 transition-all text-xs sm:text-sm cursor-pointer group"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-black uppercase italic tracking-wider py-3.5 sm:py-3 px-6 sm:px-7 rounded-2xl shadow-xl shadow-blue-600/35 active:scale-95 transition-all text-xs sm:text-sm cursor-pointer group"
                 >
                   <Calendar className="w-4 h-4" />
                   <span>Book Free Trial</span>
@@ -106,7 +106,7 @@ export default function DemoBookingCTA() {
                   href="https://wa.me/6584258329"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white font-black uppercase italic tracking-wider py-3 px-5 sm:px-6 rounded-2xl shadow-xl shadow-emerald-500/25 active:scale-95 transition-all text-xs sm:text-sm cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white font-black uppercase italic tracking-wider py-3.5 sm:py-3 px-5 sm:px-6 rounded-2xl shadow-xl shadow-emerald-500/25 active:scale-95 transition-all text-xs sm:text-sm cursor-pointer"
                 >
                   <MessageCircle className="w-4 h-4 fill-white" />
                   <span>WhatsApp Chat</span>

@@ -567,13 +567,13 @@ export default function FaqSection() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 shrink-0 w-full sm:w-auto">
               {/* WhatsApp Quick Chat Button */}
               <a
                 href="https://wa.me/6584258329"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white font-black text-xs py-2.5 px-4 rounded-xl shadow-md shadow-emerald-500/25 active:scale-95 transition-all cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white font-black text-xs py-2.5 px-4 rounded-xl shadow-md shadow-emerald-500/25 active:scale-95 transition-all cursor-pointer"
               >
                 <MessageCircle className="w-4 h-4 fill-white" />
                 <span>WhatsApp Us</span>
@@ -582,7 +582,7 @@ export default function FaqSection() {
               {/* Book Free Trial Button */}
               <button
                 onClick={openDemoModal}
-                className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-black text-xs py-2.5 px-4 rounded-xl shadow-md shadow-blue-600/30 active:scale-95 transition-all cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-black text-xs py-2.5 px-4 rounded-xl shadow-md shadow-blue-600/30 active:scale-95 transition-all cursor-pointer"
               >
                 <Calendar className="w-4 h-4" />
                 <span>Book Free Trial</span>

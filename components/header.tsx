@@ -241,7 +241,7 @@ const Header: React.FC = () => {
         className={`fixed inset-0 bg-white/98 backdrop-blur-2xl z-[150] transition-all duration-300 ease-in-out lg:hidden flex flex-col pointer-events-auto ${
           isMobileMenuOpen ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"
         }`}
-        style={{ height: '100vh' }}
+        style={{ height: '100dvh' }}
       >
         {/* Top bar inside mobile overlay */}
         <div className="flex items-center justify-between px-6 py-5 border-b border-slate-100">

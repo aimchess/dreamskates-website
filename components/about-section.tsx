@@ -152,12 +152,12 @@ export default function AboutSection() {
             </div>
 
             {/* 2. Headline with Highlight Capsule Pills */}
-            <h2 className="text-2xl sm:text-3xl lg:text-[34px] xl:text-[38px] font-black text-slate-900 tracking-tight leading-[1.22]">
+            <h2 className="text-2xl sm:text-3xl lg:text-[34px] xl:text-[38px] font-black text-slate-900 tracking-tight leading-[1.22] break-words">
               Master The Wheels With{" "}
               <span className="inline-block px-3 sm:px-3.5 py-0.5 rounded-2xl bg-blue-100 text-blue-900 border border-blue-200/80 text-[0.88em] align-middle shadow-2xs">
                 Fearless Balance
-              </span>
-              <br />
+              </span>{" "}
+              <br className="hidden sm:inline" />
               Join Singapore&apos;s{" "}
               <span className="inline-block px-3.5 sm:px-4 py-0.5 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 text-white text-[0.88em] align-middle shadow-md shadow-blue-500/20">
                 DreamSkates Academy

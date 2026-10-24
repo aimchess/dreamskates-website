@@ -269,7 +269,7 @@ export default function ProgramsSection() {
               </div>
 
               {/* Action Buttons */}
-              <div className="pt-3 border-t border-slate-200 flex items-center gap-2.5">
+              <div className="pt-3 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
                 <Link
                   href="/programs/level-1"
                   className="flex-1 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-xs uppercase tracking-wider text-center flex items-center justify-center gap-1.5 transition-colors shadow-xs"
@@ -279,7 +279,7 @@ export default function ProgramsSection() {
                 </Link>
                 <button
                   onClick={openDemoModal}
-                  className="py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
+                  className="py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer text-center"
                 >
                   Book Demo
                 </button>
@@ -357,7 +357,7 @@ export default function ProgramsSection() {
               </div>
 
               {/* Action Buttons */}
-              <div className="pt-3 border-t border-slate-200 flex items-center gap-2.5">
+              <div className="pt-3 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
                 <Link
                   href="/programs/level-2"
                   className="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-black text-xs uppercase tracking-wider text-center flex items-center justify-center gap-1.5 transition-colors shadow-xs"
@@ -367,7 +367,7 @@ export default function ProgramsSection() {
                 </Link>
                 <button
                   onClick={openDemoModal}
-                  className="py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
+                  className="py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer text-center"
                 >
                   Book Demo
                 </button>
@@ -404,19 +404,19 @@ export default function ProgramsSection() {
             </div>
 
             {/* Coach Contact Pill */}
-            <div className="flex items-center gap-3 bg-white p-3 rounded-xl border border-blue-200 shadow-xs shrink-0">
-              <div className="w-9 h-9 rounded-full bg-blue-600 text-white flex items-center justify-center font-black text-sm">
+            <div className="flex items-center gap-3 bg-white p-3 rounded-xl border border-blue-200 shadow-xs shrink-0 w-full sm:w-auto">
+              <div className="w-9 h-9 rounded-full bg-blue-600 text-white flex items-center justify-center font-black text-sm shrink-0">
                 <Phone className="w-4 h-4" />
               </div>
-              <div className="text-xs">
-                <span className="font-extrabold text-slate-900 block">Coach Viv / Coach Leo</span>
+              <div className="text-xs min-w-0">
+                <span className="font-extrabold text-slate-900 block truncate">Coach Viv / Coach Leo</span>
                 <a 
                   href="https://wa.me/6584258329?text=Hi%20Coach%20Viv%20and%20Leo!%20I'm%20inquiring%20about%20DreamSkates%20lessons%20at%20Jurong%20Lake%20Gardens."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-black text-blue-600 hover:underline flex items-center gap-1"
                 >
-                  <MessageCircle className="w-3 h-3 text-emerald-600" />
+                  <MessageCircle className="w-3 h-3 text-emerald-600 shrink-0" />
                   <span>8425 8329 (WhatsApp)</span>
                 </a>
               </div>

@@ -134,10 +134,10 @@ export default function HeroSection() {
             </div>
 
             {/* CTA Button Group: Electric Royal Blue Gradient + Dark Glass Button */}
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
               <button
                 onClick={openDemoModal}
-                className="group flex items-center justify-center gap-2.5 bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white px-8 sm:px-9 py-4 rounded-full font-black text-sm sm:text-base uppercase tracking-wider transition-all duration-300 shadow-xl shadow-blue-600/35 active:scale-95 cursor-pointer border border-cyan-400/30"
+                className="w-full sm:w-auto group flex items-center justify-center gap-2.5 bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white px-8 sm:px-9 py-4 rounded-full font-black text-sm sm:text-base uppercase tracking-wider transition-all duration-300 shadow-xl shadow-blue-600/35 active:scale-95 cursor-pointer border border-cyan-400/30"
               >
                 <Calendar className="w-4 h-4" />
                 <span>Book Your Class</span>
@@ -145,7 +145,7 @@ export default function HeroSection() {
 
               <Link
                 href="/#programs"
-                className="flex items-center justify-center gap-2 bg-slate-900/80 hover:bg-slate-800 text-white border border-blue-500/40 backdrop-blur-md px-7 py-4 rounded-full font-bold text-sm sm:text-base uppercase tracking-wider transition-all active:scale-95 text-center shadow-xs"
+                className="w-full sm:w-auto flex items-center justify-center gap-2 bg-slate-900/80 hover:bg-slate-800 text-white border border-blue-500/40 backdrop-blur-md px-7 py-4 rounded-full font-bold text-sm sm:text-base uppercase tracking-wider transition-all active:scale-95 text-center shadow-xs"
               >
                 <span>Explore Programs</span>
                 <ArrowRight className="w-4 h-4 text-cyan-400" />
@@ -153,9 +153,9 @@ export default function HeroSection() {
             </div>
 
             {/* Quick Stats Summary */}
-            <div className="grid grid-cols-3 gap-4 sm:gap-6 pt-3 border-t border-blue-900/40 max-w-lg">
+            <div className="grid grid-cols-3 gap-2.5 sm:gap-6 pt-3 border-t border-blue-900/40 max-w-lg">
               <div>
-                <div className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                <div className="text-xl sm:text-3xl font-black text-white tracking-tight">
                   500+
                 </div>
                 <div className="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider mt-0.5">
@@ -163,7 +163,7 @@ export default function HeroSection() {
                 </div>
               </div>
               <div>
-                <div className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                <div className="text-xl sm:text-3xl font-black text-white tracking-tight">
                   8+
                 </div>
                 <div className="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider mt-0.5">
@@ -171,7 +171,7 @@ export default function HeroSection() {
                 </div>
               </div>
               <div>
-                <div className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                <div className="text-xl sm:text-3xl font-black text-white tracking-tight">
                   100%
                 </div>
                 <div className="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider mt-0.5">

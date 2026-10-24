@@ -225,7 +225,7 @@ export function Footer() {
       {/* =========================================================================
           MAIN FOOTER CONTENT CONTAINER (4-COLUMN RESPONSIVE GRID)
           ========================================================================= */}
-      <div className="relative z-10 container mx-auto px-6 sm:px-8 lg:px-12 pt-4 sm:pt-6 pb-14 sm:pb-16 max-w-7xl">
+      <div className="relative z-10 container mx-auto px-4 sm:px-8 lg:px-12 pt-4 sm:pt-6 pb-14 sm:pb-16 max-w-7xl">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
           
           {/* -------------------------------------------------------------------
@@ -538,7 +538,7 @@ export function Footer() {
           </svg>
         </div>
 
-        <div className="container mx-auto px-6 sm:px-8 lg:px-12 py-5 max-w-7xl">
+        <div className="container mx-auto px-4 sm:px-8 lg:px-12 py-5 max-w-7xl">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             
             {/* Left: Twin-Wheel Carving Skid Trail + Copyright */}
@@ -554,20 +554,22 @@ export function Footer() {
             </div>
 
             {/* Right: Legal Links + Lime-Green WhatsApp Pill Button */}
-            <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
-              <Link href="/privacy" className="text-slate-400 hover:text-white transition-colors text-xs font-medium">
-                Privacy Policy
-              </Link>
-              <Link href="/terms" className="text-slate-400 hover:text-white transition-colors text-xs font-medium">
-                Terms of Use &amp; Rules
-              </Link>
+            <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-6 w-full sm:w-auto">
+              <div className="flex items-center gap-4">
+                <Link href="/privacy" className="text-slate-400 hover:text-white transition-colors text-xs font-medium">
+                  Privacy Policy
+                </Link>
+                <Link href="/terms" className="text-slate-400 hover:text-white transition-colors text-xs font-medium">
+                  Terms of Use &amp; Rules
+                </Link>
+              </div>
 
               {/* Lime-Green WhatsApp Pill Button (Exact match from reference) */}
               <a
                 href="https://wa.me/6584258329"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-[#94d82d] hover:bg-[#83c422] text-slate-950 font-black text-xs px-4 py-2 rounded-full shadow-lg shadow-lime-500/20 active:scale-95 transition-all cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#94d82d] hover:bg-[#83c422] text-slate-950 font-black text-xs px-4 py-2 rounded-full shadow-lg shadow-lime-500/20 active:scale-95 transition-all cursor-pointer"
               >
                 <MessageCircle className="w-4 h-4 fill-slate-950 text-slate-950" />
                 <span>Chat on WhatsApp</span>
