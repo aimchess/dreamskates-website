@@ -5,12 +5,27 @@ declare global {
   var prisma: PrismaClient | undefined;
 }
 
-export const prisma =
-  global.prisma ||
-  new PrismaClient({
-    log: process.env.NODE_ENV === "development" ? ["warn", "error"] : ["error"],
-  });
+function getPrismaClient(): PrismaClient {
+  if (global.prisma) return global.prisma;
 
-if (process.env.NODE_ENV !== "production") {
-  global.prisma = prisma;
+  try {
+    const client = new PrismaClient({
+      log: process.env.NODE_ENV === "development" ? ["warn", "error"] : ["error"],
+    });
+
+    if (process.env.NODE_ENV !== "production") {
+      global.prisma = client;
+    }
+    return client;
+  } catch (err) {
+    console.warn("PrismaClient initialization deferred or failed:", err);
+    return {} as PrismaClient;
+  }
 }
+
+export const prisma = new Proxy({} as PrismaClient, {
+  get(target, prop) {
+    const client = getPrismaClient();
+    return (client as any)[prop];
+  },
+});

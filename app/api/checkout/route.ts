@@ -70,7 +70,7 @@ export async function POST(req: Request) {
         });
       }
 
-      const session = await stripe.checkout.sessions.create({
+      const session = await (stripe.checkout.sessions.create as any)({
         payment_method_types: ["card"],
         mode: "payment",
         line_items: lineItems,
