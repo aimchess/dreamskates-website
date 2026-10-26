@@ -13,7 +13,8 @@ import {
   ArrowRight,
   MessageCircle,
   Sparkles,
-  ChevronRight
+  ChevronRight,
+  CreditCard
 } from "lucide-react";
 import { useDemoModal } from "@/context/DemoContext";
 
@@ -71,6 +72,7 @@ export default function BookDemoModal() {
     classDate: getNextSaturdayString(),
   });
 
+  const [paymentMode, setPaymentMode] = useState<"stripe" | "venue">("stripe");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
@@ -108,6 +110,53 @@ export default function BookDemoModal() {
 
       setBookingConfirmation(data.booking || formData);
       setWhatsappRedirectUrl(data.whatsappUrl || "");
+
+      // 2. If user chose Stripe checkout, initiate secure Stripe session for S$ 40
+      if (paymentMode === "stripe") {
+        try {
+          const checkoutRes = await fetch("/api/checkout", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              items: [
+                {
+                  id: "trial-1hr",
+                  productId: "trial-1hr",
+                  name: `1-Hour Trial Lesson - ${formData.centreName} (${formData.day} ${formData.time})`,
+                  price: 40,
+                  image: "/1.webp",
+                  quantity: 1,
+                  category: "Inline Skates",
+                },
+              ],
+              customer: {
+                name: formData.studentName || formData.parentName || "Student",
+                email: formData.email || "student@example.com",
+                phone: formData.phone,
+                address: `${formData.centreName} Hub`,
+                postalCode: "Singapore",
+                deliveryNotes: `1-Hour Trial Session: ${formData.classDate} at ${formData.time} with Coach ${formData.coachName}`,
+              },
+              subtotal: 40,
+              shipping: 0,
+              total: 40,
+            }),
+          });
+
+          const checkoutData = await checkoutRes.json();
+          if (checkoutData.url) {
+            window.location.href = checkoutData.url;
+            return;
+          } else if (checkoutData.orderId) {
+            window.location.href = `/shop/success?order_id=${checkoutData.orderId}&simulated=true`;
+            return;
+          }
+        } catch (checkoutErr) {
+          console.error("Stripe Checkout init error:", checkoutErr);
+          // Fall back to success screen if checkout fails to redirect
+        }
+      }
+
       setSubmitStatus("success");
 
     } catch (err: any) {
@@ -221,9 +270,17 @@ export default function BookDemoModal() {
                     <span className="text-slate-500 font-bold uppercase tracking-wider text-[10px] block">Session Time</span>
                     <span className="text-slate-900 font-bold flex items-center gap-1.5 mt-0.5">
                       <Clock className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                      {formData.time} (45 mins)
+                      {formData.time} (60 mins • 1 Hour)
                     </span>
                   </div>
+                </div>
+
+                <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-center justify-between text-xs text-emerald-900 font-bold mt-2">
+                  <div className="flex items-center gap-2">
+                    <CreditCard size={15} className="text-emerald-600" />
+                    <span>Trial Assessment Fee:</span>
+                  </div>
+                  <span className="text-sm font-black text-emerald-700">S$ 40 SGD</span>
                 </div>
 
                 <div className="bg-blue-50/70 border border-blue-200/80 rounded-xl p-3 flex items-center justify-between text-[11px] text-blue-800 font-bold mt-2">
@@ -236,10 +293,18 @@ export default function BookDemoModal() {
 
               {/* Action Buttons */}
               <div className="space-y-3 pt-2">
+                <a
+                  href="/quick-pay?item=trial-1hr"
+                  className="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-3.5 rounded-2xl transition-all shadow-md flex items-center justify-center gap-2 text-xs uppercase tracking-wider"
+                >
+                  <CreditCard size={15} />
+                  <span>Pay S$40 Trial Fee with Stripe Online</span>
+                </a>
+
                 <button
                   type="button"
                   onClick={handleOpenWhatsApp}
-                  className="w-full bg-[#25D366] hover:bg-[#20ba5a] text-white font-black py-4 rounded-2xl transition-all shadow-xl shadow-emerald-500/25 flex items-center justify-center gap-2.5 text-xs sm:text-sm uppercase italic tracking-wider cursor-pointer"
+                  className="w-full bg-[#25D366] hover:bg-[#20ba5a] text-white font-black py-3.5 rounded-2xl transition-all shadow-xl shadow-emerald-500/20 flex items-center justify-center gap-2.5 text-xs uppercase tracking-wider cursor-pointer"
                 >
                   <MessageCircle className="w-4 h-4 fill-white" />
                   <span>Open WhatsApp Confirmation</span>
@@ -248,7 +313,7 @@ export default function BookDemoModal() {
                 <button
                   type="button"
                   onClick={closeDemoModal}
-                  className="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3.5 rounded-2xl transition-all text-xs uppercase tracking-wider cursor-pointer"
+                  className="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 rounded-2xl transition-all text-xs uppercase tracking-wider cursor-pointer"
                 >
                   Done &amp; Close
                 </button>
@@ -474,6 +539,55 @@ export default function BookDemoModal() {
                 </div>
               )}
 
+              {/* Payment Mode Selection: 1hr for $40 */}
+              <div className="p-4 rounded-2xl bg-blue-50/70 border border-blue-200/80 space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-black uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
+                    <CreditCard size={14} className="text-blue-600" />
+                    Trial Session Fee: <span className="text-blue-700">S$ 40 (1 Hour)</span>
+                  </span>
+                  <span className="text-[10px] font-black uppercase text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
+                    Gear Loan Free
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                  <div
+                    onClick={() => setPaymentMode("stripe")}
+                    className={`p-3 rounded-xl border-2 text-left cursor-pointer transition-all ${
+                      paymentMode === "stripe"
+                        ? "border-blue-600 bg-white shadow-xs"
+                        : "border-slate-200 bg-white/60 hover:border-slate-300"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="font-bold text-xs text-slate-900">Pay S$40 via Stripe</span>
+                      <span className="w-2.5 h-2.5 rounded-full bg-blue-600 ring-2 ring-blue-100" />
+                    </div>
+                    <span className="text-[10px] text-slate-500 block mt-0.5">
+                      Credit/Debit Card, Apple Pay, Google Pay
+                    </span>
+                  </div>
+
+                  <div
+                    onClick={() => setPaymentMode("venue")}
+                    className={`p-3 rounded-xl border-2 text-left cursor-pointer transition-all ${
+                      paymentMode === "venue"
+                        ? "border-blue-600 bg-white shadow-xs"
+                        : "border-slate-200 bg-white/60 hover:border-slate-300"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="font-bold text-xs text-slate-900">Pay at Centre</span>
+                      <span className="w-2.5 h-2.5 rounded-full bg-slate-300" />
+                    </div>
+                    <span className="text-[10px] text-slate-500 block mt-0.5">
+                      PayNow or Cash on trial day
+                    </span>
+                  </div>
+                </div>
+              </div>
+
               {/* Submit CTA */}
               <div className="pt-2">
                 <button
@@ -484,13 +598,14 @@ export default function BookDemoModal() {
                   {isSubmitting ? (
                     <>
                       <Loader2 className="w-5 h-5 animate-spin" />
-                      <span>Posting to DreamSkates OS Platform...</span>
+                      <span>{paymentMode === "stripe" ? "Connecting to Stripe Checkout..." : "Posting to DreamSkates OS Platform..."}</span>
                     </>
                   ) : (
                     <>
                       <span>
-                        <span className="hidden sm:inline">Book Trial Class &amp; Add to Coach Schedule</span>
-                        <span className="sm:hidden">Book Trial Class Now</span>
+                        {paymentMode === "stripe"
+                          ? "Proceed to Stripe Checkout (S$ 40 SGD)"
+                          : "Book Trial Slot (Pay S$ 40 at Centre)"}
                       </span>
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </>

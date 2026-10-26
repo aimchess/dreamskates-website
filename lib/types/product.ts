@@ -39,6 +39,8 @@ export interface CartItem {
   category: ProductCategory;
 }
 
+export type OrderStatus = "Pending" | "Processing" | "Paid" | "Shipped" | "Delivered" | "Cancelled";
+
 export interface Order {
   id: string;
   customerName: string;
@@ -51,8 +53,10 @@ export interface Order {
   subtotal: number;
   shipping: number;
   total: number;
-  status: "Pending" | "Paid" | "Shipped" | "Delivered";
-  paymentMethod: "stripe" | "test";
+  status: OrderStatus;
+  paymentMethod: "stripe" | "test" | string;
   stripeSessionId?: string;
+  trackingNumber?: string;
   createdAt: string;
+  updatedAt?: string;
 }

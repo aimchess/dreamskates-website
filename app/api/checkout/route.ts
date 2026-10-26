@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { CartItem } from "@/lib/types/product";
+import { createOrder } from "@/lib/orders-store";
 
 export async function POST(req: Request) {
   try {
@@ -70,20 +71,44 @@ export async function POST(req: Request) {
         });
       }
 
+      const orderRef = `DS-ORD-${Math.floor(100000 + Math.random() * 900000)}`;
+
       const session = await (stripe.checkout.sessions.create as any)({
         payment_method_types: ["card"],
         mode: "payment",
         line_items: lineItems,
         customer_email: customer?.email || undefined,
-        client_reference_id: `DS-${Date.now()}`,
+        client_reference_id: orderRef,
         metadata: {
           customerName: customer?.name || "",
           customerPhone: customer?.phone || "",
           shippingAddress: `${customer?.address || ""} ${customer?.unitNumber || ""}, Singapore ${customer?.postalCode || ""}`,
         },
-        success_url: `${appUrl}/shop/success?session_id={CHECKOUT_SESSION_ID}&order_id=DS-${Date.now()}`,
+        success_url: `${appUrl}/shop/success?session_id={CHECKOUT_SESSION_ID}&order_id=${orderRef}`,
         cancel_url: `${appUrl}/checkout?canceled=true`,
       });
+
+      // Persist order in database/orders store
+      try {
+        await createOrder({
+          id: orderRef,
+          customerName: customer?.name || "Customer",
+          email: customer?.email || "",
+          phone: customer?.phone || "",
+          address: customer?.address || "",
+          postalCode: customer?.postalCode || "",
+          unitNumber: customer?.unitNumber || "",
+          items,
+          subtotal,
+          shipping,
+          total,
+          status: "Pending",
+          paymentMethod: "stripe",
+          stripeSessionId: session.id,
+        });
+      } catch (saveErr) {
+        console.error("Failed to save order to store during Stripe checkout:", saveErr);
+      }
 
       return NextResponse.json({
         url: session.url,
@@ -94,6 +119,26 @@ export async function POST(req: Request) {
 
     // SIMULATED STRIPE TEST MODE (When secret key is not configured)
     const simulatedOrderId = `DS-ORD-${Math.floor(100000 + Math.random() * 900000)}`;
+
+    try {
+      await createOrder({
+        id: simulatedOrderId,
+        customerName: customer?.name || "Customer",
+        email: customer?.email || "",
+        phone: customer?.phone || "",
+        address: customer?.address || "",
+        postalCode: customer?.postalCode || "",
+        unitNumber: customer?.unitNumber || "",
+        items,
+        subtotal,
+        shipping,
+        total,
+        status: "Paid",
+        paymentMethod: "test",
+      });
+    } catch (saveErr) {
+      console.error("Failed to save simulated order:", saveErr);
+    }
     
     return NextResponse.json({
       url: `${appUrl}/shop/success?order_id=${simulatedOrderId}&simulated=true`,

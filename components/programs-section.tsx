@@ -56,21 +56,21 @@ export default function ProgramsSection() {
 
   const lessonFormats = [
     {
-      title: "Trial Class",
-      duration: "45 min",
-      lessons: "1 Trial Session",
+      title: "1-Hour Trial Lesson",
+      duration: "60 min (1 Hour)",
+      lessons: "1 Trial Session (S$ 40)",
       coachRatio: "Assessment & Intro",
-      badge: "First-Timers",
-      badgeColor: "bg-amber-100 text-amber-800",
-      description: "All skates and protective equipment provided. Perfect for trying out inline skating before committing.",
+      badge: "S$40 • Gear Included",
+      badgeColor: "bg-emerald-100 text-emerald-800",
+      description: "Full 1-hour assessment on safe park surfaces with all pro skates and safety equipment provided. Pay online easily via Stripe.",
       features: [
-        "All skates & safety gear provided",
+        "Full 1-Hour (60 min) session for S$ 40",
+        "All skates & 6-piece safety gear provided",
         "Confidence & balance assessment",
-        "Gentle introduction on safe mats",
         "Coach feedback for Level 1 or 2 placement"
       ],
       isPopular: true,
-      ctaText: "Book Trial Class",
+      ctaText: "Book Trial ($40)",
       action: "trial"
     },
     {
@@ -399,7 +399,7 @@ export default function ProgramsSection() {
                 Lesson Formats: <span className="text-blue-600">Private &amp; Group Options</span>
               </h3>
               <p className="text-xs text-slate-600 font-medium">
-                Duration of each Private / Group Lesson is <strong>60 min</strong> (Trial: <strong>45 min</strong>). All skates &amp; safety gear provided!
+                Duration of each Private / Group Lesson and Trial is <strong>60 min (1 Hour for S$ 40)</strong>. All skates &amp; safety gear provided!
               </p>
             </div>
 

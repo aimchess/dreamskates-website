@@ -1,329 +1,712 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { motion } from "framer-motion"
-import { CreditCard, Smartphone, Wallet, Shield, Clock, CheckCircle, AlertCircle } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Separator } from "@/components/ui/separator"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
-import { Calendar } from "@/components/ui/calendar"
-import { format } from "date-fns"
+import React, { useState, useEffect, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
+import { motion } from "framer-motion";
+import { 
+  CreditCard, 
+  Smartphone, 
+  Shield, 
+  Clock, 
+  CheckCircle, 
+  AlertCircle, 
+  Sparkles, 
+  MessageCircle, 
+  ShoppingBag, 
+  GraduationCap, 
+  ChevronRight,
+  MapPin,
+  ExternalLink,
+  PackageCheck
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Separator } from "@/components/ui/separator";
 
-const paymentMethods = [
+interface PaymentItem {
+  id: string;
+  name: string;
+  category: "Trial" | "Lessons" | "Merchandise";
+  price: number;
+  duration?: string;
+  description: string;
+  badge?: string;
+}
+
+const PAYMENT_ITEMS: PaymentItem[] = [
+  // 1. TRIALS
   {
-    id: "paynow",
-    name: "PayNow / SGQR",
-    icon: Smartphone,
-    description: "Instant transfer via Singapore UEN: 53497280B",
-    fees: "No additional fees",
+    id: "trial-1hr",
+    name: "1-Hour Trial Lesson (Assessment & Gear Included)",
+    category: "Trial",
+    price: 40,
+    duration: "60 mins (1 Hour)",
+    description: "Full 1-hour trial assessment on safe outdoor park surfaces. Includes certified skates & full 6-piece safety pad rental.",
+    badge: "Popular • S$ 40",
+  },
+  
+  // 2. LESSONS & COURSES
+  {
+    id: "beginner-foundation",
+    name: "Beginner Skate Foundation (4 Classes / Month)",
+    category: "Lessons",
+    price: 180,
+    duration: "4 x 60 min sessions",
+    description: "Level 1 fundamental curriculum: safe falling, stride glides, heel brakes, and turning confidence.",
+    badge: "Level 1",
   },
   {
-    id: "card",
-    name: "Credit/Debit Card",
-    icon: CreditCard,
-    description: "Pay securely with Visa, Mastercard, or Amex",
-    fees: "No additional fees",
+    id: "intermediate-control",
+    name: "Intermediate Maneuver & Slalom (4 Classes / Month)",
+    category: "Lessons",
+    price: 220,
+    duration: "4 x 75 min sessions",
+    description: "Level 2 mastery: T-stops, parallel turns, cone agility, backward skating, and park cruising.",
+    badge: "Level 2",
   },
   {
-    id: "whatsapp",
-    name: "WhatsApp Confirmation",
-    icon: Wallet,
-    description: "Coordinate booking directly via WhatsApp +65 8425 8329",
-    fees: "No additional fees",
+    id: "speed-rollercross",
+    name: "Speed & Rollercross High-Performance (8 Classes / Month)",
+    category: "Lessons",
+    price: 320,
+    duration: "8 x 90 min sessions",
+    description: "Competitive training squad: double-push stride technique, pack draft racing, and race tactics.",
+    badge: "Advanced",
   },
-]
+  {
+    id: "private-1on1",
+    name: "Private 1-on-1 Coaching (1 Hour Dedicated)",
+    category: "Lessons",
+    price: 90,
+    duration: "60 mins (1 Hour)",
+    description: "Dedicated personal instructor focusing exclusively on your child's pace, technique, or specific goals.",
+  },
+  {
+    id: "holiday-camp",
+    name: "3-Day Holiday Intensive Skate Camp",
+    category: "Lessons",
+    price: 280,
+    duration: "3 Half-Day Sessions",
+    description: "Action-packed school holiday boot camp combining agility games, skill certificates, and fun challenges.",
+    badge: "Holiday Special",
+  },
 
-const courseOptions = [
-  { id: "beginner", name: "Beginner Skate Foundation (4 Sessions)", price: 180 },
-  { id: "intermediate", name: "Intermediate Maneuver & Slalom (8 Sessions)", price: 220 },
-  { id: "advanced", name: "Advanced Speed & Agility (12 Sessions)", price: 320 },
-  { id: "holiday-camp", name: "3-Day Holiday Skate Camp", price: 280 },
-  { id: "private-1on1", name: "Private 1-on-1 Coaching (60 mins)", price: 90 },
-  { id: "gear-rental", name: "Full Skate & Safety Gear Pack", price: 30 },
-]
+  // 3. MERCHANDISE & GEAR
+  {
+    id: "gear-pack",
+    name: "DreamSkates SafeShield 6-Piece Protective Pad Set",
+    category: "Merchandise",
+    price: 49,
+    description: "High-density knee, elbow, and wrist guards engineered for zero-abrasion impact protection.",
+  },
+  {
+    id: "pro-helmet",
+    name: "AeroVent Pro Skate Helmet (CPSC Certified)",
+    category: "Merchandise",
+    price: 55,
+    description: "Dual-certified skate helmet with 12 ventilation channels and micro-dial adjustable headband.",
+  },
+  {
+    id: "junior-skates",
+    name: "DreamSkates Pro Junior Adjustable Skates",
+    category: "Merchandise",
+    price: 149,
+    description: "Push-button 4-size adjustable pro skates with aircraft aluminum frames and ABEC-7 chrome bearings.",
+    badge: "Best Seller",
+  },
+  {
+    id: "triangle-backpack",
+    name: "Heavy-Duty Triangle Inline Skate Backpack",
+    category: "Merchandise",
+    price: 42,
+    description: "Dedicated side carriers for inline skates, helmet pouch, and ventilated moisture mesh.",
+  },
+];
 
-export default function QuickPayPage() {
-  const [selectedMethod, setSelectedMethod] = useState("paynow")
-  const [selectedCourse, setSelectedCourse] = useState("")
+const TRAINING_HUBS = [
+  "East Coast Park (ECP) Hub",
+  "Bishan - Ang Mo Kio Park Hub",
+  "Clementi Sports Hall / West Hub",
+  "Jurong Lake Gardens Hub",
+  "Home Delivery (Merchandise Only)",
+];
+
+function QuickPayContent() {
+  const searchParams = useSearchParams();
+  const preselectedParam = searchParams.get("item") || searchParams.get("course") || searchParams.get("program") || "";
+
+  const [selectedItemId, setSelectedItemId] = useState<string>("trial-1hr");
+  const [activeCategory, setActiveCategory] = useState<"All" | "Trial" | "Lessons" | "Merchandise">("All");
+  const [selectedMethod, setSelectedMethod] = useState<"card" | "paynow" | "whatsapp">("card");
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
-    cardNumber: "",
-    expiryDate: "",
-    cvv: "",
-    paynowRef: "",
-  })
-  const [isProcessing, setIsProcessing] = useState(false)
-  const [paymentSuccess, setPaymentSuccess] = useState(false)
+    venue: TRAINING_HUBS[0],
+    preferredDate: "",
+    notes: "",
+  });
 
-  const selectedCourseData = courseOptions.find((course) => course.id === selectedCourse)
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [paynowSubmitted, setPaynowSubmitted] = useState(false);
+
+  // Preselect from URL parameter
+  useEffect(() => {
+    if (preselectedParam) {
+      const found = PAYMENT_ITEMS.find(
+        (i) => i.id.toLowerCase() === preselectedParam.toLowerCase() ||
+               i.category.toLowerCase() === preselectedParam.toLowerCase()
+      );
+      if (found) {
+        setSelectedItemId(found.id);
+        setActiveCategory(found.category);
+      }
+    }
+  }, [preselectedParam]);
+
+  const selectedItem = PAYMENT_ITEMS.find((item) => item.id === selectedItemId) || PAYMENT_ITEMS[0];
+
+  const filteredItems = activeCategory === "All"
+    ? PAYMENT_ITEMS
+    : PAYMENT_ITEMS.filter((item) => item.category === activeCategory);
 
   const handleInputChange = (field: string, value: string) => {
-    setFormData((prev) => ({ ...prev, [field]: value }))
-  }
+    setFormData((prev) => ({ ...prev, [field]: value }));
+  };
 
-  const handlePayment = async () => {
-    setIsProcessing(true)
-    setTimeout(() => {
-      setIsProcessing(false)
-      setPaymentSuccess(true)
-    }, 3000)
-  }
+  // Process Payment
+  const handleSubmitPayment = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMessage("");
 
-  if (paymentSuccess) {
+    if (!formData.name.trim()) {
+      setErrorMessage("Please enter your name.");
+      return;
+    }
+
+    if (!formData.email.trim() || !formData.email.includes("@")) {
+      setErrorMessage("Please enter a valid email address.");
+      return;
+    }
+
+    if (!formData.phone.trim()) {
+      setErrorMessage("Please enter your Singapore mobile / WhatsApp number.");
+      return;
+    }
+
+    // -------------------------------------------------------------------------
+    // METHOD 1: STRIPE CHECKOUT (Credit/Debit Card, Apple Pay, Google Pay)
+    // -------------------------------------------------------------------------
+    if (selectedMethod === "card") {
+      setIsProcessing(true);
+      try {
+        const payload = {
+          items: [
+            {
+              id: selectedItem.id,
+              productId: selectedItem.id,
+              name: selectedItem.name,
+              price: selectedItem.price,
+              image: selectedItem.category === "Merchandise" ? "/2.webp" : "/1.webp",
+              quantity: 1,
+              category: selectedItem.category === "Merchandise" ? "Bags & Accessories" : "Inline Skates",
+            },
+          ],
+          customer: {
+            name: formData.name,
+            email: formData.email,
+            phone: formData.phone,
+            address: formData.venue,
+            postalCode: "Singapore",
+            deliveryNotes: `Payment For: ${selectedItem.name} (S$${selectedItem.price}) | Preferred Date/Notes: ${formData.preferredDate || "Flexible"} · ${formData.notes || ""}`,
+          },
+          subtotal: selectedItem.price,
+          shipping: 0,
+          total: selectedItem.price,
+        };
+
+        const res = await fetch("/api/checkout", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data.error || "Failed to initialize Stripe checkout.");
+        }
+
+        // Redirect to Stripe Checkout or test order success
+        if (data.url) {
+          window.location.href = data.url;
+        } else if (data.orderId) {
+          window.location.href = `/shop/success?order_id=${data.orderId}&simulated=true`;
+        }
+      } catch (err: any) {
+        console.error("Stripe Checkout error:", err);
+        setErrorMessage(err.message || "Failed to connect to Stripe. Please try again.");
+        setIsProcessing(false);
+      }
+      return;
+    }
+
+    // -------------------------------------------------------------------------
+    // METHOD 2: PAYNOW CONFIRMATION
+    // -------------------------------------------------------------------------
+    if (selectedMethod === "paynow") {
+      setIsProcessing(true);
+      setTimeout(() => {
+        setIsProcessing(false);
+        setPaynowSubmitted(true);
+      }, 1000);
+      return;
+    }
+
+    // -------------------------------------------------------------------------
+    // METHOD 3: WHATSAPP DIRECT COORDINATION
+    // -------------------------------------------------------------------------
+    if (selectedMethod === "whatsapp") {
+      const message = `Hi DreamSkates Academy! I would like to enroll/pay for:
+• Item: ${selectedItem.name}
+• Amount: S$ ${selectedItem.price}
+• Student/Parent: ${formData.name}
+• Mobile: ${formData.phone}
+• Email: ${formData.email}
+• Venue: ${formData.venue}
+${formData.preferredDate ? `• Preferred Date: ${formData.preferredDate}` : ""}
+${formData.notes ? `• Notes: ${formData.notes}` : ""}`;
+
+      const waUrl = `https://wa.me/6584258329?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, "_blank");
+    }
+  };
+
+  if (paynowSubmitted) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-cyan-50 flex items-center justify-center p-4">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6 }}
-          className="text-center"
-        >
-          <div className="bg-white rounded-2xl p-8 shadow-2xl max-w-md mx-auto">
-            <motion.div
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{ delay: 0.3, type: "spring", stiffness: 200 }}
-              className="w-20 h-20 bg-cyan-100 rounded-full flex items-center justify-center mx-auto mb-6"
+      <div className="min-h-screen bg-slate-50 pt-36 pb-24 flex items-center justify-center px-4 font-sans">
+        <div className="bg-white rounded-3xl p-8 sm:p-12 text-center max-w-lg w-full border border-slate-200 shadow-2xl space-y-4">
+          <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+            <CheckCircle size={36} />
+          </div>
+          <span className="text-xs font-black uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full inline-block">
+            PayNow Order Registered
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-black text-slate-900 uppercase italic">
+            Thank You, {formData.name}!
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Please complete your PayNow transfer of <b>S$ {selectedItem.price}</b> to:
+          </p>
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs text-left space-y-1.5 font-mono">
+            <div><span className="text-slate-400">UEN:</span> <strong className="text-blue-600 font-bold text-sm">53497280B</strong> (DREAMSKATES)</div>
+            <div><span className="text-slate-400">Amount:</span> <strong>S$ {selectedItem.price}.00</strong></div>
+            <div><span className="text-slate-400">Reference:</span> <strong>{formData.name.toUpperCase()} {formData.phone.slice(-4)}</strong></div>
+          </div>
+          <div className="pt-2 flex flex-col sm:flex-row gap-3">
+            <a
+              href={`https://wa.me/6584258329?text=${encodeURIComponent(`Hi DreamSkates, I have registered via PayNow for ${selectedItem.name} (S$${selectedItem.price}). Student: ${formData.name}.`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-1.5"
             >
-              <CheckCircle className="w-10 h-10 text-cyan-600" />
-            </motion.div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">Payment Successful!</h2>
-            <p className="text-gray-600 mb-6">Your payment has been processed successfully. You will receive a confirmation email shortly.</p>
+              <MessageCircle size={15} />
+              <span>Send Screenshot on WhatsApp</span>
+            </a>
             <Button
+              variant="outline"
               onClick={() => (window.location.href = "/")}
-              className="bg-gradient-to-r from-cyan-600 to-cyan-700 hover:from-cyan-700 hover:to-cyan-800 text-white"
+              className="rounded-xl text-xs font-bold uppercase tracking-wider"
             >
-              Back to Home
+              Return Home
             </Button>
           </div>
-        </motion.div>
+        </div>
       </div>
-    )
+    );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
-      {/* Hero Section */}
-      <section className="relative py-40 bg-gradient-to-r from-blue-700 via-blue-800 to-slate-900 text-white overflow-hidden">
-        <div className="absolute inset-0 bg-black/20"></div>
-        <div className="container mx-auto px-4 relative z-10">
-          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="text-center">
-            <h1 className="text-5xl font-bold mb-8 bg-gradient-to-r from-white to-blue-200 bg-clip-text text-transparent">Quick Pay & Register</h1>
-            <p className="text-xl max-w-2xl mx-auto text-blue-200">Fast, secure enrollment for DreamSkates Academy Singapore</p>
-          </motion.div>
+    <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-blue-50/30 text-slate-900 pt-28 pb-24 font-sans relative overflow-hidden">
+      {/* Glow Effects */}
+      <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-blue-100/70 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-96 right-10 w-[450px] h-[300px] bg-sky-100/60 rounded-full blur-[120px] pointer-events-none" />
+
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl relative z-10">
+        
+        {/* Header Section */}
+        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-3">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-black uppercase tracking-wider shadow-sm">
+            <Sparkles size={14} className="text-blue-600 animate-pulse" />
+            <span>Official Stripe Payment Portal • 100% Secure</span>
+          </div>
+
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black uppercase italic tracking-tight text-slate-900 leading-[1.08]">
+            Pay For <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600">Trials, Lessons &amp; Gear</span>
+          </h1>
+
+          <p className="text-xs sm:text-sm text-slate-600 font-medium max-w-2xl mx-auto leading-relaxed">
+            Fast, secure checkout via <b>Stripe</b> (Visa, Mastercard, Amex, Apple Pay) or Singapore <b>PayNow</b>.
+            Experience our signature <b>1-Hour Trial Lesson for just S$ 40</b> with all pro skate gear included!
+          </p>
         </div>
-      </section>
 
-      {/* Payment Form */}
-      <section className="py-16">
-        <div className="container mx-auto px-4 max-w-4xl">
-          <div className="grid lg:grid-cols-2 gap-8">
-            {/* Payment Details */}
-            <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }}>
-              <Card className="shadow-xl bg-white/90 backdrop-blur-sm border-0">
-                <CardHeader>
-                  <CardTitle className="text-2xl text-gray-900">Payment Details</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  {/* Course Selection */}
-                  <div className="space-y-2">
-                    <Label htmlFor="course" className="text-slate-900">Select Program / Course</Label>
-                    <Select value={selectedCourse} onValueChange={setSelectedCourse}>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Choose a program" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {courseOptions.map((course) => (
-                          <SelectItem key={course.id} value={course.id}>
-                            {course.name} - S$ {course.price}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
+        {/* Category Tabs */}
+        <div className="flex items-center justify-center gap-2 mb-8 flex-wrap">
+          {(["All", "Trial", "Lessons", "Merchandise"] as const).map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setActiveCategory(cat)}
+              className={`px-5 py-2.5 rounded-2xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
+                activeCategory === cat
+                  ? "bg-gradient-to-r from-blue-600 to-cyan-600 text-white shadow-lg shadow-blue-500/25 scale-105"
+                  : "bg-white text-slate-600 hover:text-blue-600 hover:bg-slate-50 border border-slate-200 shadow-sm"
+              }`}
+            >
+              {cat === "Trial" ? "1-Hour Trial ($40)" : cat}
+            </button>
+          ))}
+        </div>
 
-                  {/* Personal Information */}
-                  <div className="space-y-4 text-slate-900">
-                    <h3 className="font-semibold text-lg">Student / Parent Information</h3>
-                    <div className="grid grid-cols-1 gap-4">
-                      <div>
-                        <Label htmlFor="name" className="text-slate-900">Full Name</Label>
-                        <Input
-                          id="name"
-                          value={formData.name}
-                          onChange={(e) => handleInputChange("name", e.target.value)}
-                          placeholder="e.g. Tan Ah Hock"
-                        />
-                      </div>
-                      <div>
-                        <Label htmlFor="email" className="text-slate-900">Email Address</Label>
-                        <Input
-                          id="email"
-                          type="email"
-                          value={formData.email}
-                          onChange={(e) => handleInputChange("email", e.target.value)}
-                          placeholder="parent@example.com"
-                        />
-                      </div>
-                      <div>
-                        <Label htmlFor="phone" className="text-slate-900">Singapore Mobile (WhatsApp)</Label>
-                        <Input
-                          id="phone"
-                          value={formData.phone}
-                          onChange={(e) => handleInputChange("phone", e.target.value)}
-                          placeholder="+65 9123 4567"
-                        />
-                      </div>
-                    </div>
-                  </div>
+        {/* Main Grid: Item Selection & Payment Form */}
+        <div className="grid lg:grid-cols-12 gap-8 items-start">
+          
+          {/* LEFT COLUMN: ITEM PICKER & DETAILS (7 COLS) */}
+          <div className="lg:col-span-7 space-y-6">
+            
+            {/* Items List */}
+            <div className="space-y-3">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-500 block px-1">
+                Step 1: Choose Your Session, Course, or Gear
+              </span>
 
-                  {/* Payment Method */}
-                  <div className="space-y-4 text-slate-900">
-                    <h3 className="font-semibold text-lg">Payment Method</h3>
-                    <div className="grid gap-3">
-                      {paymentMethods.map((method) => (
-                        <div
-                          key={method.id}
-                          onClick={() => setSelectedMethod(method.id)}
-                          className={`p-4 rounded-lg border-2 cursor-pointer transition-all duration-300 ${
-                            selectedMethod === method.id ? "border-blue-600 bg-blue-50" : "border-gray-200 hover:border-blue-300"
-                          }`}
-                        >
-                          <div className="flex items-center space-x-3">
-                            <method.icon className={`w-6 h-6 ${selectedMethod === method.id ? "text-blue-600" : "text-gray-500"}`} />
-                            <div className="flex-1">
-                              <h4 className="font-medium">{method.name}</h4>
-                              <p className="text-sm text-gray-600">{method.description}</p>
+              <div className="grid gap-3">
+                {filteredItems.map((item) => {
+                  const isSelected = selectedItemId === item.id;
+                  return (
+                    <div
+                      key={item.id}
+                      onClick={() => setSelectedItemId(item.id)}
+                      className={`p-4 sm:p-5 rounded-2xl border transition-all cursor-pointer relative overflow-hidden ${
+                        isSelected
+                          ? "bg-blue-50/70 border-blue-600 shadow-md shadow-blue-500/10"
+                          : "bg-white border-slate-200 hover:border-slate-300 hover:bg-slate-50/80 shadow-sm"
+                      }`}
+                    >
+                      {/* Active indicator bar */}
+                      {isSelected && (
+                        <div className="absolute top-0 left-0 bottom-0 w-1.5 bg-gradient-to-b from-blue-600 to-cyan-500" />
+                      )}
+
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="space-y-1">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <h3 className="text-sm sm:text-base font-black text-slate-900">
+                              {item.name}
+                            </h3>
+                            {item.badge && (
+                              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-blue-100 text-blue-700 border border-blue-200">
+                                {item.badge}
+                              </span>
+                            )}
+                          </div>
+                          
+                          {item.duration && (
+                            <div className="flex items-center gap-1.5 text-xs text-blue-600 font-bold">
+                              <Clock size={13} />
+                              <span>{item.duration}</span>
                             </div>
-                            <span className="text-sm text-blue-600 font-medium">{method.fees}</span>
-                          </div>
+                          )}
+
+                          <p className="text-xs text-slate-600 leading-relaxed max-w-lg">
+                            {item.description}
+                          </p>
                         </div>
-                      ))}
+
+                        {/* Price Tag */}
+                        <div className="text-right shrink-0">
+                          <span className="text-xl sm:text-2xl font-black text-slate-900 block">
+                            S$ {item.price}
+                          </span>
+                          <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">
+                            SGD Net
+                          </span>
+                        </div>
+                      </div>
                     </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Student & Contact Form */}
+            <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-7 space-y-4 shadow-lg shadow-slate-200/50">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-500 block">
+                Step 2: Student &amp; Contact Information
+              </span>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <Label htmlFor="qp-name" className="text-xs font-bold text-slate-700 mb-1.5 block">
+                    Student / Parent Name *
+                  </Label>
+                  <Input
+                    id="qp-name"
+                    value={formData.name}
+                    onChange={(e) => handleInputChange("name", e.target.value)}
+                    placeholder="e.g. Leo Tan / Sarah Lee"
+                    className="bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400 focus:bg-white focus:border-blue-500 rounded-xl"
+                  />
+                </div>
+
+                <div>
+                  <Label htmlFor="qp-phone" className="text-xs font-bold text-slate-700 mb-1.5 block">
+                    Singapore Mobile (WhatsApp) *
+                  </Label>
+                  <Input
+                    id="qp-phone"
+                    value={formData.phone}
+                    onChange={(e) => handleInputChange("phone", e.target.value)}
+                    placeholder="e.g. +65 9123 4567"
+                    className="bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400 focus:bg-white focus:border-blue-500 rounded-xl"
+                  />
+                </div>
+
+                <div>
+                  <Label htmlFor="qp-email" className="text-xs font-bold text-slate-700 mb-1.5 block">
+                    Email Address (For Confirmation) *
+                  </Label>
+                  <Input
+                    id="qp-email"
+                    type="email"
+                    value={formData.email}
+                    onChange={(e) => handleInputChange("email", e.target.value)}
+                    placeholder="parent@example.com"
+                    className="bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400 focus:bg-white focus:border-blue-500 rounded-xl"
+                  />
+                </div>
+
+                <div>
+                  <Label htmlFor="qp-venue" className="text-xs font-bold text-slate-700 mb-1.5 block">
+                    Preferred Hub / Destination
+                  </Label>
+                  <select
+                    id="qp-venue"
+                    value={formData.venue}
+                    onChange={(e) => handleInputChange("venue", e.target.value)}
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-slate-900 rounded-xl text-xs font-medium focus:outline-none focus:border-blue-500 focus:bg-white"
+                  >
+                    {TRAINING_HUBS.map((hub) => (
+                      <option key={hub} value={hub} className="bg-white text-slate-900">
+                        {hub}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <Label htmlFor="qp-date" className="text-xs font-bold text-slate-700 mb-1.5 block">
+                  Preferred Date &amp; Timing or Notes (Optional)
+                </Label>
+                <Input
+                  id="qp-date"
+                  value={formData.preferredDate}
+                  onChange={(e) => handleInputChange("preferredDate", e.target.value)}
+                  placeholder="e.g. Saturday 4:00 PM at Bishan Park, Skater shoe size EU 34"
+                  className="bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400 focus:bg-white focus:border-blue-500 rounded-xl"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* RIGHT COLUMN: PAYMENT METHODS & CHECKOUT (5 COLS) */}
+          <div className="lg:col-span-5 space-y-6">
+            
+            {/* Payment Method Selector */}
+            <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-7 space-y-4 shadow-lg shadow-slate-200/50">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-500 block">
+                Step 3: Select Payment Method
+              </span>
+
+              {/* Stripe Option */}
+              <div
+                onClick={() => setSelectedMethod("card")}
+                className={`p-4 rounded-2xl border-2 transition-all cursor-pointer ${
+                  selectedMethod === "card"
+                    ? "border-blue-600 bg-blue-50/70 shadow-md shadow-blue-500/10"
+                    : "border-slate-200 bg-slate-50/50 hover:border-slate-300 hover:bg-slate-50"
+                }`}
+              >
+                <div className="flex items-center justify-between mb-1.5">
+                  <div className="flex items-center gap-2">
+                    <CreditCard className="w-5 h-5 text-blue-600" />
+                    <span className="font-bold text-sm text-slate-900">Credit / Debit Card (Stripe)</span>
                   </div>
+                  <span className="text-[10px] font-black uppercase text-blue-700 bg-blue-100 border border-blue-200 px-2 py-0.5 rounded-full">
+                    Recommended
+                  </span>
+                </div>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Secured by Stripe. Supports Visa, Mastercard, American Express, Apple Pay &amp; Google Pay with instant enrollment confirmation.
+                </p>
+                <div className="flex items-center gap-2 mt-2 pt-2 border-t border-slate-200 text-[10px] text-slate-500">
+                  <Shield size={12} className="text-emerald-600" />
+                  <span>Stripe 256-bit Encrypted Checkout</span>
+                </div>
+              </div>
 
-                  {/* PayNow details */}
-                  {selectedMethod === "paynow" && (
-                    <div className="space-y-4 text-slate-900 bg-blue-50/50 p-4 rounded-xl border border-blue-100">
-                      <h4 className="font-semibold text-blue-900">PayNow Transfer Instructions</h4>
-                      <div className="text-sm space-y-1 text-slate-700">
-                        <p><span className="font-semibold">UEN:</span> 53497280B (DREAMSKATES)</p>
-                        <p><span className="font-semibold">Reference:</span> Student Name + Mobile Number</p>
-                      </div>
-                      <div>
-                        <Label htmlFor="paynowRef">Transaction Ref / Screenshot Note</Label>
-                        <Input id="paynowRef" value={formData.paynowRef} onChange={(e) => handleInputChange("paynowRef", e.target.value)} placeholder="e.g. Ref #123456 or Done via PayNow" />
-                      </div>
-                    </div>
-                  )}
+              {/* PayNow Option */}
+              <div
+                onClick={() => setSelectedMethod("paynow")}
+                className={`p-4 rounded-2xl border-2 transition-all cursor-pointer ${
+                  selectedMethod === "paynow"
+                    ? "border-blue-600 bg-blue-50/70 shadow-md shadow-blue-500/10"
+                    : "border-slate-200 bg-slate-50/50 hover:border-slate-300 hover:bg-slate-50"
+                }`}
+              >
+                <div className="flex items-center justify-between mb-1.5">
+                  <div className="flex items-center gap-2">
+                    <Smartphone className="w-5 h-5 text-emerald-600" />
+                    <span className="font-bold text-sm text-slate-900">PayNow / SGQR (Singapore)</span>
+                  </div>
+                  <span className="text-[10px] font-bold text-slate-500">UEN: 53497280B</span>
+                </div>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Instant bank transfer via Singapore PayNow to UEN 53497280B (DREAMSKATES). Zero transaction fees.
+                </p>
+              </div>
 
-                  {/* Card details */}
-                  {selectedMethod === "card" && (
-                    <div className="space-y-4 text-slate-900">
-                      <h4 className="font-medium">Card Details</h4>
-                      <div className="space-y-3">
-                        <div>
-                          <Label htmlFor="cardNumber">Card Number</Label>
-                          <Input id="cardNumber" value={formData.cardNumber} onChange={(e) => handleInputChange("cardNumber", e.target.value)} placeholder="1234 5678 9012 3456" />
-                        </div>
-                        <div className="grid grid-cols-2 gap-3">
-                          <div>
-                            <Label htmlFor="expiryDate">Expiry Date</Label>
-                            <Input id="expiryDate" value={formData.expiryDate} onChange={(e) => handleInputChange("expiryDate", e.target.value)} placeholder="MM/YY" />
-                          </div>
-                          <div>
-                            <Label htmlFor="cvv">CVV</Label>
-                            <Input id="cvv" value={formData.cvv} onChange={(e) => handleInputChange("cvv", e.target.value)} placeholder="123" />
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  )}
+              {/* WhatsApp Option */}
+              <div
+                onClick={() => setSelectedMethod("whatsapp")}
+                className={`p-4 rounded-2xl border-2 transition-all cursor-pointer ${
+                  selectedMethod === "whatsapp"
+                    ? "border-blue-600 bg-blue-50/70 shadow-md shadow-blue-500/10"
+                    : "border-slate-200 bg-slate-50/50 hover:border-slate-300 hover:bg-slate-50"
+                }`}
+              >
+                <div className="flex items-center justify-between mb-1.5">
+                  <div className="flex items-center gap-2">
+                    <MessageCircle className="w-5 h-5 text-emerald-600" />
+                    <span className="font-bold text-sm text-slate-900">WhatsApp Direct Assist</span>
+                  </div>
+                </div>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Coordinate session timings and payment directly with our coaching manager via WhatsApp (+65 8425 8329).
+                </p>
+              </div>
+            </div>
 
-                  {/* WhatsApp details */}
-                  {selectedMethod === "whatsapp" && (
-                    <div className="p-4 bg-emerald-50 rounded-xl border border-emerald-200 text-sm text-emerald-800 space-y-2">
-                      <p className="font-semibold">Direct WhatsApp Coordination</p>
-                      <p>You can complete enrollment directly via WhatsApp. Our team will verify slot availability at your preferred venue (ECP, Bishan, Clementi) and provide PayNow transfer details.</p>
-                    </div>
-                  )}
-                </CardContent>
-              </Card>
-            </motion.div>
+            {/* Summary & Submit Card */}
+            <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-7 space-y-5 shadow-xl shadow-slate-200/60 backdrop-blur-xl">
+              <h3 className="text-base font-black uppercase italic tracking-wide text-slate-900 border-b border-slate-100 pb-3">
+                Order &amp; Payment Summary
+              </h3>
 
-            {/* Order Summary */}
-            <motion.div initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, delay: 0.2 }}>
-              <Card className="shadow-xl bg-white/90 backdrop-blur-sm border-0">
-                <CardHeader>
-                  <CardTitle className="text-2xl text-gray-900">Order Summary</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  {selectedCourseData ? (
+              <div className="space-y-3 text-xs">
+                <div className="flex justify-between items-start text-slate-700">
+                  <span className="max-w-[200px] font-medium">{selectedItem.name}</span>
+                  <span className="font-black text-slate-900 text-sm">S$ {selectedItem.price}.00</span>
+                </div>
+
+                {selectedItem.duration && (
+                  <div className="flex justify-between text-slate-500 text-[11px]">
+                    <span>Session Duration:</span>
+                    <span className="text-blue-600 font-bold">{selectedItem.duration}</span>
+                  </div>
+                )}
+
+                <div className="flex justify-between text-slate-500 text-[11px]">
+                  <span>Equipment / Skates Rental:</span>
+                  <span className="text-emerald-600 font-bold">100% Free / Included</span>
+                </div>
+
+                <div className="flex justify-between text-slate-500 text-[11px]">
+                  <span>Processing Fee:</span>
+                  <span className="text-slate-500 font-medium">S$ 0.00</span>
+                </div>
+
+                <div className="pt-3 border-t border-slate-200 flex justify-between items-center text-sm">
+                  <span className="font-black uppercase text-slate-900">Total Amount</span>
+                  <span className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-600">
+                    S$ {selectedItem.price}.00 SGD
+                  </span>
+                </div>
+              </div>
+
+              {/* Error Message */}
+              {errorMessage && (
+                <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 flex items-start gap-2 text-rose-700 text-xs">
+                  <AlertCircle size={15} className="text-rose-500 shrink-0 mt-0.5" />
+                  <span>{errorMessage}</span>
+                </div>
+              )}
+
+              {/* Main Submit Action */}
+              <form onSubmit={handleSubmitPayment}>
+                <button
+                  type="submit"
+                  disabled={isProcessing}
+                  className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-xl shadow-blue-500/25 active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-60"
+                >
+                  {isProcessing ? (
+                    <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                  ) : selectedMethod === "card" ? (
                     <>
-                      <div className="space-y-4">
-                        <div className="flex justify-between items-center text-slate-900">
-                          <span className="font-medium">{selectedCourseData.name}</span>
-                          <span className="font-semibold">S$ {selectedCourseData.price}</span>
-                        </div>
-                        <Separator />
-                        <div className="flex justify-between items-center text-lg font-bold text-blue-700">
-                          <span>Total Amount</span>
-                          <span>S$ {selectedCourseData.price}</span>
-                        </div>
-                      </div>
-
-                      <Button
-                        onClick={handlePayment}
-                        disabled={isProcessing || !selectedCourse || !formData.name || !formData.email}
-                        className="w-full py-6 text-lg bg-blue-600 hover:bg-blue-700 text-white disabled:opacity-50"
-                      >
-                        {isProcessing ? (
-                          <div className="flex items-center space-x-2">
-                            <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                            <span>Processing Enrollment...</span>
-                          </div>
-                        ) : (
-                          `Confirm & Pay S$ ${selectedCourseData.price}`
-                        )}
-                      </Button>
+                      <CreditCard size={17} />
+                      <span>Proceed to Stripe Checkout (S$ {selectedItem.price})</span>
+                    </>
+                  ) : selectedMethod === "paynow" ? (
+                    <>
+                      <Smartphone size={17} />
+                      <span>Confirm PayNow Transfer (S$ {selectedItem.price})</span>
                     </>
                   ) : (
-                    <div className="text-center text-gray-600 py-8">
-                      <AlertCircle className="w-12 h-12 mx-auto mb-4" />
-                      <p>Please select a course to continue</p>
-                    </div>
+                    <>
+                      <MessageCircle size={17} />
+                      <span>Chat on WhatsApp (S$ {selectedItem.price})</span>
+                    </>
                   )}
+                </button>
+              </form>
 
-                  {/* Security Features */}
-                  <div className="space-y-3 border-t pt-6 text-cyan-900">
-                    <h4 className="font-medium flex items-center gap-2">
-                      <Shield className="w-5 h-5 text-cyan-700" />
-                      Secure Payment
-                    </h4>
-                    <div className="space-y-2 text-gray-600 text-sm">
-                      <div className="flex items-center gap-2">
-                        <CheckCircle className="w-4 h-4 text-cyan-600" /> 256-bit SSL encryption
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <CheckCircle className="w-4 h-4 text-cyan-600" /> PCI DSS compliant
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Clock className="w-4 h-4 text-cyan-600" /> Instant confirmation
-                      </div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </motion.div>
+              {/* Trust Badges */}
+              <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-500">
+                <span className="flex items-center gap-1">
+                  <CheckCircle size={12} className="text-emerald-600" />
+                  Instant Confirmation
+                </span>
+                <span className="flex items-center gap-1">
+                  <Shield size={12} className="text-blue-600" />
+                  Stripe PCI-DSS Compliant
+                </span>
+                <span className="flex items-center gap-1">
+                  <PackageCheck size={12} className="text-cyan-600" />
+                  Gear Loan Free
+                </span>
+              </div>
+            </div>
           </div>
         </div>
-      </section>
+      </div>
     </div>
-  )
+  );
+}
+
+export default function QuickPayPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center text-slate-900 font-sans">
+        <div className="w-8 h-8 border-2 border-blue-600 border-t-cyan-500 rounded-full animate-spin mb-3" />
+      </div>
+    }>
+      <QuickPayContent />
+    </Suspense>
+  );
 }

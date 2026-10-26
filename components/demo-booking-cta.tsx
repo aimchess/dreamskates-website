@@ -51,7 +51,7 @@ export default function DemoBookingCTA() {
               {/* Eyebrow Pill */}
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-500/15 border border-blue-400/30 text-blue-300 text-[11px] sm:text-xs font-black uppercase tracking-wider">
                 <Sparkles className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
-                <span>Complimentary 45-Min Trial Session</span>
+                <span>1-Hour Trial Lesson • S$ 40 (All Gear Included)</span>
               </div>
 
               {/* Punchy Headline */}

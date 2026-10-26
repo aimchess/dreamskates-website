@@ -34,13 +34,17 @@ import {
   Clock,
   User,
   UploadCloud,
-  FileText
+  FileText,
+  Lock,
+  LogOut
 } from "lucide-react";
-import { Product, ProductCategory } from "@/lib/types/product";
+import { Product, ProductCategory, Order, OrderStatus } from "@/lib/types/product";
 import { Review } from "@/lib/types/review";
 import { BlogPost, BlogCategory } from "@/lib/types/blog";
 import CloudinaryUploader from "@/components/admin/CloudinaryUploader";
 import { CLOUDINARY_CONFIG } from "@/lib/cloudinary";
+import AdminLogin from "@/components/admin/AdminLogin";
+import OrdersTab from "@/components/admin/OrdersTab";
 
 const BLOG_CATEGORIES: BlogCategory[] = [
   "Development",
@@ -167,8 +171,16 @@ const CATEGORIES: ProductCategory[] = [
 ];
 
 export default function AdminPage() {
-  // Navigation Tabs: Products vs Reviews vs Blogs
-  const [activeTab, setActiveTab] = useState<"products" | "reviews" | "blogs">("products");
+  // Authentication State
+  const [authChecked, setAuthChecked] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  // Navigation Tabs: Products vs Orders vs Reviews vs Blogs
+  const [activeTab, setActiveTab] = useState<"products" | "orders" | "reviews" | "blogs">("products");
+
+  // Orders State
+  const [orders, setOrders] = useState<Order[]>([]);
+  const [ordersLoading, setOrdersLoading] = useState(false);
 
   // Products State
   const [products, setProducts] = useState<Product[]>([]);
@@ -298,10 +310,86 @@ export default function AdminPage() {
     }
   };
 
+  // Load Orders
+  const loadOrders = async () => {
+    try {
+      setOrdersLoading(true);
+      const res = await fetch("/api/orders", { cache: "no-store" });
+      if (res.ok) {
+        const data = await res.json();
+        setOrders(data);
+      }
+    } catch (err) {
+      console.error("Failed to load orders:", err);
+      showToast("Failed to fetch customer orders");
+    } finally {
+      setOrdersLoading(false);
+    }
+  };
+
+  const handleUpdateOrderStatus = async (orderId: string, status: OrderStatus, trackingNumber?: string) => {
+    const res = await fetch("/api/orders", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: orderId, status, trackingNumber }),
+    });
+    if (!res.ok) {
+      throw new Error("Failed to update order status");
+    }
+    const updated = await res.json();
+    setOrders((prev) => prev.map((o) => (o.id === orderId ? updated : o)));
+  };
+
+  const handleDeleteOrder = async (orderId: string) => {
+    try {
+      const res = await fetch(`/api/orders?id=${orderId}`, {
+        method: "DELETE",
+      });
+      if (res.ok) {
+        setOrders((prev) => prev.filter((o) => o.id !== orderId));
+        showToast(`Order #${orderId} deleted successfully`);
+      } else {
+        showToast("Failed to delete order");
+      }
+    } catch (err) {
+      console.error("Delete order error:", err);
+      showToast("Error deleting order");
+    }
+  };
+
+  // Check Admin Authentication
+  const checkAuth = async () => {
+    try {
+      const res = await fetch("/api/admin/auth");
+      const data = await res.json();
+      if (data.authenticated) {
+        setIsAuthenticated(true);
+        loadProducts();
+        loadOrders();
+        loadReviews();
+        loadBlogs();
+      } else {
+        setIsAuthenticated(false);
+      }
+    } catch (err) {
+      setIsAuthenticated(false);
+    } finally {
+      setAuthChecked(true);
+    }
+  };
+
+  const handleLogout = async () => {
+    try {
+      await fetch("/api/admin/auth", { method: "DELETE" });
+      setIsAuthenticated(false);
+      showToast("Admin session locked successfully");
+    } catch (err) {
+      console.error("Logout error:", err);
+    }
+  };
+
   useEffect(() => {
-    loadProducts();
-    loadReviews();
-    loadBlogs();
+    checkAuth();
   }, []);
 
   // PRODUCT HANDLERS
@@ -729,6 +817,31 @@ export default function AdminPage() {
     ? (googleReviews.reduce((acc, r) => acc + (r.rating || 5), 0) / googleReviews.length).toFixed(1)
     : "5.0";
 
+  if (!authChecked) {
+    return (
+      <div className="min-h-screen bg-[#070b14] flex flex-col items-center justify-center text-white font-sans">
+        <div className="w-9 h-9 border-3 border-blue-500/20 border-t-cyan-400 rounded-full animate-spin mb-4" />
+        <span className="text-xs font-mono text-slate-400 uppercase tracking-widest">
+          Verifying Admin Authorization...
+        </span>
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return (
+      <AdminLogin
+        onLoginSuccess={() => {
+          setIsAuthenticated(true);
+          loadProducts();
+          loadOrders();
+          loadReviews();
+          loadBlogs();
+        }}
+      />
+    );
+  }
+
   return (
     <div className="min-h-screen bg-slate-100 font-sans pt-24 pb-20 selection:bg-blue-600 selection:text-white">
       
@@ -762,7 +875,43 @@ export default function AdminPage() {
 
           {/* Quick External Links & Action Buttons */}
           <div className="flex flex-wrap items-center gap-3">
-            {activeTab === "products" ? (
+            {/* Admin Security Indicator & Logout */}
+            <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-black uppercase tracking-wider">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span>Session Active</span>
+            </div>
+
+            <button
+              onClick={handleLogout}
+              className="px-3 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 transition-colors cursor-pointer"
+              title="End Admin Session"
+            >
+              <LogOut size={13} />
+              <span>Lock Panel</span>
+            </button>
+
+            {activeTab === "orders" ? (
+              <>
+                <button
+                  onClick={loadOrders}
+                  disabled={ordersLoading}
+                  className="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 transition-all cursor-pointer shadow-xs disabled:opacity-50"
+                  title="Refresh Orders from database"
+                >
+                  <RefreshCw size={14} className={ordersLoading ? "animate-spin text-blue-600" : ""} />
+                  <span>Refresh Orders</span>
+                </button>
+
+                <Link
+                  href="/shop"
+                  target="_blank"
+                  className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 transition-all shadow-sm"
+                >
+                  <span>View Storefront</span>
+                  <ExternalLink size={13} />
+                </Link>
+              </>
+            ) : activeTab === "products" ? (
               <>
                 <button
                   onClick={handleResetCatalog}
@@ -866,6 +1015,23 @@ export default function AdminPage() {
               activeTab === "products" ? "bg-blue-100 text-blue-700" : "bg-slate-300 text-slate-700"
             }`}>
               {products.length}
+            </span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab("orders")}
+            className={`px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-2.5 transition-all cursor-pointer ${
+              activeTab === "orders"
+                ? "bg-white text-blue-600 shadow-md shadow-slate-200"
+                : "text-slate-600 hover:text-slate-900"
+            }`}
+          >
+            <Package size={15} />
+            <span>Customer Orders &amp; Fulfillment</span>
+            <span className={`px-2 py-0.5 rounded-full text-[10px] ${
+              activeTab === "orders" ? "bg-blue-100 text-blue-700" : "bg-slate-300 text-slate-700"
+            }`}>
+              {orders.length}
             </span>
           </button>
 
@@ -1101,6 +1267,18 @@ export default function AdminPage() {
               )}
             </div>
           </div>
+        )}
+
+        {/* TAB: CUSTOMER ORDERS & FULFILLMENT */}
+        {activeTab === "orders" && (
+          <OrdersTab
+            orders={orders}
+            loading={ordersLoading}
+            onRefresh={loadOrders}
+            onUpdateStatus={handleUpdateOrderStatus}
+            onDeleteOrder={handleDeleteOrder}
+            showToast={showToast}
+          />
         )}
 
         {/* TAB 2: GOOGLE & FACEBOOK REVIEWS MANAGEMENT */}

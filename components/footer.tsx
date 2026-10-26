@@ -379,8 +379,14 @@ export function Footer() {
                   className="text-slate-300 hover:text-cyan-400 transition-colors cursor-pointer text-left font-medium flex items-center gap-1.5 group"
                 >
                   <ChevronRight size={13} className="text-cyan-400 group-hover:translate-x-0.5 transition-transform" />
-                  <span className="text-cyan-300 font-bold">Book Free Trial</span>
+                  <span className="text-cyan-300 font-bold">Book Trial Class (1hr • S$40)</span>
                 </button>
+              </li>
+              <li>
+                <Link href="/quick-pay" className="text-slate-300 hover:text-white transition-colors flex items-center gap-1.5 group">
+                  <ChevronRight size={13} className="text-cyan-400 group-hover:translate-x-0.5 transition-transform" />
+                  <span className="text-emerald-400 font-bold">Quick Pay (Stripe Portal)</span>
+                </Link>
               </li>
               <li>
                 <Link href="/#faq" className="text-slate-300 hover:text-white transition-colors flex items-center gap-1.5 group">

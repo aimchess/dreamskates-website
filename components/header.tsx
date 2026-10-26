@@ -51,10 +51,12 @@ const Header: React.FC = () => {
         { name: "Level 2", href: "/programs/level-2" },
       ] 
     },
+    { name: "Pricing", href: "/pricing" },
     { name: "Instructors", href: "/instructors" },
     { name: "Gallery", href: "/gallery" },
     { name: "Blogs", href: "/blogs" },
     { name: "Shop", href: "/shop" },
+    { name: "Quick Pay", href: "/quick-pay" },
     { name: "Contact", href: "/contact" },
   ];
 
