@@ -126,9 +126,6 @@ const PAYMENT_ITEMS: PaymentItem[] = [
 ];
 
 const TRAINING_HUBS = [
-  "East Coast Park (ECP) Hub",
-  "Bishan - Ang Mo Kio Park Hub",
-  "Clementi Sports Hall / West Hub",
   "Jurong Lake Gardens Hub",
   "Home Delivery (Merchandise Only)",
 ];
@@ -281,7 +278,7 @@ function QuickPayContent() {
 ${formData.preferredDate ? `• Preferred Date: ${formData.preferredDate}` : ""}
 ${formData.notes ? `• Notes: ${formData.notes}` : ""}`;
 
-      const waUrl = `https://wa.me/6584258329?text=${encodeURIComponent(message)}`;
+      const waUrl = `https://wa.me/6588549745?text=${encodeURIComponent(message)}`;
       window.open(waUrl, "_blank");
     }
   };
@@ -309,7 +306,7 @@ ${formData.notes ? `• Notes: ${formData.notes}` : ""}`;
           </div>
           <div className="pt-2 flex flex-col sm:flex-row gap-3">
             <a
-              href={`https://wa.me/6584258329?text=${encodeURIComponent(`Hi DreamSkates, I have registered via PayNow for ${selectedItem.name} (S$${selectedItem.price}). Student: ${formData.name}.`)}`}
+              href={`https://wa.me/6588549745?text=${encodeURIComponent(`Hi DreamSkates, I have registered via PayNow for ${selectedItem.name} (S$${selectedItem.price}). Student: ${formData.name}.`)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="flex-1 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-1.5"
@@ -518,7 +515,7 @@ ${formData.notes ? `• Notes: ${formData.notes}` : ""}`;
                   id="qp-date"
                   value={formData.preferredDate}
                   onChange={(e) => handleInputChange("preferredDate", e.target.value)}
-                  placeholder="e.g. Saturday 4:00 PM at Bishan Park, Skater shoe size EU 34"
+                  placeholder="e.g. Saturday 4:00 PM at Jurong Lake Gardens, Skater shoe size EU 34"
                   className="bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400 focus:bg-white focus:border-blue-500 rounded-xl"
                 />
               </div>
@@ -598,7 +595,7 @@ ${formData.notes ? `• Notes: ${formData.notes}` : ""}`;
                   </div>
                 </div>
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  Coordinate session timings and payment directly with our coaching manager via WhatsApp (+65 8425 8329).
+                  Coordinate session timings and payment directly with our coaching manager via WhatsApp (+65 8854 9745).
                 </p>
               </div>
             </div>

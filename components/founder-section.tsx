@@ -106,7 +106,7 @@ export default function FounderSection() {
                   UEN: 53497280B
                 </span>
                 <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold uppercase tracking-wide border border-emerald-100">
-                  ICP Coaching Standards
+                  NROC Coaching Standards
                 </span>
               </div>
 
@@ -128,7 +128,7 @@ export default function FounderSection() {
                   <strong className="text-slate-900 font-semibold"> Singapore Adult Figure Skating Competition</strong>, Vivien Siow founded DreamSkates Academy to elevate rollersports coaching in Singapore.
                 </p>
                 <p>
-                  Honored as <strong className="text-slate-900 font-semibold">"Adult Skater of the Month"</strong> by <em>The Rink</em>, she brings elite biomechanics, certified ICP safety protocols, and fearless falling techniques to learners of all ages—from 4-year-old beginners to active adult skaters.
+                  Honored as <strong className="text-slate-900 font-semibold">"Adult Skater of the Month"</strong> by <em>The Rink</em>, she brings elite biomechanics, certified NROC safety protocols, and fearless falling techniques to learners of all ages—from 4-year-old beginners to active adult skaters.
                 </p>
               </div>
 
@@ -160,7 +160,7 @@ export default function FounderSection() {
                     <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
                     <span>Zero-Injury Focus</span>
                   </div>
-                  <div className="text-[10px] text-slate-500 mt-0.5">ICP Certified Fall Safe</div>
+                  <div className="text-[10px] text-slate-500 mt-0.5">NROC Certified Fall Safe</div>
                 </div>
               </div>
 
@@ -170,7 +170,7 @@ export default function FounderSection() {
                   onClick={openDemoModal}
                   className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-wider shadow-md shadow-blue-500/25 active:scale-95 transition-all cursor-pointer flex items-center justify-center gap-1.5"
                 >
-                  <span>Book Trial Class</span>
+                  <span>Book 1-Hour Trial ($40)</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
 

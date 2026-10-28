@@ -123,7 +123,7 @@ export default function HeroSection() {
                   Singapore
                 </span>
                 <span className="bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-black px-3 py-0.5 rounded-full text-xs uppercase tracking-wider shadow-sm border border-cyan-400/30">
-                  Certified Coaches · Open All Year
+                  NROC Certified Coaches · Jurong Lake Gardens
                 </span>
               </div>
 
@@ -244,7 +244,7 @@ export default function HeroSection() {
           FLOATING WHATSAPP CTA PILL
           ========================================================================= */}
       <a
-        href="https://wa.me/6584258329"
+        href="https://wa.me/6588549745"
         target="_blank"
         rel="noopener noreferrer"
         className="fixed bottom-5 right-5 z-50 flex items-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white px-4 py-2.5 rounded-full font-black text-xs sm:text-sm shadow-2xl shadow-black/50 transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"

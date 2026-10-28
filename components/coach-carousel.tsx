@@ -33,21 +33,21 @@ const coachesData: Coach[] = [
     id: 1,
     name: "Coach Marcus Tan",
     role: "Head Technical Coach",
-    certification: "ICP Level 2 Certified",
+    certification: "NROC Certified • SRSC Coach",
     experience: "8+ Yrs Coaching",
-    location: "East Coast Park Hub",
+    location: "Jurong Lake Gardens Hub",
     bio: "Specializes in explosive stride biomechanics, sprint pacing, and competitive SRSC rollercross agility drills.",
     image: "/4.webp",
-    skills: ["Rollercross", "Speed Stride", "ICP L2"],
+    skills: ["Rollercross", "Speed Stride", "NROC Coach"],
     rating: 5.0,
   },
   {
     id: 2,
     name: "Coach Rachel Lim",
     role: "Junior Development Lead",
-    certification: "ICP Certified • First Aid SG",
+    certification: "NROC Certified • First Aid SG",
     experience: "6+ Yrs Coaching",
-    location: "Bishan Park Hub",
+    location: "Jurong Lake Gardens Hub",
     bio: "Patient and encouraging. An expert in turning hesitant kids (ages 4–10) into smiling, fearless gliders with zero tears.",
     image: "/15.webp",
     skills: ["Kids Foundations", "Fall Safety", "Balance Games"],
@@ -57,9 +57,9 @@ const coachesData: Coach[] = [
     id: 3,
     name: "Coach Daniel Teo",
     role: "Freestyle & Slalom Specialist",
-    certification: "National Slalom Finalist",
+    certification: "National Slalom Finalist • NROC Coach",
     experience: "7+ Yrs Coaching",
-    location: "Jurong Lake Gardens",
+    location: "Jurong Lake Gardens Hub",
     bio: "Master of rhythmic cone footwork, deep edge carving, cross-steps, and precision freestyle control.",
     image: "/11.webp",
     skills: ["Cone Slalom", "Edge Carving", "Parallel Slides"],
@@ -69,9 +69,9 @@ const coachesData: Coach[] = [
     id: 4,
     name: "Coach Cheryl Wong",
     role: "Adult Beginner Specialist",
-    certification: "ICP Level 1 • Biomechanics",
+    certification: "NROC Certified • Biomechanics",
     experience: "5+ Yrs Coaching",
-    location: "East Coast & Clementi",
+    location: "Jurong Lake Gardens Hub",
     bio: "Helps working adults and parents conquer balance anxiety with joint-friendly postures and smooth heel braking.",
     image: "/17.webp",
     skills: ["Adult Beginners", "Posture Ergonomics", "Heel Braking"],
@@ -81,9 +81,9 @@ const coachesData: Coach[] = [
     id: 5,
     name: "Coach Ryan Koh",
     role: "Agility & Urban Obstacle Coach",
-    certification: "SRSC Circuit Coach",
+    certification: "SRSC Circuit Coach • NROC Coach",
     experience: "6+ Yrs Coaching",
-    location: "Bishan & Jurong Hubs",
+    location: "Jurong Lake Gardens Hub",
     bio: "Trains skaters in emergency stopping, curb navigation, rapid directional shifts, and dynamic body control.",
     image: "/18.webp",
     skills: ["Powerslide", "Rapid Braking", "Urban Traversal"],
@@ -93,9 +93,9 @@ const coachesData: Coach[] = [
     id: 6,
     name: "Coach Kimberly Ng",
     role: "Foundations & Balance Coach",
-    certification: "ICP Level 1 • Youth Sports SG",
+    certification: "NROC Certified • Youth Sports SG",
     experience: "4+ Yrs Coaching",
-    location: "Clementi & NTU Skate Hub",
+    location: "Jurong Lake Gardens Hub",
     bio: "Focuses on proper ankle alignment, symmetric weight transfer, and confidence-building drills for young riders.",
     image: "/21.webp",
     skills: ["Weight Transfer", "Ankle Alignment", "Fun Drills"],
@@ -151,7 +151,7 @@ export default function CoachCarousel() {
             </h2>
 
             <p className="text-slate-600 text-xs sm:text-sm md:text-base mt-2 font-normal leading-relaxed">
-              ICP-certified instructors passionate about safety, biomechanics, and unlocking your true gliding potential.
+              NROC-certified coaches passionate about safety, biomechanics, and unlocking your true gliding potential.
             </p>
           </div>
 
@@ -218,13 +218,13 @@ export default function CoachCarousel() {
       <div className="container mx-auto px-4 max-w-7xl mt-8 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 text-xs font-semibold text-slate-500">
         <div className="flex items-center gap-2">
           <ShieldCheck className="w-4 h-4 text-blue-600 shrink-0" />
-          <span>All coaches certified in CPR/First Aid &amp; ICP Coaching Standards</span>
+          <span>All coaches certified in CPR/First Aid &amp; NROC Coaching Standards</span>
         </div>
         <button
           onClick={openDemoModal}
           className="text-blue-600 hover:text-blue-700 font-bold uppercase tracking-wider flex items-center gap-1 transition-colors cursor-pointer"
         >
-          <span>Request a Coach for Trial Class</span>
+          <span>Book 1-Hour Trial Class ($40)</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </button>
       </div>

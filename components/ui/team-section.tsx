@@ -10,11 +10,11 @@ export default function TeamSection() {
   // Comprehensive list for DreamSkates Academy Singapore
   const achievements = [
     "Singapore Rollersports Championships (SRSC) Rollercross Preparation",
-    "ICP International Certified Coaching Standard",
+    "NROC Certified Coaching Standard",
     "Singapore Rollersports Federation (SRF) Recognized Principles",
     "Comprehensive 100% Protective Gear & Safe Fall Training",
     "Campus & Community Skate Group Mentorship (NTU Singapore)",
-    "Islandwide Outdoor Clinics: East Coast Park, Bishan, Clementi & Jurong",
+    "Outdoor Training Hub at Jurong Lake Gardens",
     "Progressive 4-Stage Syllabus from Beginner to Competitive",
     "Over 500+ Students Guided with Zero Injury Protocol",
     "Structured 1:1 and Small Group Interactive Workshops"
@@ -64,7 +64,7 @@ export default function TeamSection() {
             >
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 border border-blue-100 text-blue-700 font-bold text-xs uppercase tracking-widest mb-6">
                 <Flag className="w-3.5 h-3.5" />
-                <span>ICP & SRF Certified Standards • Singapore</span>
+                <span>NROC & SRF Certified Standards • Singapore</span>
               </div>
               
               <h2 className="text-3xl md:text-5xl font-black text-slate-900 mb-6 leading-[0.95] uppercase italic tracking-tighter">
@@ -77,7 +77,7 @@ export default function TeamSection() {
                   Established in Singapore in 2024 (UEN: 53497280B), <span className="text-slate-900 font-bold">DreamSkates Academy</span> was founded to give children, youth, and adults a structured and inspiring environment to master inline skating.
                 </p>
                 <p>
-                  Our instructors combine international <span className="text-blue-600 font-bold italic">ICP certification</span> with hands-on competitive experience in the Singapore Rollersports Championships (SRSC) Rollercross. Whether it's taking your first glide at East Coast Park or mastering speed turns at Bishan, we guide you every step of the way.
+                  Our instructors combine national <span className="text-blue-600 font-bold italic">NROC certification</span> with hands-on competitive experience in the Singapore Rollersports Championships (SRSC) Rollercross. From taking your first glide to mastering speed turns at Jurong Lake Gardens, we guide you every step of the way.
                 </p>
               </div>
 

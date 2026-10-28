@@ -274,7 +274,7 @@ export default function ShopPage() {
                 7-Day Sizing Guarantee
               </h4>
               <p className="text-xs text-slate-300 leading-relaxed">
-                Unsure about shoe size? Bring new skates to any weekend DreamSkates hub (ECP, Bishan, Clementi, Jurong) for free fitting exchange.
+                Unsure about shoe size? Bring new skates to our weekend Jurong Lake Gardens hub for free fitting exchange.
               </p>
             </div>
 
@@ -283,7 +283,7 @@ export default function ShopPage() {
                 <Sparkles size={24} />
               </div>
               <h4 className="text-lg font-black uppercase italic tracking-tight">
-                Certified ICP Safety
+                Certified NROC Safety
               </h4>
               <p className="text-xs text-slate-300 leading-relaxed">
                 Every skate model and protective pad sold is actively tested and recommended by our certified coaching faculty.

@@ -5,13 +5,13 @@ import ContactBanner from "@/components/ui/ContactBanner";
 import ContactSection from "@/components/ui/ContactSection";
 
 export const metadata: Metadata = {
-  title: "Contact Us & Book Free Trial | DreamSkates Academy Singapore",
+  title: "Contact Us & Book 1-Hour Trial | DreamSkates Academy Singapore",
   description:
-    "Connect with Singapore's premier inline skating academy. Inquire about our certified 4-stage progression, book a trial class, or visit our training hubs at East Coast Park, Bishan, Clementi, and Jurong Lake Gardens.",
+    "Connect with Singapore's premier inline skating academy. Inquire about our NROC certified coaching, book a 1-hour trial class ($40), or visit our training hub at Jurong Lake Gardens.",
   openGraph: {
     title: "Contact DreamSkates Academy Singapore",
     description:
-      "Join Singapore's premier inline skating school. WhatsApp hotline +65 8425 8329. Free rental skates and protective gear provided.",
+      "Join Singapore's premier inline skating school. WhatsApp hotline +65 8854 9745. Free rental skates and gear provided.",
     images: ["/7.webp"],
   },
 };

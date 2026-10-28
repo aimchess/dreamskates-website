@@ -44,8 +44,8 @@ const categories = [
 const milestones = [
   { year: "2024", title: "Official Registration", detail: "DreamSkates officially established in Singapore (UEN: 53497280B)." },
   { year: "2024", title: "SRSC Championships", detail: "Students represented DreamSkates Academy in the Singapore Rollersports Championships." },
-  { year: "2024", title: "Campus & Parks Hubs", detail: "Established community sessions at NTU Singapore, East Coast Park, and Bishan." },
-  { year: "2025", title: "Academy Growth", detail: "Expanded structured 4-stage inline skating syllabus with ICP certified instructors." },
+  { year: "2024", title: "Outdoor Hub", detail: "Established community sessions at Jurong Lake Gardens training grounds." },
+  { year: "2025", title: "Academy Growth", detail: "Expanded structured inline skating syllabus with NROC certified coaches." },
 ];
 
 export default function Achievements() {

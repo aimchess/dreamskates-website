@@ -254,7 +254,7 @@ export function Footer() {
 
             {/* Short Academy Bio */}
             <p className="text-slate-300 text-xs sm:text-[13px] leading-relaxed font-normal max-w-sm">
-              Your premier inline skating &amp; roller sports academy in Singapore. Certified ICP &amp; SRF coaching, structured 4-stage progression, and zero-fall-fear safety for kids, teens, and adults.
+              Your premier inline skating &amp; roller sports academy in Singapore. Certified NROC &amp; SRF coaching, structured 4-stage progression, and zero-fall-fear safety for kids, teens, and adults.
             </p>
 
             {/* Contact Details with Circular Icon Badges (Matching reference) */}
@@ -262,14 +262,14 @@ export function Footer() {
               
               {/* Phone */}
               <a 
-                href="tel:+6584258329" 
+                href="tel:+6588549745" 
                 className="flex items-center gap-3 group text-slate-200 hover:text-white transition-colors"
               >
                 <div className="w-8 h-8 rounded-full bg-slate-800/90 border border-slate-700/70 flex items-center justify-center text-blue-400 group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-500 transition-all shrink-0">
                   <Phone size={14} />
                 </div>
                 <span className="text-xs sm:text-[13px] font-bold tracking-wide">
-                  +65 8425 8329
+                  +65 8854 9745
                 </span>
               </a>
 
@@ -292,7 +292,7 @@ export function Footer() {
                   <MapPin size={14} />
                 </div>
                 <p className="text-xs sm:text-[12.5px] leading-snug font-medium text-slate-300">
-                  East Coast Park · Bishan · Clementi · Jurong Lake Gardens, Singapore
+                  Jurong Lake Gardens, Singapore
                 </p>
               </div>
 
@@ -461,7 +461,7 @@ export function Footer() {
 
               {/* WhatsApp Button */}
               <a
-                href="https://wa.me/6584258329"
+                href="https://wa.me/6588549745"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Chat on WhatsApp"
@@ -572,7 +572,7 @@ export function Footer() {
 
               {/* Lime-Green WhatsApp Pill Button (Exact match from reference) */}
               <a
-                href="https://wa.me/6584258329"
+                href="https://wa.me/6588549745"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#94d82d] hover:bg-[#83c422] text-slate-950 font-black text-xs px-4 py-2 rounded-full shadow-lg shadow-lime-500/20 active:scale-95 transition-all cursor-pointer"

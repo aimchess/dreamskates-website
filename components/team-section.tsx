@@ -5,10 +5,10 @@ export function TeamSection() {
   const teamMembers = [
     {
       name: "Senior Coach & Founder",
-      title: "ICP Certified Level 2, SRSC Rollercross Coach",
-      rating: "ICP Certified",
+      title: "NROC Certified Coach, SRSC Rollercross Coach",
+      rating: "NROC Certified",
       image: "/207.jpeg",
-      achievements: ["ICP Level 2", "SRSC Competitor", "Kids & Youth Specialist"],
+      achievements: ["NROC Coach", "SRSC Competitor", "Kids & Youth Specialist"],
     },
     {
       name: "Youth Progression Coach",
@@ -20,7 +20,7 @@ export function TeamSection() {
     {
       name: "Adult & Urban Skating Coach",
       title: "Park Connector & Commuter Specialist",
-      rating: "ICP Level 1",
+      rating: "NROC Certified",
       image: "/205.jpeg",
       achievements: ["Urban Navigation", "Fitness & Cardio", "Adult Beginners"],
     },

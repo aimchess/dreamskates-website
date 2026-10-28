@@ -7,13 +7,13 @@ export default function FinalCTASection() {
   const benefits = [
     {
       icon: <Star className="w-6 h-6" />,
-      text: "Free Trial Class",
-      subtext: "No commitment needed",
+      text: "Trial Class ($40 / 1 Hr)",
+      subtext: "Free rental skates and gear",
     },
     {
       icon: <Users className="w-6 h-6" />,
       text: "Certified Coaches",
-      subtext: "ICP & SRF accredited",
+      subtext: "NROC & SRF accredited",
     },
     {
       icon: <Clock className="w-6 h-6" />,
@@ -77,12 +77,12 @@ export default function FinalCTASection() {
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
-            <a href="https://wa.me/6584258329" target="_blank" rel="noopener noreferrer" className="group bg-blue-600 hover:bg-blue-500 text-white font-bold py-5 px-12 rounded-xl text-lg flex items-center gap-3 shadow-lg shadow-blue-500/30 hover:shadow-xl transition-all duration-300 cursor-pointer">
+            <a href="https://wa.me/6588549745" target="_blank" rel="noopener noreferrer" className="group bg-blue-600 hover:bg-blue-500 text-white font-bold py-5 px-12 rounded-xl text-lg flex items-center gap-3 shadow-lg shadow-blue-500/30 hover:shadow-xl transition-all duration-300 cursor-pointer">
               <span>Join Now</span>
               <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </a>
             
-            <a href="https://wa.me/6584258329" target="_blank" rel="noopener noreferrer" className="group border-2 border-white/30 hover:border-white/60 text-white font-bold py-5 px-12 rounded-xl text-lg flex items-center gap-3 backdrop-blur-sm hover:bg-white/10 transition-all duration-300 cursor-pointer">
+            <a href="https://wa.me/6588549745" target="_blank" rel="noopener noreferrer" className="group border-2 border-white/30 hover:border-white/60 text-white font-bold py-5 px-12 rounded-xl text-lg flex items-center gap-3 backdrop-blur-sm hover:bg-white/10 transition-all duration-300 cursor-pointer">
               <span>WhatsApp Us</span>
               <span className="group-hover:translate-x-1 transition-transform">→</span>
             </a>
@@ -92,10 +92,9 @@ export default function FinalCTASection() {
           <div className="mt-16 pt-8 border-t border-white/10">
             <p className="text-gray-400 mb-6">Trusted by parents across Singapore</p>
             <div className="flex flex-wrap justify-center items-center gap-8 text-gray-300">
-              <span className="font-semibold">East Coast Park Hub</span>
-              <span className="font-semibold">Bishan - AMK Park</span>
-              <span className="font-semibold">Jurong Lake Gardens</span>
-              <span className="font-semibold">ICP & SRF Standards</span>
+              <span className="font-semibold">Jurong Lake Gardens Hub</span>
+              <span className="font-semibold">NROC &amp; SRF Standards</span>
+              <span className="font-semibold">Free Rental Skates and Gear</span>
             </div>
           </div>
         </div>

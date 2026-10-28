@@ -65,7 +65,7 @@ export default function ShopBanner() {
         >
           <Sparkles className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
           <span className="text-xs sm:text-[13px] font-black tracking-wide uppercase">
-            Official Academy Store • <span className="text-cyan-300 font-extrabold">ICP Certified Gear</span>
+            Official Academy Store • <span className="text-cyan-300 font-extrabold">NROC Coach Tested Gear</span>
           </span>
         </motion.div>
 

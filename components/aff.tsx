@@ -12,10 +12,10 @@ export default function AffiliationSection() {
       desc: "National Sports Association"
     },
     {
-      name: "Inline Certification Program",
-      short: "ICP",
-      logo: "https://ui-avatars.com/api/?name=ICP&background=0f172a&color=fff&size=128",
-      desc: "International Coaching Standard"
+      name: "National Registry of Coaches",
+      short: "NROC",
+      logo: "https://ui-avatars.com/api/?name=NROC&background=0f172a&color=fff&size=128",
+      desc: "Singapore Certified Standards"
     },
     {
       name: "Singapore Rollersports Championships",
@@ -77,7 +77,7 @@ export default function AffiliationSection() {
 
         {/* --- MINIMAL TRUST BAR --- */}
         <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 opacity-40">
-            {["SRF Aligned", "ICP Certified Coaches", "Singapore Competitive Pathway"].map((text, i) => (
+            {["SRF Aligned", "NROC Certified Coaches", "Singapore Competitive Pathway"].map((text, i) => (
                 <div key={i} className="flex items-center gap-2">
                     <div className="w-1 h-1 rounded-full bg-slate-900"></div>
                     <span className="text-[9px] font-black uppercase tracking-widest text-slate-900">{text}</span>

@@ -77,8 +77,8 @@ const faqCategories: FAQCategory[] = [
       {
         question: "What makes DreamSkates Academy different from other schools?",
         answer:
-          "Established in Singapore in 2024 (UEN: 53497280B), DreamSkates combines certified ICP & SRF coaching standards with a structured 4-stage progression, small group ratios, and competitive pathways to the Singapore Rollersports Championships (SRSC).",
-        highlight: "ICP & SRF Certified with SRSC Racing Pathways",
+          "Established in Singapore in 2024 (UEN: 53497280B), DreamSkates combines certified NROC & SRF coaching standards with a structured 4-stage progression, small group ratios, and competitive pathways to the Singapore Rollersports Championships (SRSC).",
+        highlight: "NROC & SRF Certified with SRSC Racing Pathways",
       },
       {
         question: "How quickly can a beginner learn to skate independently?",
@@ -135,8 +135,8 @@ const faqCategories: FAQCategory[] = [
       {
         question: "Are all DreamSkates instructors certified?",
         answer:
-          "Yes. Every instructor is certified under the Inline Certification Program (ICP) and Singapore Rollersports Federation (SRF) guidelines, with active CPR & first aid training.",
-        highlight: "ICP & SRF Certified with CPR / First Aid",
+          "Yes. Every instructor is certified under the National Registry of Coaches (NROC) and Singapore Rollersports Federation (SRF) guidelines, with active CPR & first aid training.",
+        highlight: "NROC & SRF Certified with CPR / First Aid",
       },
     ],
   },
@@ -163,8 +163,8 @@ const faqCategories: FAQCategory[] = [
       {
         question: "Where are training sessions held across Singapore?",
         answer:
-          "We run regular weekend and weekday sessions at premier safe skating hubs across Singapore, including East Coast Park (ECP), Bishan - Ang Mo Kio Park, Clementi Sports Hall, and Jurong Lake Gardens.",
-        highlight: "East Coast Park, Bishan, Clementi & Jurong",
+          "All our training sessions are held at our dedicated flagship grounds at Jurong Lake Gardens, featuring wide, smooth lakeside paths and sheltered pavilions.",
+        highlight: "Jurong Lake Gardens Flagship Grounds",
       },
       {
         question: "Are weekend and weekday evening slots available?",
@@ -173,10 +173,10 @@ const faqCategories: FAQCategory[] = [
         highlight: "Weekend Mornings & Weekday Evenings",
       },
       {
-        question: "Can students switch locations if their schedule changes?",
+        question: "Can students reschedule if their schedule changes?",
         answer:
-          "Absolutely. With advance notice via WhatsApp, students can attend make-up sessions across any of our 4 islandwide training grounds.",
-        highlight: "Flexible Islandwide Make-up Sessions",
+          "Absolutely. With advance notice via WhatsApp (+65 8854 9745), students can attend flexible make-up sessions at Jurong Lake Gardens.",
+        highlight: "Flexible Make-up Sessions",
       },
       {
         question: "What is the coach-to-student ratio per session?",
@@ -221,8 +221,8 @@ const faqCategories: FAQCategory[] = [
       {
         question: "How do I book a trial session?",
         answer:
-          "You can book directly using the 'Book Free Trial' button on this site or message our coaching coordinator on WhatsApp (+65 8425 8329) to select your preferred date and location.",
-        highlight: "Direct online booking or WhatsApp",
+          "You can book directly using the 'Book Trial' button on this site ($40 for 1 hour, free rental skates and gear provided) or message our coaching coordinator on WhatsApp (+65 8854 9745).",
+        highlight: "Direct online booking or WhatsApp (+65 8854 9745)",
       },
       {
         question: "What is covered in the first trial session?",
@@ -347,7 +347,7 @@ export default function FaqSection() {
           </h2>
           <div className="w-16 md:w-20 h-1.5 bg-gradient-to-r from-blue-600 to-cyan-500 mx-auto mt-3.5 rounded-full" />
           <p className="text-slate-500 text-xs sm:text-sm md:text-base font-medium max-w-xl mx-auto mt-4 leading-relaxed">
-            Everything you need to know about certified ICP &amp; SRF coaching, safety protocols, gear requirements, and free trial sessions.
+            Everything you need to know about certified NROC &amp; SRF coaching, safety protocols, gear requirements, and trial sessions ($40 / 1 hr).
           </p>
         </div>
 
@@ -570,7 +570,7 @@ export default function FaqSection() {
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 shrink-0 w-full sm:w-auto">
               {/* WhatsApp Quick Chat Button */}
               <a
-                href="https://wa.me/6584258329"
+                href="https://wa.me/6588549745"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white font-black text-xs py-2.5 px-4 rounded-xl shadow-md shadow-emerald-500/25 active:scale-95 transition-all cursor-pointer"
@@ -579,13 +579,13 @@ export default function FaqSection() {
                 <span>WhatsApp Us</span>
               </a>
 
-              {/* Book Free Trial Button */}
+              {/* Book Trial Button */}
               <button
                 onClick={openDemoModal}
                 className="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-black text-xs py-2.5 px-4 rounded-xl shadow-md shadow-blue-600/30 active:scale-95 transition-all cursor-pointer"
               >
                 <Calendar className="w-4 h-4" />
-                <span>Book Free Trial</span>
+                <span>Book Trial ($40)</span>
               </button>
             </div>
 

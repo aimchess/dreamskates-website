@@ -132,7 +132,7 @@ export default function Level2Page() {
     },
     {
       q: "Why is learning to stop down a slope (T-Stop Down Slope) so critical?",
-      a: "Singapore's outdoor park connectors (PCN), East Coast Park bridges, and pedestrian walkways feature continuous gradients and ramps. Mastering the T-stop down slope ensures skaters can safely regulate their descent speed and prevent runaway downhill acceleration."
+      a: "Singapore's outdoor park connectors (PCN), park connector bridges, and lakeside ramps feature continuous gradients. Mastering the T-stop down slope ensures skaters can safely regulate their descent speed and prevent runaway downhill acceleration."
     },
     {
       q: "Does my child still need a heel brake in Level 2?",
@@ -207,7 +207,7 @@ export default function Level2Page() {
       <section className="py-16 sm:py-20 container mx-auto px-4 sm:px-6 lg:px-12 max-w-7xl">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           
-          <div className="lg:col-span-6 space-y-5">
+          <div className="lg:col-span-7 space-y-5">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-100/80 border border-cyan-200 text-cyan-800 text-xs font-black uppercase tracking-wider">
               <Zap className="w-3.5 h-3.5 text-cyan-600" />
               <span>Intermediate Maneuvers</span>
@@ -249,11 +249,11 @@ export default function Level2Page() {
                 onClick={openDemoModal}
                 className="px-8 py-3.5 rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-black text-xs sm:text-sm uppercase tracking-wider transition-all shadow-xl shadow-blue-500/25 active:scale-95 cursor-pointer flex items-center gap-2"
               >
-                <span>Book Level 2 Evaluation</span>
+                <span>Book Trial ($40 for 1 Hour)</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
               <a
-                href="https://wa.me/6584258329?text=Hi%20DreamSkates!%20I'm%20interested%20in%20Level%202%20Intermediate%20program."
+                href="https://wa.me/6588549745?text=Hi%20DreamSkates!%20I'm%20interested%20in%20Level%202%20Intermediate%20program."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-6 py-3.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-all active:scale-95 text-center"
@@ -264,39 +264,34 @@ export default function Level2Page() {
 
           </div>
 
-          {/* REALISTIC PHOTO 1: BACKWARD SKATING ON BISHAN-AMK PARK CONNECTOR */}
-          <div className="lg:col-span-6 relative">
-            <div className="relative rounded-3xl overflow-hidden border-8 border-white shadow-2xl bg-slate-100">
-              <img 
-                src="/level2-backward-skate.jpg" 
-                alt="Skater doing backward skating on Bishan-AMK Park Connector Singapore" 
-                className="w-full h-auto object-cover max-h-[500px]"
+          {/* LEVEL 2 VIDEO DEMO - 9:16 PORTRAIT */}
+          <div className="lg:col-span-5 flex justify-center relative">
+            <div className="relative w-full max-w-[280px] sm:max-w-[320px] aspect-[9/16] rounded-3xl overflow-hidden border-4 border-slate-900 shadow-2xl bg-black group">
+              <video
+                src="/level-2.mp4"
+                controls
+                playsInline
+                preload="metadata"
+                poster="/level2-crossover-turn.jpg"
+                className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
-              <div className="absolute bottom-5 left-5 right-5 text-white">
-                <span className="text-[11px] font-black uppercase tracking-wider text-cyan-300 block mb-1">
-                  Park Connector Network (PCN) Ready
+              <div className="absolute top-3 left-3 pointer-events-none">
+                <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-cyan-600 text-white shadow-md">
+                  Level 2 Demo
                 </span>
-                <h4 className="text-lg font-black uppercase italic">
-                  Backward Flow &amp; Spatial Awareness
-                </h4>
-                <p className="text-xs text-slate-200">
-                  Executing reverse swizzles, scootering, and C-cuts with effortless poise.
-                </p>
               </div>
             </div>
 
             {/* Floating badge */}
-            <div className="absolute -bottom-5 -right-4 sm:bottom-6 sm:-right-6 bg-white/95 backdrop-blur-md p-3.5 rounded-2xl shadow-xl border border-slate-100 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-cyan-600 text-white flex items-center justify-center font-black text-lg shadow-sm">
+            <div className="hidden sm:flex absolute -bottom-4 -right-2 bg-white/95 backdrop-blur-md p-3 rounded-2xl shadow-xl border border-slate-100 items-center gap-3">
+              <div className="w-9 h-9 rounded-xl bg-cyan-600 text-white flex items-center justify-center font-black text-base shadow-sm">
                 ⚡
               </div>
               <div>
                 <strong className="text-slate-900 font-black text-xs block">10 Advanced Skills</strong>
-                <span className="text-[10px] text-slate-500 font-medium">Ready for Speed &amp; Racing</span>
+                <span className="text-[10px] text-slate-500 font-medium">Speed &amp; Racing Ready</span>
               </div>
             </div>
-
           </div>
 
         </div>
@@ -528,7 +523,7 @@ export default function Level2Page() {
               Level 2 Lesson Options: <span className="text-cyan-700">Private &amp; Group</span>
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 font-medium">
-              Duration of each Lesson is <strong>60 min</strong> (Trial: <strong>45 min</strong>). All skates &amp; safety gear provided!
+              Duration of each lesson is <strong>60 min</strong> (Trial: <strong>1 Hour for S$ 40</strong>). Free rental skates and gear provided!
             </p>
           </div>
 
@@ -536,12 +531,12 @@ export default function Level2Page() {
             <div className="text-xs">
               <span className="font-extrabold text-slate-900 block">Coach Viv / Coach Leo</span>
               <a 
-                href="https://wa.me/6584258329?text=Hi%20Coach%20Viv%20and%20Leo!%20I'm%20inquiring%20about%20Level%202%20lessons%20at%20Jurong%20Lake%20Gardens."
+                href="https://wa.me/6588549745?text=Hi%20Coach%20Viv%20and%20Leo!%20I'm%20inquiring%20about%20Level%202%20lessons%20at%20Jurong%20Lake%20Gardens."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-black text-cyan-700 hover:underline flex items-center gap-1"
               >
-                <span>WhatsApp: 8425 8329</span>
+                <span>WhatsApp: 8854 9745</span>
               </a>
             </div>
           </div>
@@ -554,18 +549,18 @@ export default function Level2Page() {
                 Assessment
               </span>
               <h4 className="text-base font-black uppercase italic text-slate-900 mb-1">
-                Trial Class (45min)
+                Trial Class ($40 / 1 Hr)
               </h4>
-              <p className="text-xs text-cyan-700 font-bold mb-2">Level assessment · 45 min</p>
+              <p className="text-xs text-cyan-700 font-bold mb-2">Level assessment · 1 Hour</p>
               <p className="text-xs text-slate-500 leading-relaxed mb-3">
-                Coaches evaluate reverse skating, edge control, and stopping readiness before Level 2 placement.
+                Coaches evaluate reverse skating, edge control, and stopping readiness for Level 2 placement.
               </p>
             </div>
             <button
               onClick={openDemoModal}
               className="w-full py-2.5 rounded-xl bg-cyan-700 hover:bg-cyan-800 text-white font-black text-xs uppercase tracking-wider text-center transition-all cursor-pointer shadow-xs"
             >
-              Book Trial
+              Book Trial ($40)
             </button>
           </div>
 
@@ -583,7 +578,7 @@ export default function Level2Page() {
               </p>
             </div>
             <a
-              href="https://wa.me/6584258329?text=Hi%20Coach%20Viv%20and%20Leo!%20I'm%20interested%20in%201%20PAX%20Private%20Level%202%20lessons."
+              href="https://wa.me/6588549745?text=Hi%20Coach%20Viv%20and%20Leo!%20I'm%20interested%20in%201%20PAX%20Private%20Level%202%20lessons."
               target="_blank"
               rel="noopener noreferrer"
               className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider text-center block transition-all"
@@ -606,7 +601,7 @@ export default function Level2Page() {
               </p>
             </div>
             <a
-              href="https://wa.me/6584258329?text=Hi%20Coach%20Viv%20and%20Leo!%20I'm%20interested%20in%202%20PAX%20or%203%20PAX%20Level%202%20lessons."
+              href="https://wa.me/6588549745?text=Hi%20Coach%20Viv%20and%20Leo!%20I'm%20interested%20in%202%20PAX%20or%203%20PAX%20Level%202%20lessons."
               target="_blank"
               rel="noopener noreferrer"
               className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider text-center block transition-all"

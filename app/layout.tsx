@@ -14,8 +14,8 @@ import "./globals.css"
 
 export const metadata: Metadata = {
   title: "DreamSkates Academy Singapore | Premier Inline Skating & Rollerblading School",
-  description: "Singapore's premier inline skating school established in 2024. Certified ICP and SRF coaches providing progressive lessons for kids and adults at East Coast Park, Bishan, Clementi, and Jurong Lake Gardens.",
-  keywords: ["DreamSkates Academy Singapore", "Inline Skating Lessons Singapore", "Rollerblading School SG", "Kids Skating Classes Singapore", "Adult Inline Skating SG", "SRSC Rollercross Singapore", "ICP Certified Skating Coaches"],
+  description: "Singapore's premier inline skating school established in 2024. Certified NROC and SRF coaches providing progressive lessons for kids and adults at Jurong Lake Gardens.",
+  keywords: ["DreamSkates Academy Singapore", "Inline Skating Lessons Singapore", "Rollerblading School SG", "Kids Skating Classes Singapore", "Adult Inline Skating SG", "SRSC Rollercross Singapore", "NROC Certified Skating Coaches"],
   openGraph: {
     title: "DreamSkates Academy Singapore",
     description: "Master the wheels with Singapore's premier inline skating academy. Professional progressive coaching for all ages.",
@@ -55,7 +55,7 @@ export default function RootLayout({
           },
           "contactPoint": {
             "@type": "ContactPoint",
-            "telephone": "+65 8425 8329",
+            "telephone": "+65 8854 9745",
             "contactType": "customer service",
             "email": "dreamskatesacademy@gmail.com"
           },

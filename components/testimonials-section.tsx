@@ -63,7 +63,7 @@ const DEFAULT_REVIEWS: Review[] = [
     badge: "Local Guide · 18 reviews",
     timeAgo: "2 weeks ago",
     rating: 5,
-    location: "East Coast Park Hub",
+    location: "Jurong Lake Gardens Hub",
     text: "DreamSkates Academy has been incredible for our 6-year-old son. He went from trembling on the wheels to confident balance glides and safe heel braking within just 4 sessions! The coaches are remarkably patient, encouraging, and strict on pad safety.",
     helpfulCount: 14,
     isFeatured: true
@@ -76,7 +76,7 @@ const DEFAULT_REVIEWS: Review[] = [
     badge: "Verified Parent",
     timeAgo: "3 weeks ago · 🌐",
     rating: 5,
-    location: "Bishan Park Hub",
+    location: "Jurong Lake Gardens Hub",
     text: "Top tier coaching team! Dhanush and the instructors break down stride mechanics and safe fall drills so intuitively. My daughter used to be terrified of falling, now she counts down the days until her weekend session.",
     reactions: "👍 ❤️ 28",
     isFeatured: true
@@ -89,7 +89,7 @@ const DEFAULT_REVIEWS: Review[] = [
     badge: "Verified Reviewer · 8 reviews",
     timeAgo: "a month ago",
     rating: 5,
-    location: "Jurong Lake Gardens",
+    location: "Jurong Lake Gardens Hub",
     text: "Joined the adult beginner batch with zero sports background. In 6 weeks, I learned proper stride pacing, parallel turns, and how to safely carve around cyclists. Very empowering, supportive, and fun workout for working adults!",
     helpfulCount: 19,
     isFeatured: true
@@ -102,7 +102,7 @@ const DEFAULT_REVIEWS: Review[] = [
     badge: "Parent of 2 Skaters",
     timeAgo: "1 month ago · 🌐",
     rating: 5,
-    location: "Clementi Sports Hall",
+    location: "Jurong Lake Gardens Hub",
     text: "Outstanding coach-to-student ratio. They never rush learners into speed before balance is 100% solid. Full knee, elbow, and wrist guard protocol checks every single session. Best inline skating school in Singapore without a doubt.",
     reactions: "👍 21",
     isFeatured: true
@@ -115,7 +115,7 @@ const DEFAULT_REVIEWS: Review[] = [
     badge: "Local Guide · 32 reviews",
     timeAgo: "2 months ago",
     rating: 5,
-    location: "East Coast Park Hub",
+    location: "Jurong Lake Gardens Hub",
     text: "Both my 5-year-old and 8-year-old joined the Sunday classes. Coaches teach discipline with high energy and smiles. The kids earned their Stage 2 certification stickers and are so proud of their medals!",
     helpfulCount: 16,
     isFeatured: true
@@ -128,7 +128,7 @@ const DEFAULT_REVIEWS: Review[] = [
     badge: "Active Skater",
     timeAgo: "2 months ago · 🌐",
     rating: 5,
-    location: "Bishan Park Hub",
+    location: "Jurong Lake Gardens Hub",
     text: "Highly recommended for anyone looking to compete or skate recreationally. The rollercross track drills and agility cones challenge learners while building genuine core balance. Truly passionate coaches.",
     reactions: "👍 ❤️ 34",
     isFeatured: true

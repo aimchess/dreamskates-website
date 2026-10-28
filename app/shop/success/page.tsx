@@ -94,7 +94,7 @@ function SuccessContent() {
           </Link>
 
           <a
-            href="https://wa.me/6584258329"
+            href="https://wa.me/6588549745"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3.5 rounded-full font-black text-xs uppercase tracking-wider shadow-md active:scale-95 transition-all"

@@ -85,7 +85,7 @@ export default function InstructorsBanner() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="text-slate-100 text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed mb-8 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] font-medium"
         >
-          Learn from internationally certified ICP coaches and national athletes dedicated to technique, safety, and fearless confidence on wheels.
+          Learn from NROC certified coaches and national athletes dedicated to technique, safety, and fearless confidence on wheels.
         </motion.p>
 
         {/* Center Breadcrumbs & Action */}

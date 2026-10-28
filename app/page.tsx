@@ -14,8 +14,7 @@ export default function HomePage() {
       <main>
         <HeroSection />
         <AboutSection />
-        <ProgramsSection />
-        <CoachCarousel />
+        
         <WhyChooseUsSection/>
         <AchievementsSection/>
         <TestimonialsSection />

@@ -16,8 +16,8 @@ export default function WhyChooseUsSection() {
       number: 1,
       badgeBg: 'bg-[#00a6ff]',
       tabBg: 'bg-[#d8f3ff]',
-      title: 'ICP & SRF Certified Coaching',
-      description: 'Expert instruction by certified coaches following Singapore Rollersports Federation and international ICP safety standards.',
+      title: 'NROC & SRF Certified Coaching',
+      description: 'Expert instruction by certified coaches following Singapore Rollersports Federation and Sport Singapore NROC safety standards.',
     },
     {
       number: 3,
@@ -55,8 +55,8 @@ export default function WhyChooseUsSection() {
       number: 6,
       badgeBg: 'bg-[#ff5b79]',
       tabBg: 'bg-[#ffe2e6]',
-      title: 'Premier Islandwide Hubs',
-      description: 'Convenient weekend and weekday training grounds at East Coast Park, Bishan, Clementi, and Jurong Lake.',
+      title: 'Jurong Lake Gardens Hub',
+      description: 'Convenient weekend and weekday training grounds at Jurong Lake Gardens Lakeside Promenade.',
     },
   ];
 
@@ -133,7 +133,7 @@ export default function WhyChooseUsSection() {
 
         {/* Bottom Social Proof Bar */}
         <div className="mt-12 md:mt-16 pt-8 border-t border-slate-100 flex flex-wrap justify-center gap-6 md:gap-10 opacity-70">
-           {['Certified ICP Instructors', 'Singapore Rollersports Federation Aligned', '100% Safety Pad Protocol', 'East Coast & Bishan Hubs'].map((text, i) => (
+           {['Certified NROC Coaches', 'Singapore Rollersports Federation Aligned', '100% Safety Pad Protocol', 'Jurong Lake Gardens Hub'].map((text, i) => (
              <div key={i} className="flex items-center gap-2 font-bold text-slate-600 uppercase tracking-widest text-[9px] md:text-[10px]">
                <CheckCircle2 size={14} className="text-blue-600" /> {text}
              </div>

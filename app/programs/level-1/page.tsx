@@ -75,7 +75,7 @@ export default function Level1Page() {
       title: "Scissor Roll",
       tagline: "The secret to gliding safely over road cracks, bumps, and pavers",
       description: "By placing one skate ahead of the other in a staggered 'scissor' stance, the skater creates an elongated wheelbase that prevents tipping when encountering pavement cracks, tactile ground tiles, or small debris. An absolute must for Singapore park connectors.",
-      keyTakeaway: "Essential stability for outdoor tracks, East Coast Park, and street navigation.",
+      keyTakeaway: "Essential stability for outdoor tracks, park connectors, and street navigation.",
       badge: "Road Ready",
       img: "/level1-play-games.jpg"
     },
@@ -154,7 +154,7 @@ export default function Level1Page() {
     },
     {
       q: "Where are Level 1 classes conducted in Singapore?",
-      a: "We operate multiple scenic, safe outdoor and indoor training locations including East Coast Park (Cyclist Park & Rink), Bishan-Ang Mo Kio Park, and our sheltered training grounds."
+      a: "All our training sessions are conducted at Jurong Lake Gardens, Singapore's premier open lakeside training grounds."
     }
   ];
 
@@ -258,11 +258,11 @@ export default function Level1Page() {
                 onClick={openDemoModal}
                 className="px-8 py-3.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-black text-xs sm:text-sm uppercase tracking-wider transition-all shadow-xl shadow-blue-500/25 active:scale-95 cursor-pointer flex items-center gap-2"
               >
-                <span>Book Free Trial Class</span>
+                <span>Book Trial ($40 for 1 Hour)</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
               <a
-                href="https://wa.me/6584258329?text=Hi%20DreamSkates!%20I'm%20interested%20in%20enrolling%20my%20child%20in%20Level%201."
+                href="https://wa.me/6588549745?text=Hi%20DreamSkates!%20I'm%20interested%20in%20enrolling%20my%20child%20in%20Level%201."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-6 py-3.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-all active:scale-95 text-center"
@@ -311,81 +311,63 @@ export default function Level1Page() {
       </section>
 
       {/* =========================================================================
-          SECTION 2: KIDS LEARN BEST THROUGH PLAY (WITH ACTION IMAGE)
+          SECTION 2: LEVEL 1 VIDEO DEMONSTRATION
           ========================================================================= */}
-      <section className="py-16 sm:py-20 bg-gradient-to-br from-blue-900 via-indigo-950 to-slate-950 text-white relative overflow-hidden">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-12 max-w-7xl relative z-10">
-          
-          <div className="grid lg:grid-cols-12 gap-10 items-center mb-14">
+      <section className="py-14 sm:py-18 bg-gradient-to-br from-blue-950 via-slate-900 to-slate-950 text-white relative overflow-hidden">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-12 max-w-6xl relative z-10">
+          <div className="grid lg:grid-cols-12 gap-8 items-center">
             
             <div className="lg:col-span-7 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-black uppercase tracking-wider">
-                <Gamepad2 className="w-4 h-4" />
-                <span>Our Play-Based Pedagogy</span>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-cyan-300 text-xs font-black uppercase tracking-wider">
+                <Sparkles className="w-4 h-4 text-cyan-400" />
+                <span>Level 1 Video Demonstration</span>
               </div>
-              <h2 className="text-3xl sm:text-4xl md:text-4xl font-black uppercase italic tracking-tight text-white leading-[1.08]">
-                Not Forgetting Games! <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-yellow-300">
-                  Kids Learn Best Through Play
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase italic tracking-tight text-white leading-tight">
+                Watch Level 1 In Action <br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">
+                  Foundation &amp; Balance
                 </span>
               </h2>
-              <p className="text-slate-200 text-sm sm:text-base leading-relaxed font-normal">
-                Children don&apos;t build muscle memory by listening to dry technical lectures. They learn by chasing cones, weaving through safari circuits, laughing with friends, and competing in obstacle games.
+              <p className="text-slate-300 text-xs sm:text-sm leading-relaxed font-normal">
+                See how our NROC-certified coaches guide young skaters through upright stance, safe falling, swizzle propulsion, and reliable stopping at Jurong Lake Gardens.
               </p>
-              <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
-                When a child is giggling, their anxiety vanishes. Natural balance takes over, falling turns into laughter, and skating skills are mastered 3x faster than traditional drills.
-              </p>
+              <div className="pt-2 flex flex-wrap gap-3">
+                <button
+                  onClick={openDemoModal}
+                  className="py-3 px-6 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-black text-xs uppercase tracking-wider transition-all shadow-lg cursor-pointer"
+                >
+                  Book Trial ($40 for 1 Hour)
+                </button>
+                <a
+                  href="https://wa.me/6588549745?text=Hi%20DreamSkates!%20I'm%20interested%20in%20Level%201%20Foundation%20program."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="py-3 px-5 rounded-2xl border border-white/20 hover:bg-white/10 text-white font-bold text-xs uppercase tracking-wider transition-all"
+                >
+                  WhatsApp Coach
+                </a>
+              </div>
             </div>
 
-            {/* REALISTIC PHOTO 2: COACH & KIDS PLAYING CONE GAMES */}
-            <div className="lg:col-span-5 relative">
-              <div className="relative rounded-3xl overflow-hidden border-4 border-amber-400/30 shadow-2xl">
-                <img 
-                  src="/level1-play-games.jpg" 
-                  alt="Coach guiding kids on roller skates playing cone games in Singapore" 
-                  className="w-full h-auto object-cover"
+            <div className="lg:col-span-5 flex justify-center">
+              <div className="relative w-full max-w-[280px] sm:max-w-[320px] aspect-[9/16] rounded-3xl overflow-hidden border-4 border-slate-800 shadow-2xl bg-black group">
+                <video
+                  src="/level-1.mp4"
+                  controls
+                  playsInline
+                  preload="metadata"
+                  poster="/level1-stand-fall.jpg"
+                  className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
-                <div className="absolute bottom-4 left-4 right-4">
-                  <span className="text-[10px] font-black uppercase tracking-wider text-amber-300 block">
-                    Active Game Time
-                  </span>
-                  <span className="text-xs font-bold text-white">
-                    Slalom Safari &amp; Traffic Light Game Drills
+                <div className="absolute top-3 left-3 pointer-events-none">
+                  <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-blue-600 text-white shadow-md">
+                    Level 1 Demo
                   </span>
                 </div>
               </div>
             </div>
 
           </div>
-
-          {/* 4 Games Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {games.map((game, i) => (
-              <div 
-                key={i} 
-                className="p-5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 hover:bg-white/15 transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <div className="text-3xl mb-3">{game.icon}</div>
-                  <span className="inline-block px-2 py-0.5 rounded bg-white/20 text-white text-[9px] font-black uppercase tracking-wider mb-2">
-                    {game.tag}
-                  </span>
-                  <h3 className="text-lg font-black uppercase italic text-white mb-1.5">
-                    {game.name}
-                  </h3>
-                  <p className="text-xs text-white/80 leading-relaxed font-normal">
-                    {game.desc}
-                  </p>
-                </div>
-                <div className="mt-4 pt-2.5 border-t border-white/10 flex items-center gap-1.5 text-[11px] font-bold text-amber-300">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>Effortless Muscle Memory</span>
-                </div>
-              </div>
-            ))}
-          </div>
-
         </div>
       </section>
 
@@ -580,7 +562,7 @@ export default function Level1Page() {
               Level 1 Lesson Options: <span className="text-blue-600">Private &amp; Group</span>
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 font-medium">
-              Duration of each Lesson is <strong>60 min</strong> (Trial: <strong>45 min</strong>). All skates and protective gear provided!
+              Duration of each lesson is <strong>60 min</strong> (Trial: <strong>1 Hour for S$ 40</strong>). Free rental skates and gear provided!
             </p>
           </div>
 
@@ -588,12 +570,12 @@ export default function Level1Page() {
             <div className="text-xs">
               <span className="font-extrabold text-slate-900 block">Coach Viv / Coach Leo</span>
               <a 
-                href="https://wa.me/6584258329?text=Hi%20Coach%20Viv%20and%20Leo!%20I'm%20inquiring%20about%20Level%201%20lessons%20at%20Jurong%20Lake%20Gardens."
+                href="https://wa.me/6588549745?text=Hi%20Coach%20Viv%20and%20Leo!%20I'm%20inquiring%20about%20Level%201%20lessons%20at%20Jurong%20Lake%20Gardens."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-black text-blue-600 hover:underline flex items-center gap-1"
               >
-                <span>WhatsApp: 8425 8329</span>
+                <span>WhatsApp: 8854 9745</span>
               </a>
             </div>
           </div>
@@ -606,18 +588,18 @@ export default function Level1Page() {
                 First-Timers
               </span>
               <h4 className="text-base font-black uppercase italic text-slate-900 mb-1">
-                Trial Class (45min)
+                Trial Class ($40 / 1 Hr)
               </h4>
-              <p className="text-xs text-blue-600 font-bold mb-2">All gear &amp; skates provided</p>
+              <p className="text-xs text-blue-600 font-bold mb-2">Free rental skates and gear</p>
               <p className="text-xs text-slate-500 leading-relaxed mb-3">
-                1-on-1 trial to test balance, overcome fear on safe mats, and experience our play-based teaching.
+                Full 1-hour assessment to test balance, stance, and glides on safe surfaces with NROC certified coaches.
               </p>
             </div>
             <button
               onClick={openDemoModal}
               className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-xs uppercase tracking-wider text-center transition-all cursor-pointer shadow-xs"
             >
-              Book Trial
+              Book Trial ($40)
             </button>
           </div>
 
@@ -635,7 +617,7 @@ export default function Level1Page() {
               </p>
             </div>
             <a
-              href="https://wa.me/6584258329?text=Hi%20Coach%20Viv%20and%20Leo!%20I'm%20interested%20in%201%20PAX%20Private%20Level%201%20lessons."
+              href="https://wa.me/6588549745?text=Hi%20Coach%20Viv%20and%20Leo!%20I'm%20interested%20in%201%20PAX%20Private%20Level%201%20lessons."
               target="_blank"
               rel="noopener noreferrer"
               className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider text-center block transition-all"
@@ -658,7 +640,7 @@ export default function Level1Page() {
               </p>
             </div>
             <a
-              href="https://wa.me/6584258329?text=Hi%20Coach%20Viv%20and%20Leo!%20I'm%20interested%20in%202%20PAX%20or%203%20PAX%20Level%201%20lessons."
+              href="https://wa.me/6588549745?text=Hi%20Coach%20Viv%20and%20Leo!%20I'm%20interested%20in%202%20PAX%20or%203%20PAX%20Level%201%20lessons."
               target="_blank"
               rel="noopener noreferrer"
               className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider text-center block transition-all"

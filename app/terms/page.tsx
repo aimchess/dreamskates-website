@@ -144,7 +144,7 @@ export default function TermsPage() {
                   Email: dreamskatesacademy@gmail.com
                 </Badge>
                 <Badge className="bg-green-500/10 text-green-700 border border-green-500/20 px-4 py-2">
-                  WhatsApp: +65 8425 8329
+                  WhatsApp: +65 8854 9745
                 </Badge>
               </div>
             </div>

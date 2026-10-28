@@ -67,7 +67,7 @@ const AboutSection: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
                 "Structured Curriculum",
-                "ICP & SRF Certified Coaches",
+                "NROC & SRF Certified Coaches",
                 "Safety-First Approach",
                 "Personalized Attention"
               ].map((item, i) => (

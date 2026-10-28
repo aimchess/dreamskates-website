@@ -231,21 +231,6 @@ export default function ProgramsSection() {
                   Ideal for first-time skaters. Kids master upright balance, fall prevention, steady glides, and reliable stops.
                 </p>
 
-                {/* PLAY-BASED CALLOUT (Compact Light) */}
-                <div className="mb-4 p-3 rounded-xl bg-amber-50 border border-amber-200/80 flex items-start gap-2.5">
-                  <div className="w-7 h-7 rounded-lg bg-amber-500 text-white flex items-center justify-center shrink-0 text-xs font-black shadow-xs">
-                    <Gamepad2 className="w-4 h-4" />
-                  </div>
-                  <div className="text-xs">
-                    <span className="font-black text-amber-900 uppercase tracking-wide">
-                      Kids Learn Best Through Play!
-                    </span>
-                    <p className="text-amber-800 text-[11px] leading-snug mt-0.5">
-                      Every session includes fun obstacle circuits and games (Traffic Lights, Slalom Cones, Limbo Roll) so kids build natural reflexes with zero fear.
-                    </p>
-                  </div>
-                </div>
-
                 {/* Skills Compact List */}
                 <div className="space-y-1.5 mb-5">
                   <span className="text-[11px] font-black uppercase tracking-wider text-slate-400 block mb-1">
@@ -411,13 +396,13 @@ export default function ProgramsSection() {
               <div className="text-xs min-w-0">
                 <span className="font-extrabold text-slate-900 block truncate">Coach Viv / Coach Leo</span>
                 <a 
-                  href="https://wa.me/6584258329?text=Hi%20Coach%20Viv%20and%20Leo!%20I'm%20inquiring%20about%20DreamSkates%20lessons%20at%20Jurong%20Lake%20Gardens."
+                  href="https://wa.me/6588549745?text=Hi%20Coach%20Viv%20and%20Leo!%20I'm%20inquiring%20about%20DreamSkates%20lessons%20at%20Jurong%20Lake%20Gardens."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-black text-blue-600 hover:underline flex items-center gap-1"
                 >
                   <MessageCircle className="w-3 h-3 text-emerald-600 shrink-0" />
-                  <span>8425 8329 (WhatsApp)</span>
+                  <span>8854 9745 (WhatsApp)</span>
                 </a>
               </div>
             </div>
@@ -476,7 +461,7 @@ export default function ProgramsSection() {
                     </button>
                   ) : (
                     <a
-                      href={`https://wa.me/6584258329?text=Hi%20Coach%20Viv%20and%20Leo!%20I'm%20interested%20in%20the%20${encodeURIComponent(fmt.title)}%20package.`}
+                      href={`https://wa.me/6588549745?text=Hi%20Coach%20Viv%20and%20Leo!%20I'm%20interested%20in%20the%20${encodeURIComponent(fmt.title)}%20package.`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-full py-2 px-3 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold text-[11px] uppercase tracking-wider text-center block transition-all"

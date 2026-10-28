@@ -21,16 +21,16 @@ export default function OnlineCoachingPage() {
   const [selectedPackage, setSelectedPackage] = useState("")
 
   const packages = [
-    { name: "Video Stride Analysis", price: "S$ 45", duration: "Virtual / Async", description: "Send us a video of your skating stride. Our ICP head coach breaks down your posture, push-off, and edge control with annotated video review.", features: ["Frame-by-frame video review", "Technique correction notes", "Targeted drill recommendations", "WhatsApp feedback within 48h"], color: "from-blue-700 to-indigo-700", popular: false },
-    { name: "Single 1-on-1 Session", price: "S$ 90", duration: "60 minutes", description: "Dedicated private coaching at your preferred Singapore park (ECP, Bishan, Clementi) focusing on your specific learning goals.", features: ["Exclusive 1-on-1 coach attention", "Safe fall & balance foundation", "Direct biomechanical guidance", "Gear setup inspection"], color: "from-blue-600 to-cyan-600", popular: true },
+    { name: "Video Stride Analysis", price: "S$ 45", duration: "Virtual / Async", description: "Send us a video of your skating stride. Our NROC head coach breaks down your posture, push-off, and edge control with annotated video review.", features: ["Frame-by-frame video review", "Technique correction notes", "Targeted drill recommendations", "WhatsApp feedback within 48h"], color: "from-blue-700 to-indigo-700", popular: false },
+    { name: "Single 1-on-1 Session", price: "S$ 90", duration: "60 minutes", description: "Dedicated private coaching at Jurong Lake Gardens focusing on your specific learning goals.", features: ["Exclusive 1-on-1 coach attention", "Safe fall & balance foundation", "Direct biomechanical guidance", "Gear setup inspection"], color: "from-blue-600 to-cyan-600", popular: true },
     { name: "4-Session Private Pass", price: "S$ 320", duration: "4 x 60 min", description: "Accelerate your mastery with weekly individualized coaching, rapid milestone assessments, and tailored drills.", features: ["Weekly progress milestones", "Braking & crossover mastery", "Park connector road confidence", "Flexible rescheduling"], color: "from-indigo-700 to-blue-700", popular: false },
     { name: "Competition Rollercross Pass", price: "S$ 600", duration: "8 x 60 min", description: "Intensive 1-on-1 training for competitive racers preparing for the Singapore Rollersports Championships.", features: ["Sprint start & turn acceleration", "Slalom obstacle agility", "Pacing & race strategy", "Video telemetry & timing"], color: "from-slate-900 to-blue-900", popular: false },
   ]
 
   const coaches = [
-    { name: "Coach Nithin", rating: "ICP Level 2", price: "S$ 90/hr", speciality: "Stride Biomechanics & Speed" },
-    { name: "Coach Darren Tan", rating: "ICP Level 1", price: "S$ 85/hr", speciality: "Agility & Safe Falling" },
-    { name: "Coach Marcus Tan", rating: "ICP Certified", price: "S$ 80/hr", speciality: "Urban Cruising & Braking" },
+    { name: "Coach Nithin", rating: "NROC Coach", price: "S$ 90/hr", speciality: "Stride Biomechanics & Speed" },
+    { name: "Coach Darren Tan", rating: "NROC Coach", price: "S$ 85/hr", speciality: "Agility & Safe Falling" },
+    { name: "Coach Marcus Tan", rating: "NROC Certified", price: "S$ 80/hr", speciality: "Urban Cruising & Braking" },
     { name: "Coach Rachel Lim", rating: "Fitness & Skate", price: "S$ 80/hr", speciality: "Cone Slalom & Core Balance" },
   ]
 

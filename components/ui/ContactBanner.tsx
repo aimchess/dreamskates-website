@@ -100,8 +100,8 @@ const ContactBanner: React.FC = () => {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="text-slate-200 text-sm sm:text-base md:text-lg max-w-3xl mx-auto leading-relaxed mb-7 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] font-normal"
         >
-          Have questions about our <strong className="text-white font-bold">4-Stage Progression Curriculum</strong>, weekend trial classes, or gear sizing? 
-          Connect with Singapore&apos;s certified ICP inline coaching team across our islandwide park training hubs.
+          Have questions about our <strong className="text-white font-bold">4-Stage Progression Curriculum</strong>, trial classes, or gear sizing? 
+          Connect with Singapore&apos;s certified NROC inline coaching team at Jurong Lake Gardens.
         </motion.p>
 
         {/* Quick Highlights Pill Row */}
@@ -113,7 +113,7 @@ const ContactBanner: React.FC = () => {
         >
           <div className="flex items-center gap-2 bg-slate-900/80 backdrop-blur-md border border-white/10 px-3.5 py-2 rounded-xl text-slate-200 text-xs font-semibold">
             <MapPin className="w-4 h-4 text-cyan-400 shrink-0" />
-            <span className="truncate">4 SG Hubs + Condo</span>
+            <span className="truncate">Jurong Lake Gardens</span>
           </div>
           <div className="flex items-center gap-2 bg-slate-900/80 backdrop-blur-md border border-white/10 px-3.5 py-2 rounded-xl text-slate-200 text-xs font-semibold">
             <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
@@ -121,11 +121,11 @@ const ContactBanner: React.FC = () => {
           </div>
           <div className="flex items-center gap-2 bg-slate-900/80 backdrop-blur-md border border-white/10 px-3.5 py-2 rounded-xl text-slate-200 text-xs font-semibold">
             <Clock className="w-4 h-4 text-amber-400 shrink-0" />
-            <span className="truncate">Quick Same-Day Reply</span>
+            <span className="truncate">Quick WhatsApp Reply</span>
           </div>
           <div className="flex items-center gap-2 bg-slate-900/80 backdrop-blur-md border border-white/10 px-3.5 py-2 rounded-xl text-slate-200 text-xs font-semibold">
             <Award className="w-4 h-4 text-blue-400 shrink-0" />
-            <span className="truncate">Certified ICP Coaches</span>
+            <span className="truncate">NROC Certified Coaches</span>
           </div>
         </motion.div>
 
@@ -143,17 +143,17 @@ const ContactBanner: React.FC = () => {
           </nav>
 
           <a 
-            href="https://wa.me/6584258329"
+            href="https://wa.me/6588549745"
             target="_blank"
             rel="noopener noreferrer"
             className="group inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white px-5 sm:px-6 py-2.5 rounded-full transition-all text-xs font-black uppercase tracking-wider shadow-xl shadow-emerald-900/40 active:scale-95"
           >
             <MessageCircle className="w-4 h-4 fill-white" />
-            <span>Chat +65 8425 8329</span>
+            <span>Chat +65 8854 9745</span>
           </a>
 
           <a 
-            href="tel:+6584258329"
+            href="tel:+6588549745"
             className="group inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white px-5 sm:px-6 py-2.5 rounded-full transition-all text-xs font-black uppercase tracking-wider shadow-xl shadow-blue-900/40 active:scale-95"
           >
             <Phone className="w-3.5 h-3.5" />

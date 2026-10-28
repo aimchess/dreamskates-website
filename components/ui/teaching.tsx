@@ -131,7 +131,7 @@ export default function MissionSection() {
             <div className="flex flex-wrap gap-4">
               <div className="flex items-center gap-4 bg-white/5 backdrop-blur-sm border border-white/10 px-8 py-5 rounded-3xl group hover:bg-white/10 transition-colors">
                 <CheckCircle2 className="text-blue-500" size={24} />
-                <span className="text-white font-bold text-sm uppercase tracking-[0.15em]">ICP & SRF Certified Coaching</span>
+                <span className="text-white font-bold text-sm uppercase tracking-[0.15em]">NROC & SRF Certified Coaching</span>
               </div>
               <div className="flex items-center gap-4 bg-white/5 backdrop-blur-sm border border-white/10 px-8 py-5 rounded-3xl group hover:bg-white/10 transition-colors">
                 <CheckCircle2 className="text-blue-500" size={24} />

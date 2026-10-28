@@ -33,9 +33,9 @@ export async function POST(req: NextRequest) {
       age,
       experience = "Beginner",
       centreName = "Jurong Lake Gardens",
-      coachName = "Leo",
+      coachName,
       day = "Sat",
-      time = "16:00",
+      time = "10:00",
       classDate,
       notes,
     } = body;
@@ -116,24 +116,30 @@ export async function POST(req: NextRequest) {
           centreId = newCentreId;
         }
 
-        // 2. Resolve Coach
-        const coaches: any = await sql.query(
-          `SELECT c.id, u.name 
-           FROM coaches c 
-           JOIN users u ON c.user_id = u.id 
-           WHERE c.active = true 
-           ORDER BY (u.name ILIKE $1) DESC LIMIT 1`,
-          [`%${coachName}%`]
-        );
-        let coachId = coaches[0]?.id;
-        let resolvedCoachName = coaches[0]?.name || coachName;
+        // 2. Resolve Coach (auto-assigned from slot or active coaches)
+        let resolvedCoachName = "Coach (Assigned by LMS)";
+        let coachId: string | null = null;
+        if (coachName) {
+          const coaches: any = await sql.query(
+            `SELECT c.id, u.name 
+             FROM coaches c 
+             JOIN users u ON c.user_id = u.id 
+             WHERE c.active = true 
+             ORDER BY (u.name ILIKE $1) DESC LIMIT 1`,
+            [`%${coachName}%`]
+          );
+          if (coaches[0]) {
+            coachId = coaches[0].id;
+            resolvedCoachName = coaches[0].name;
+          }
+        }
 
         if (!coachId) {
           const anyCoach: any = await sql.query(
-            `SELECT c.id, u.name FROM coaches c JOIN users u ON c.user_id = u.id WHERE c.active = true LIMIT 1`
+            `SELECT c.id, u.name FROM coaches c JOIN users u ON c.user_id = u.id WHERE c.active = true ORDER BY RANDOM() LIMIT 1`
           );
           coachId = anyCoach[0]?.id;
-          resolvedCoachName = anyCoach[0]?.name || "Coach Leo";
+          resolvedCoachName = anyCoach[0]?.name || "NROC Certified Coach";
         }
 
         // 3. Find or Create Family
@@ -321,7 +327,7 @@ export async function POST(req: NextRequest) {
       `*Platform Status:* Booked directly into DreamSkates OS%0A` +
       `-------------------------------------------`;
 
-    const whatsappUrl = `https://wa.me/6584258329?text=${whatsappMessage}`;
+    const whatsappUrl = `https://wa.me/6588549745?text=${whatsappMessage}`;
 
     return NextResponse.json({
       success: true,

@@ -103,7 +103,7 @@ const CoursesSection: React.FC = () => {
             All trial lessons are <b>1 Hour for S$ 40</b> with full equipment rental included.
           </p>
           <p className="mt-2 text-xs text-gray-500 font-semibold">
-            Venues: <strong>East Coast Park • Bishan • Clementi • Jurong</strong> · All Prices in <strong>SGD (S$)</strong>
+            Venue: <strong>Jurong Lake Gardens Hub</strong> · All Prices in <strong>SGD (S$)</strong>
           </p>
         </div>
 
@@ -120,7 +120,7 @@ const CoursesSection: React.FC = () => {
                 Ready to try inline skating? 1 Hour for just S$ 40
               </h3>
               <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
-                Experience our certified coaching assessment at any of our 4 park hubs. Includes all pro skates and safety pads free of charge. Settle securely via Stripe in seconds.
+                Experience our NROC certified coaching assessment at Jurong Lake Gardens. Free rental skates and gear included. Settle securely via Stripe in seconds.
               </p>
             </div>
 

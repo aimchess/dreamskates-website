@@ -5,10 +5,10 @@ Official website for **DreamSkates Academy Singapore** (UEN: `53497280B`), Singa
 
 ## Brand Identity & Values
 - **Colors**: Midnight Black (`#06090e`), Electric Royal Blue (`#2563eb`), Ice Blue (`#60a5fa`), Crisp White (`#ffffff`)
-- **Accreditation**: ICP (Inline Certification Program) & Singapore Rollersports Federation (SRF) aligned
-- **Venues**: East Coast Park (ECP), Bishan - Ang Mo Kio Park, Clementi, Jurong Lake Gardens, NTU Community
+- **Accreditation**: NROC (National Registry of Coaches) & Singapore Rollersports Federation (SRF) aligned
+- **Venues**: Jurong Lake Gardens Hub
 - **Contact**:
-  - WhatsApp: `+65 8425 8329`
+  - WhatsApp: `+65 8854 9745`
   - Instagram: `@dreamskatesacademy`
   - TikTok: `@dreamskatesacademy`
   - Linktree: `linktr.ee/dreamskatesacademy`

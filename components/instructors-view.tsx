@@ -54,8 +54,8 @@ const coachesList: CoachProfile[] = [
     image: "/4.webp",
     experience: "8+ Years",
     students: "350+ Trained",
-    certification: "ICP Level 2 Certified • SRSC Circuit Coach",
-    locations: "East Coast Park Hub & Bishan Park",
+    certification: "NROC Level 2 Certified • SRSC Circuit Coach",
+    locations: "Jurong Lake Gardens Hub",
     rating: 5.0,
     specializations: [
       "Rollercross Racing",
@@ -65,10 +65,10 @@ const coachesList: CoachProfile[] = [
     ],
     bio: "Specializing in competitive speed skating and rollercross obstacle agility, Coach Marcus has guided numerous young athletes through local club circuits and the Singapore Rollersports Championships (SRSC). He breaks down stride physics to eliminate wasted energy and build effortless speed.",
     achievements: [
-      "Certified ICP Level 2 Instructor",
+      "Certified NROC Level 2 Coach",
       "SRSC Rollercross Podium Coach",
       "CPR + AED & Sports First Aid SG Certified",
-      "Lead Route Instructor for East Coast Park Clinics"
+      "Lead Route Coach for Jurong Lake Gardens Hub"
     ],
     quote: "Power in skating comes from precision biomechanics, not brute force. Master your edges first, and speed will follow naturally."
   },
@@ -79,8 +79,8 @@ const coachesList: CoachProfile[] = [
     image: "/15.webp",
     experience: "6+ Years",
     students: "400+ Trained",
-    certification: "ICP Certified • Youth First Aid SG",
-    locations: "Bishan Park Hub & Clementi",
+    certification: "NROC Certified • Youth First Aid SG",
+    locations: "Jurong Lake Gardens Hub",
     rating: 5.0,
     specializations: [
       "Toddlers & Kids (Ages 4–10)",
@@ -90,7 +90,7 @@ const coachesList: CoachProfile[] = [
     ],
     bio: "Renowned for her boundless enthusiasm and gentle patience, Coach Rachel specializes in eliminating balance anxiety for early skaters. Her game-based syllabus transforms hesitant first-timers into smiling, eager gliders within single sessions.",
     achievements: [
-      "ICP Certified International Instructor",
+      "NROC Certified Coach",
       "Specialist in Early Childhood Sports Development",
       "Author of DreamSkates 'Zero Tears' Fall Protocol",
       "Over 400 Children Guided with 100% Safety Record"
@@ -104,7 +104,7 @@ const coachesList: CoachProfile[] = [
     image: "/11.webp",
     experience: "7+ Years",
     students: "250+ Trained",
-    certification: "National Slalom Finalist • ICP Level 1",
+    certification: "National Slalom Finalist • NROC Coach",
     locations: "Jurong Lake Gardens Hub",
     rating: 4.9,
     specializations: [
@@ -116,7 +116,7 @@ const coachesList: CoachProfile[] = [
     bio: "An accomplished freestyle slalom competitor in Singapore, Coach Daniel coaches skaters on intricate cone routines, rhythm, and body isolation. He turns skating into an expressive, flowing art form with surgical footwork precision.",
     achievements: [
       "Singapore National Slalom Finalist",
-      "ICP Level 1 Certified Instructor",
+      "NROC Certified Coach",
       "Advanced Artistic Footwork & Slide Coach",
       "Judge & Mentor at Singapore Youth Rollersports Meets"
     ],
@@ -129,8 +129,8 @@ const coachesList: CoachProfile[] = [
     image: "/17.webp",
     experience: "5+ Years",
     students: "200+ Trained",
-    certification: "ICP Certified • Sports Biomechanics",
-    locations: "East Coast Park & Clementi",
+    certification: "NROC Certified • Sports Biomechanics",
+    locations: "Jurong Lake Gardens Hub",
     rating: 5.0,
     specializations: [
       "Adult Beginner Batches",
@@ -140,7 +140,7 @@ const coachesList: CoachProfile[] = [
     ],
     bio: "Coach Cheryl champions active adult lifestyle skating across Singapore's Park Connector Network (PCN). She specializes in helping working professionals and parents gain flawless stability, low-impact cardio stamina, and smooth stopping control.",
     achievements: [
-      "Certified ICP Inline Instructor",
+      "Certified NROC Coach",
       "Sports Biomechanics & Ergonomics Specialist",
       "Organizer of Singapore PCN Community Glides",
       "100% Success Rate with Adult Balance Hesitancy"
@@ -154,8 +154,8 @@ const coachesList: CoachProfile[] = [
     image: "/18.webp",
     experience: "6+ Years",
     students: "280+ Trained",
-    certification: "SRSC Circuit Coach • Advanced ICP",
-    locations: "Bishan Park & Jurong Hubs",
+    certification: "SRSC Circuit Coach • Advanced NROC",
+    locations: "Jurong Lake Gardens Hub",
     rating: 4.9,
     specializations: [
       "Powerslide & T-Stop",
@@ -179,8 +179,8 @@ const coachesList: CoachProfile[] = [
     image: "/21.webp",
     experience: "4+ Years",
     students: "180+ Trained",
-    certification: "ICP Level 1 • Youth Sports SG",
-    locations: "Clementi Sports Hub & NTU Campus Group",
+    certification: "NROC Level 1 • Youth Sports SG",
+    locations: "Jurong Lake Gardens Hub",
     rating: 5.0,
     specializations: [
       "Ankle Alignment",
@@ -190,7 +190,7 @@ const coachesList: CoachProfile[] = [
     ],
     bio: "Focusing on the foundational anatomy of skating, Coach Kimberly prevents common beginner pronation habits and develops seamless push-glide transitions for students of all ages and backgrounds.",
     achievements: [
-      "ICP Level 1 Certified Instructor",
+      "NROC Level 1 Certified Coach",
       "Youth Sports SG Certified Coach",
       "Campus Skate Mentor at NTU Singapore",
       "Biomechanics & Ankle Strengthening Specialist"
@@ -304,7 +304,7 @@ export default function InstructorsView({ bannerVariant = "instructors" }: Instr
                     <strong className="text-slate-900 font-semibold"> Singapore Adult Figure Skating Competition</strong>, Vivien Siow established DreamSkates Academy out of a passion for athletic discipline, precision biomechanics, and outdoor agility.
                   </p>
                   <p>
-                    Honored as <strong className="text-slate-900 font-semibold">"Adult Skater of the Month"</strong> by <em>The Rink</em>, she founded DreamSkates to provide Singapore’s youth, teenagers, and adult learners with a structured, encouraging environment backed by international ICP coaching standards and zero-fear fall safety protocols.
+                    Honored as <strong className="text-slate-900 font-semibold">"Adult Skater of the Month"</strong> by <em>The Rink</em>, she founded DreamSkates to provide Singapore’s youth, teenagers, and adult learners with a structured, encouraging environment backed by NROC coaching standards and zero-fear fall safety protocols.
                   </p>
                 </div>
 
@@ -325,7 +325,7 @@ export default function InstructorsView({ bannerVariant = "instructors" }: Instr
                     onClick={openDemoModal}
                     className="w-full sm:w-auto bg-gradient-to-r from-blue-600 via-sky-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white px-6 py-3 rounded-full text-xs sm:text-sm font-black uppercase tracking-wider shadow-lg shadow-blue-500/25 active:scale-95 transition-all cursor-pointer flex items-center justify-center gap-2"
                   >
-                    <span>Book Trial Class</span>
+                    <span>Book 1-Hour Trial ($40)</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
 
@@ -511,7 +511,7 @@ export default function InstructorsView({ bannerVariant = "instructors" }: Instr
                           onClick={openDemoModal}
                           className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-full text-xs sm:text-sm font-black uppercase tracking-wider shadow-md shadow-blue-500/25 active:scale-95 transition-all cursor-pointer flex items-center justify-center gap-2"
                         >
-                          <span>Book Session with {coach.name.split(' ')[1] || coach.name}</span>
+                          <span>Book 1-Hour Trial ($40)</span>
                           <ArrowRight className="w-4 h-4" />
                         </button>
                       </div>
@@ -544,9 +544,9 @@ export default function InstructorsView({ bannerVariant = "instructors" }: Instr
               <div className="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center mx-auto">
                 <ShieldCheck className="w-6 h-6" />
               </div>
-              <h4 className="text-base font-bold text-slate-900 uppercase">ICP Certified Standards</h4>
+              <h4 className="text-base font-bold text-slate-900 uppercase">NROC Certified Coaches</h4>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Adhering to international Inline Certification Program safety benchmarks, stride mechanics, and progressive step levels.
+                Adhering to National Registry of Coaches (NROC) safety benchmarks, stride mechanics, and progressive step levels.
               </p>
             </div>
 

@@ -20,8 +20,8 @@ export default function AboutSection() {
     {
       capsule: "500+ Skaters",
       capsuleColor: "bg-blue-100 text-blue-900 border-blue-200/80",
-      title: "ICP & SRF Certified",
-      desc: "Accredited international safety & coaching standards.",
+      title: "NROC & SRF Certified",
+      desc: "Accredited coaches & proven safety standards.",
       icon: Award,
     },
     {
@@ -39,10 +39,10 @@ export default function AboutSection() {
       icon: Users,
     },
     {
-      capsule: "4 SG Hubs",
+      capsule: "Training Hub",
       capsuleColor: "bg-sky-100 text-sky-900 border-sky-200/80",
-      title: "Islandwide Rinks",
-      desc: "East Coast Park, Bishan, Clementi & Jurong.",
+      title: "Jurong Lake Gardens",
+      desc: "Scenic, safe outdoor training hub with dedicated rinks.",
       icon: MapPin,
     },
   ];
@@ -166,7 +166,7 @@ export default function AboutSection() {
 
             {/* 3. Concise Description Paragraph */}
             <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-              Whether introducing your child to outdoor sports or mastering adult agility, DreamSkates replaces the fear of falling with certified ICP technique, safety drills, and joyful confidence.
+              Whether introducing your child to outdoor sports or mastering adult agility, DreamSkates replaces the fear of falling with NROC certified coaching, safety drills, and joyful confidence.
             </p>
 
             {/* 4. Compact Internal Stats with Branded Capsules */}
@@ -205,13 +205,13 @@ export default function AboutSection() {
             {/* 5. Responsive Side-by-Side Action Buttons (Saves Vertical Space) */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
               
-              {/* Primary Pill Button: Book Free Trial */}
+              {/* Primary Pill Button: Book Trial */}
               <button
                 onClick={openDemoModal}
                 className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs sm:text-sm py-3 px-5 sm:px-6 rounded-full shadow-lg shadow-blue-600/25 hover:shadow-blue-600/35 active:scale-[0.99] transition-all cursor-pointer group"
               >
                 <Calendar className="w-4 h-4 text-white" />
-                <span>Book Free Trial Session</span>
+                <span>Book 1-Hour Trial (S$40)</span>
               </button>
 
               {/* Secondary Pill Button: Explore Curriculum */}

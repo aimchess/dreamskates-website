@@ -165,7 +165,7 @@ export default function MissionVisionSection() {
               </h3>
               <p className="text-slate-600 text-xs sm:text-sm lg:text-[15px] leading-relaxed font-medium">
                 To empower every child, teenager, and adult with fearless balance, 
-                precision stride mechanics, and the lifelong freedom of wheels through certified ICP coaching.
+                precision stride mechanics, and the lifelong freedom of wheels through NROC certified coaching.
               </p>
             </div>
 
@@ -218,7 +218,7 @@ export default function MissionVisionSection() {
               </h3>
               <p className="text-slate-600 text-sm leading-relaxed font-medium">
                 To empower every child, teenager, and adult with fearless balance, 
-                precision stride mechanics, and the lifelong freedom of wheels through certified ICP coaching.
+                precision stride mechanics, and the lifelong freedom of wheels through NROC certified coaching.
               </p>
             </div>
           </div>
@@ -236,7 +236,7 @@ export default function MissionVisionSection() {
             </div>
             <div className="flex items-center gap-2">
               <Award className="w-4 h-4 text-blue-600 shrink-0" />
-              <span>ICP Level 1 & 2 Certified</span>
+              <span>NROC Certified Coaches</span>
             </div>
             <div className="flex items-center gap-2">
               <Users className="w-4 h-4 text-blue-600 shrink-0" />

@@ -21,10 +21,10 @@ export default function BookDemoPage() {
   const { openDemoModal } = useDemoModal();
 
   const features = [
-    { icon: <Clock className="w-6 h-6" />, text: "30-minute interactive session", subtext: "Live with expert coach" },
+    { icon: <Clock className="w-6 h-6" />, text: "1-hour trial session (S$40)", subtext: "With NROC certified coach" },
     { icon: <Target className="w-6 h-6" />, text: "Skill assessment", subtext: "Personalized feedback" },
-    { icon: <BookOpen className="w-6 h-6" />, text: "Sample lesson", subtext: "Experience our teaching" },
-    { icon: <Trophy className="w-6 h-6" />, text: "Growth roadmap", subtext: "Custom learning plan" },
+    { icon: <BookOpen className="w-6 h-6" />, text: "Sample lesson", subtext: "Free rental skates and gear" },
+    { icon: <Trophy className="w-6 h-6" />, text: "Growth roadmap", subtext: "Jurong Lake Gardens Hub" },
   ];
 
   const successStories = [
@@ -142,7 +142,7 @@ export default function BookDemoPage() {
               className="group bg-gradient-to-r from-amber-500 to-yellow-500 text-gray-900 font-bold py-5 px-12 rounded-xl text-lg flex items-center gap-3 shadow-lg hover:scale-105 transition-all duration-300"
             >
               <Calendar className="w-6 h-6" />
-              <span>Join Now</span>
+              <span>Book 1-Hour Trial ($40)</span>
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </button>
             

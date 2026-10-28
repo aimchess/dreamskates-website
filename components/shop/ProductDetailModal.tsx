@@ -121,7 +121,7 @@ export default function ProductDetailModal({ product, onClose }: ProductDetailMo
                   </div>
                   <div className="flex items-center gap-2">
                     <Award size={14} className="text-amber-500 shrink-0" />
-                    <span className="font-semibold">100% ICP Certified &amp; Coach Tested</span>
+                    <span className="font-semibold">100% NROC &amp; Coach Tested</span>
                   </div>
                 </div>
               </div>

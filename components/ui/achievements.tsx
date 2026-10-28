@@ -30,9 +30,9 @@ export default function AchievementsSection() {
     { year: "2024", title: "Singapore Rollersports Championships (SRSC) Rollercross", location: "Singapore", category: "National" },
     { year: "2024", title: "Official Launch & Registration (UEN: 53497280B)", location: "Singapore", category: "Official" },
     { year: "2024", title: "NTU Singapore Campus Skate Interest Group", location: "Jurong West", category: "Community" },
-    { year: "2024", title: "East Coast Park (ECP) Outdoor Training Hub", location: "East Coast", category: "Academy" },
-    { year: "2023", title: "ICP International Certified Coaching Standard", location: "Singapore", category: "Coaching" },
-    { year: "2023", title: "Bishan & Jurong Lake Junior Skating Clinics", location: "Singapore", category: "Youth" },
+    { year: "2024", title: "Jurong Lake Gardens Outdoor Training Hub", location: "Jurong Lake Gardens", category: "Academy" },
+    { year: "2023", title: "NROC Certified Coaching Standard", location: "Singapore", category: "Coaching" },
+    { year: "2023", title: "Jurong Lake Junior Skating Clinics", location: "Singapore", category: "Youth" },
   ];
 
   return (
@@ -60,11 +60,11 @@ export default function AchievementsSection() {
                 </div>
                 <div>
                   <p className="text-xs font-bold text-blue-600 uppercase tracking-widest">Standard</p>
-                  <p className="text-lg font-bold text-slate-900">ICP & SRF Aligned</p>
+                  <p className="text-lg font-bold text-slate-900">NROC & SRF Aligned</p>
                 </div>
               </div>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Structured progressive training aligned with Singapore Rollersports Federation and international ICP coaching standards.
+                Structured progressive training aligned with Singapore Rollersports Federation and NROC coaching standards.
               </p>
             </div>
 

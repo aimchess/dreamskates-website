@@ -56,7 +56,7 @@ const CoachCtaSection: React.FC = () => {
               Finding Your Right <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">Coach</span>
             </h2>
             <p className="text-blue-200 text-sm md:text-lg font-medium">
-              Learn From ICP Certified Inline Skate Coaches Here!
+              Learn From NROC Certified Inline Skate Coaches Here!
             </p>
           </div>
 

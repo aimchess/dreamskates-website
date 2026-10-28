@@ -75,12 +75,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               </span>
               <h4 className="text-2xl font-black uppercase italic">Ready to Roll?</h4>
               <p className="text-xs sm:text-sm text-slate-300">
-                Join Coach Viv &amp; Coach Leo at Jurong Lake Gardens, East Coast Park or Bishan.
+                Join Coach Viv &amp; Coach Leo at Jurong Lake Gardens.
               </p>
             </div>
             <Link href="/bookdemo">
               <button className="bg-blue-600 hover:bg-blue-500 text-white px-8 py-3.5 rounded-full font-black uppercase text-xs flex items-center gap-2 shadow-lg transition-all cursor-pointer">
-                <span>Book Trial Session</span>
+                <span>Book 1-Hour Trial (S$40)</span>
                 <ChevronRight size={16} />
               </button>
             </Link>

@@ -364,7 +364,7 @@ const Header: React.FC = () => {
                 <Instagram className="w-5 h-5" />
               </a>
               <a 
-                href="https://wa.me/6584258329" 
+                href="https://wa.me/6588549745" 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 className="p-2.5 rounded-full bg-slate-100 text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition-colors"

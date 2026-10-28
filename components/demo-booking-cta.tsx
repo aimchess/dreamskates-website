@@ -65,7 +65,7 @@ export default function DemoBookingCTA() {
 
               {/* Compact Subtitle */}
               <p className="text-slate-300 text-xs sm:text-sm font-normal leading-relaxed max-w-lg mx-auto lg:mx-0">
-                Join Singapore&apos;s premier inline skating academy. ICP &amp; SRF certified coaching for kids from age 4, teens, and adult gliders across 4 safe islandwide park hubs.
+                Join Singapore&apos;s premier inline skating academy. NROC &amp; SRF certified coaching for kids from age 4, teens, and adults at Jurong Lake Gardens.
               </p>
 
               {/* Trust Micro-Chips */}
@@ -76,34 +76,34 @@ export default function DemoBookingCTA() {
                 </div>
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-bold text-slate-300">
                   <Award className="w-3.5 h-3.5 text-blue-400" />
-                  <span>ICP &amp; SRF Certified</span>
+                  <span>NROC &amp; SRF Certified</span>
                 </div>
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-bold text-slate-300">
                   <MapPin className="w-3.5 h-3.5 text-rose-400" />
-                  <span>4 Islandwide Hubs</span>
+                  <span>Jurong Lake Gardens Hub</span>
                 </div>
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-bold text-slate-300">
                   <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400" />
-                  <span>Gear Guidance Included</span>
+                  <span>Free Rental Skates &amp; Gear</span>
                 </div>
               </div>
 
               {/* Dual Action Buttons */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-2">
                 
-                {/* 1. Primary: Book Free Trial (Triggers Modal) */}
+                {/* 1. Primary: Book Trial (Triggers Modal) */}
                 <button
                   onClick={openDemoModal}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-black uppercase italic tracking-wider py-3.5 sm:py-3 px-6 sm:px-7 rounded-2xl shadow-xl shadow-blue-600/35 active:scale-95 transition-all text-xs sm:text-sm cursor-pointer group"
                 >
                   <Calendar className="w-4 h-4" />
-                  <span>Book Free Trial</span>
+                  <span>Book Trial ($40 / 1 Hr)</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
                 </button>
 
                 {/* 2. Secondary: Direct WhatsApp Chat */}
                 <a
-                  href="https://wa.me/6584258329"
+                  href="https://wa.me/6588549745"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba5a] text-white font-black uppercase italic tracking-wider py-3.5 sm:py-3 px-5 sm:px-6 rounded-2xl shadow-xl shadow-emerald-500/25 active:scale-95 transition-all text-xs sm:text-sm cursor-pointer"

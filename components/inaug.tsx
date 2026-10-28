@@ -78,7 +78,7 @@ export default function InaugurationSection() {
             </div>
 
             <p className="text-slate-500 text-base leading-relaxed">
-              From our campus skate groups at NTU to premier open training grounds at East Coast Park and Bishan, our skaters train toward real benchmarks including local club challenges and the <strong>Singapore Rollersports Championships (SRSC)</strong> Rollercross competitions.
+              At our premier open training grounds at Jurong Lake Gardens, our skaters train toward real benchmarks including local club challenges and the <strong>Singapore Rollersports Championships (SRSC)</strong> Rollercross competitions.
             </p>
 
             {/* Achievement Grid */}
@@ -105,7 +105,7 @@ export default function InaugurationSection() {
                  ))}
               </div>
               <p className="text-[11px] font-bold text-blue-800 uppercase tracking-wider">
-                Training with ICP & SRF recognized coaching principles
+                Training with NROC & SRF recognized coaching principles
               </p>
             </div>
           </div>
