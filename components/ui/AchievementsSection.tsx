@@ -12,11 +12,8 @@ export default function ChampionsGallery() {
   return (
     <section className="py-16 md:py-24 bg-white overflow-hidden font-sans border-b border-slate-100">
       <div className="container mx-auto px-4 mb-10 md:mb-14 text-center">
-        <span className="text-blue-600 font-black tracking-[0.3em] uppercase text-[10px] md:text-xs mb-3 block">
-          Wall of Fame · Life on Wheels
-        </span>
         <h2 className="text-3xl md:text-5xl font-black text-slate-900 uppercase italic tracking-tighter">
-          Gallery of <span className="text-blue-600">Champions</span>
+          Dream <span className="text-blue-600">Gallery</span>
         </h2>
         <div className="w-16 h-1 bg-gradient-to-r from-blue-600 to-cyan-500 mx-auto mt-4 rounded-full" />
       </div>

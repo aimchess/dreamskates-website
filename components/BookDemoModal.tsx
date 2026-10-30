@@ -66,7 +66,16 @@ export default function BookDemoModal() {
     shoeSize: "",
   });
 
-  const [paymentMode, setPaymentMode] = useState<"stripe" | "venue">("stripe");
+  const [paymentMode, setPaymentMode] = useState<"stripe" | "paynow">("stripe");
+  const [copiedUen, setCopiedUen] = useState(false);
+
+  const handleCopyUen = () => {
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      navigator.clipboard.writeText("53497280B");
+      setCopiedUen(true);
+      setTimeout(() => setCopiedUen(false), 2000);
+    }
+  };
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
@@ -190,7 +199,7 @@ export default function BookDemoModal() {
             window.location.href = checkoutData.url;
             return;
           } else if (checkoutData.orderId) {
-            window.location.href = `/shop/success?order_id=${checkoutData.orderId}&simulated=true`;
+            window.location.href = `/shop/success?order_id=${checkoutData.orderId}&simulated=true&type=trial`;
             return;
           }
         } catch (checkoutErr) {
@@ -335,13 +344,31 @@ export default function BookDemoModal() {
 
               {/* Action Buttons */}
               <div className="space-y-3 pt-2">
-                <a
-                  href="/quick-pay?item=trial-1hr"
-                  className="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-3.5 rounded-2xl transition-all shadow-md flex items-center justify-center gap-2 text-xs uppercase tracking-wider"
-                >
-                  <CreditCard size={15} />
-                  <span>Pay S$40 Trial Fee with Stripe Online</span>
-                </a>
+                {paymentMode === "paynow" ? (
+                  <div className="bg-purple-50 border border-purple-200 rounded-2xl p-4 text-xs space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="font-black text-purple-800 uppercase tracking-wider text-[11px]">PayNow / PayLah Details</span>
+                      <button
+                        type="button"
+                        onClick={handleCopyUen}
+                        className="px-2.5 py-1 rounded-md bg-purple-200 hover:bg-purple-300 text-purple-900 text-[10px] font-bold transition-all cursor-pointer"
+                      >
+                        {copiedUen ? "Copied!" : "Copy UEN 53497280B"}
+                      </button>
+                    </div>
+                    <p className="text-slate-600">
+                      Please transfer <b>S$ 40.00</b> to UEN <b>53497280B (DREAMSKATES)</b> with reference <b>{bookingConfirmation?.studentName || formData.studentName}</b>.
+                    </p>
+                  </div>
+                ) : (
+                  <a
+                    href="/quick-pay?item=trial-1hr"
+                    className="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-3.5 rounded-2xl transition-all shadow-md flex items-center justify-center gap-2 text-xs uppercase tracking-wider"
+                  >
+                    <CreditCard size={15} />
+                    <span>Pay S$40 Trial Fee with Stripe Online</span>
+                  </a>
+                )}
 
                 <button
                   type="button"
@@ -349,7 +376,11 @@ export default function BookDemoModal() {
                   className="w-full bg-[#25D366] hover:bg-[#20ba5a] text-white font-black py-3.5 rounded-2xl transition-all shadow-xl shadow-emerald-500/20 flex items-center justify-center gap-2.5 text-xs uppercase tracking-wider cursor-pointer"
                 >
                   <MessageCircle className="w-4 h-4 fill-white" />
-                  <span>Open WhatsApp Confirmation (+65 8854 9745)</span>
+                  <span>
+                    {paymentMode === "paynow"
+                      ? "Send PayNow Screenshot on WhatsApp"
+                      : "Open WhatsApp Confirmation (+65 8854 9745)"}
+                  </span>
                 </button>
 
                 <button
@@ -606,15 +637,15 @@ export default function BookDemoModal() {
                 </div>
               )}
 
-              {/* Payment Mode Selection: 1hr for $40 */}
+              {/* Payment Mode Selection (100% Cashless) */}
               <div className="p-3.5 rounded-2xl bg-blue-50/70 border border-blue-200/80 space-y-2.5">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-black uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
                     <CreditCard size={14} className="text-blue-600" />
                     Trial Session: <span className="text-blue-700">S$ 40 for 1 Hour</span>
                   </span>
-                  <span className="text-[10px] font-bold text-slate-500">
-                    60 mins class
+                  <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100/70 px-2 py-0.5 rounded-full">
+                    100% Cashless
                   </span>
                 </div>
 
@@ -629,7 +660,7 @@ export default function BookDemoModal() {
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-xs text-slate-900">Pay S$40 via Stripe</span>
-                      <span className="w-2.5 h-2.5 rounded-full bg-blue-600 ring-2 ring-blue-100" />
+                      <span className={`w-2.5 h-2.5 rounded-full ${paymentMode === "stripe" ? "bg-blue-600 ring-2 ring-blue-100" : "bg-slate-300"}`} />
                     </div>
                     <span className="text-[10px] text-slate-500 block mt-0.5">
                       Credit Card, Apple Pay, Google Pay
@@ -637,22 +668,107 @@ export default function BookDemoModal() {
                   </div>
 
                   <div
-                    onClick={() => setPaymentMode("venue")}
+                    onClick={() => setPaymentMode("paynow")}
                     className={`p-2.5 rounded-xl border-2 text-left cursor-pointer transition-all ${
-                      paymentMode === "venue"
-                        ? "border-blue-600 bg-white shadow-xs"
+                      paymentMode === "paynow"
+                        ? "border-purple-600 bg-white shadow-xs"
                         : "border-slate-200 bg-white/60 hover:border-slate-300"
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-xs text-slate-900">Pay at Centre</span>
-                      <span className="w-2.5 h-2.5 rounded-full bg-slate-300" />
+                      <span className="font-bold text-xs text-slate-900">PayNow or PayLah</span>
+                      <span className={`w-2.5 h-2.5 rounded-full ${paymentMode === "paynow" ? "bg-purple-600 ring-2 ring-purple-100" : "bg-slate-300"}`} />
                     </div>
                     <span className="text-[10px] text-slate-500 block mt-0.5">
-                      PayNow or Cash on trial day
+                      Instant UEN 53497280B (SGQR)
                     </span>
                   </div>
                 </div>
+
+                {/* PayNow QR & Details Expansion */}
+                {paymentMode === "paynow" && (
+                  <div className="mt-2.5 p-3 rounded-xl bg-white border border-purple-200 shadow-xs space-y-2.5 text-xs animate-in fade-in duration-200">
+                    <div className="flex items-center justify-between pb-2 border-b border-purple-100">
+                      <div className="flex items-center gap-1.5">
+                        <span className="font-black text-purple-700 uppercase tracking-wider text-[11px]">PayNow / PayLah SGQR</span>
+                      </div>
+                      <span className="text-[10px] font-bold text-slate-500">Scan & Pay S$40</span>
+                    </div>
+
+                    <div className="flex flex-col sm:flex-row items-center gap-3">
+                      {/* SGQR PayNow QR Code Box */}
+                      <div className="w-28 h-28 bg-white border-2 border-purple-600/30 rounded-xl p-1.5 flex flex-col items-center justify-center shrink-0 shadow-xs">
+                        <div className="w-full bg-[#7a1873] text-white text-[8px] font-black uppercase text-center rounded-xs py-0.5 mb-1 tracking-wider">
+                          PAYNOW
+                        </div>
+                        <svg className="w-20 h-20" viewBox="0 0 100 100" fill="currentColor">
+                          <rect x="5" y="5" width="28" height="28" fill="#1e1b4b" />
+                          <rect x="9" y="9" width="20" height="20" fill="white" />
+                          <rect x="13" y="13" width="12" height="12" fill="#7a1873" />
+
+                          <rect x="67" y="5" width="28" height="28" fill="#1e1b4b" />
+                          <rect x="71" y="9" width="20" height="20" fill="white" />
+                          <rect x="75" y="13" width="12" height="12" fill="#7a1873" />
+
+                          <rect x="5" y="67" width="28" height="28" fill="#1e1b4b" />
+                          <rect x="9" y="71" width="20" height="20" fill="white" />
+                          <rect x="13" y="75" width="12" height="12" fill="#7a1873" />
+
+                          <rect x="38" y="10" width="8" height="8" fill="#1e1b4b" />
+                          <rect x="50" y="10" width="8" height="8" fill="#7a1873" />
+                          <rect x="42" y="22" width="6" height="6" fill="#1e1b4b" />
+                          <rect x="54" y="24" width="6" height="6" fill="#1e1b4b" />
+
+                          <rect x="10" y="38" width="6" height="6" fill="#1e1b4b" />
+                          <rect x="22" y="42" width="6" height="6" fill="#7a1873" />
+                          <rect x="38" y="38" width="10" height="10" fill="#7a1873" />
+                          <rect x="54" y="38" width="8" height="8" fill="#1e1b4b" />
+                          <rect x="68" y="42" width="8" height="8" fill="#1e1b4b" />
+                          <rect x="82" y="38" width="8" height="8" fill="#7a1873" />
+
+                          <rect x="12" y="52" width="8" height="8" fill="#7a1873" />
+                          <rect x="26" y="54" width="8" height="8" fill="#1e1b4b" />
+                          <rect x="40" y="52" width="6" height="6" fill="#1e1b4b" />
+                          <rect x="52" y="52" width="8" height="8" fill="#7a1873" />
+                          <rect x="66" y="54" width="8" height="8" fill="#1e1b4b" />
+                          <rect x="80" y="52" width="6" height="6" fill="#1e1b4b" />
+
+                          <rect x="38" y="68" width="8" height="8" fill="#1e1b4b" />
+                          <rect x="52" y="68" width="6" height="6" fill="#7a1873" />
+                          <rect x="40" y="80" width="6" height="6" fill="#7a1873" />
+                          <rect x="52" y="82" width="8" height="8" fill="#1e1b4b" />
+                          <rect x="68" y="70" width="8" height="8" fill="#1e1b4b" />
+                          <rect x="80" y="74" width="8" height="8" fill="#7a1873" />
+                          <rect x="72" y="84" width="6" height="6" fill="#1e1b4b" />
+                          <rect x="84" y="84" width="6" height="6" fill="#1e1b4b" />
+                        </svg>
+                      </div>
+
+                      {/* PayNow Transfer Info */}
+                      <div className="space-y-1.5 flex-1 w-full">
+                        <div className="flex items-center justify-between bg-slate-50 p-2 rounded-lg border border-slate-200">
+                          <div>
+                            <span className="text-[10px] text-slate-500 font-bold uppercase block">UEN Number</span>
+                            <span className="font-mono font-black text-sm text-purple-700">53497280B</span>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={handleCopyUen}
+                            className="px-2.5 py-1 rounded-md bg-purple-100 hover:bg-purple-200 text-purple-800 text-[10px] font-bold transition-all cursor-pointer"
+                          >
+                            {copiedUen ? "Copied!" : "Copy UEN"}
+                          </button>
+                        </div>
+
+                        <div className="text-[11px] text-slate-600 space-y-0.5">
+                          <p><b>Recipient:</b> DREAMSKATES (Singapore UEN)</p>
+                          <p><b>Amount:</b> S$ 40.00 SGD</p>
+                          <p><b>Reference:</b> {formData.studentName || "Student Name"} (Trial)</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* Submit CTA */}
@@ -665,14 +781,14 @@ export default function BookDemoModal() {
                   {isSubmitting ? (
                     <>
                       <Loader2 className="w-5 h-5 animate-spin" />
-                      <span>{paymentMode === "stripe" ? "Connecting to Stripe Checkout..." : "Booking Trial with LMS..."}</span>
+                      <span>{paymentMode === "stripe" ? "Connecting to Stripe Checkout..." : "Registering Trial with LMS..."}</span>
                     </>
                   ) : (
                     <>
                       <span>
                         {paymentMode === "stripe"
                           ? "Proceed to Stripe Checkout (S$ 40 for 1 Hour)"
-                          : "Book Trial Slot (Pay S$ 40 at Jurong Lake Gardens)"}
+                          : "Confirm Booking (Pay S$40 via PayNow / PayLah)"}
                       </span>
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </>

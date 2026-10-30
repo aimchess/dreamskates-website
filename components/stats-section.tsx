@@ -175,8 +175,8 @@ const faqCategories: FAQCategory[] = [
       {
         question: "Can students reschedule if their schedule changes?",
         answer:
-          "Absolutely. With advance notice via WhatsApp (+65 8854 9745), students can attend flexible make-up sessions at Jurong Lake Gardens.",
-        highlight: "Flexible Make-up Sessions",
+          "Yes. Students can easily manage and reschedule their sessions directly through the DreamSkates LMS Portal with advance notice before their scheduled class time.",
+        highlight: "Self-Service LMS Rescheduling",
       },
       {
         question: "What is the coach-to-student ratio per session?",

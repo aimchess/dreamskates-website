@@ -342,7 +342,7 @@ export function Footer() {
               <li>
                 <Link href="/gallery" className="text-slate-300 hover:text-white transition-colors flex items-center gap-1.5 group">
                   <ChevronRight size={13} className="text-blue-500 group-hover:translate-x-0.5 transition-transform" />
-                  <span>Gallery of Champions</span>
+                  <span>Dream Gallery</span>
                 </Link>
               </li>
               <li>

@@ -196,7 +196,7 @@ export default function TestimonialsSection() {
           </div>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-[1.15]">
-            Loved by Parents &amp; Skaters Across{" "}
+            Trusted by Parents &amp; Skaters Across{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">
               Singapore
             </span>

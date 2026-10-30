@@ -17,7 +17,8 @@ import {
   ChevronRight,
   MapPin,
   ExternalLink,
-  PackageCheck
+  PackageCheck,
+  Calendar
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -130,6 +131,31 @@ const TRAINING_HUBS = [
   "Home Delivery (Merchandise Only)",
 ];
 
+const DEFAULT_LMS_SLOTS = [
+  { id: "sat-10", day: "Sat", dayFull: "Saturday", time: "10:00", label: "Saturday • 10:00 AM" },
+  { id: "sat-11", day: "Sat", dayFull: "Saturday", time: "11:00", label: "Saturday • 11:00 AM" },
+  { id: "sat-13", day: "Sat", dayFull: "Saturday", time: "13:00", label: "Saturday • 1:00 PM" },
+  { id: "sat-14", day: "Sat", dayFull: "Saturday", time: "14:00", label: "Saturday • 2:00 PM" },
+  { id: "sat-15", day: "Sat", dayFull: "Saturday", time: "15:00", label: "Saturday • 3:00 PM" },
+  { id: "sat-16", day: "Sat", dayFull: "Saturday", time: "16:00", label: "Saturday • 4:00 PM" },
+  { id: "sun-10", day: "Sun", dayFull: "Sunday", time: "10:00", label: "Sunday • 10:00 AM" },
+  { id: "sun-11", day: "Sun", dayFull: "Sunday", time: "11:00", label: "Sunday • 11:00 AM" },
+  { id: "sun-13", day: "Sun", dayFull: "Sunday", time: "13:00", label: "Sunday • 1:00 PM" },
+  { id: "sun-14", day: "Sun", dayFull: "Sunday", time: "14:00", label: "Sunday • 2:00 PM" },
+  { id: "sun-15", day: "Sun", dayFull: "Sunday", time: "15:00", label: "Sunday • 3:00 PM" },
+  { id: "mon-17", day: "Mon", dayFull: "Monday", time: "17:00", label: "Monday • 5:00 PM" },
+  { id: "tue-16", day: "Tue", dayFull: "Tuesday", time: "16:00", label: "Tuesday • 4:00 PM" },
+  { id: "tue-17", day: "Tue", dayFull: "Tuesday", time: "17:00", label: "Tuesday • 5:00 PM" },
+];
+
+function getNextSaturdayString() {
+  const d = new Date();
+  const day = d.getDay();
+  const diff = (6 - day + 7) % 7 || 7;
+  d.setDate(d.getDate() + diff);
+  return d.toISOString().split("T")[0];
+}
+
 function QuickPayContent() {
   const searchParams = useSearchParams();
   const preselectedParam = searchParams.get("item") || searchParams.get("course") || searchParams.get("program") || "";
@@ -137,6 +163,10 @@ function QuickPayContent() {
   const [selectedItemId, setSelectedItemId] = useState<string>("trial-1hr");
   const [activeCategory, setActiveCategory] = useState<"All" | "Trial" | "Lessons" | "Merchandise">("All");
   const [selectedMethod, setSelectedMethod] = useState<"card" | "paynow" | "whatsapp">("card");
+
+  const [availableSlots, setAvailableSlots] = useState<any[]>(DEFAULT_LMS_SLOTS);
+  const [selectedSlot, setSelectedSlot] = useState<any>(DEFAULT_LMS_SLOTS[0]);
+  const [trialDate, setTrialDate] = useState<string>(getNextSaturdayString());
 
   const [formData, setFormData] = useState({
     name: "",
@@ -150,6 +180,19 @@ function QuickPayContent() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [paynowSubmitted, setPaynowSubmitted] = useState(false);
+
+  // Fetch live schedule slots from LMS
+  useEffect(() => {
+    fetch("/api/trial-slots")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.slots && Array.isArray(data.slots) && data.slots.length > 0) {
+          setAvailableSlots(data.slots);
+          setSelectedSlot(data.slots[0]);
+        }
+      })
+      .catch((err) => console.warn("LMS slots fetch error:", err));
+  }, []);
 
   // Preselect from URL parameter
   useEffect(() => {
@@ -217,9 +260,11 @@ function QuickPayContent() {
             name: formData.name,
             email: formData.email,
             phone: formData.phone,
-            address: formData.venue,
+            address: selectedItem.category === "Trial" ? "Jurong Lake Gardens Hub" : formData.venue,
             postalCode: "Singapore",
-            deliveryNotes: `Payment For: ${selectedItem.name} (S$${selectedItem.price}) | Preferred Date/Notes: ${formData.preferredDate || "Flexible"} · ${formData.notes || ""}`,
+            deliveryNotes: selectedItem.category === "Trial"
+              ? `LMS 1-Hour Trial: ${trialDate} at ${selectedSlot?.time} (${selectedSlot?.dayFull || selectedSlot?.day}) at Jurong Lake Gardens. Skates & full gear loan included.`
+              : `Payment For: ${selectedItem.name} (S$${selectedItem.price}) | Notes: ${formData.notes || "Standard order"}`,
           },
           subtotal: selectedItem.price,
           shipping: 0,
@@ -239,10 +284,11 @@ function QuickPayContent() {
         }
 
         // Redirect to Stripe Checkout or test order success
+        const isTrialPlan = selectedItem.category === "Trial" || selectedItem.name?.toLowerCase().includes("trial");
         if (data.url) {
           window.location.href = data.url;
         } else if (data.orderId) {
-          window.location.href = `/shop/success?order_id=${data.orderId}&simulated=true`;
+          window.location.href = `/shop/success?order_id=${data.orderId}&simulated=true${isTrialPlan ? "&type=trial" : ""}`;
         }
       } catch (err: any) {
         console.error("Stripe Checkout error:", err);
@@ -268,14 +314,18 @@ function QuickPayContent() {
     // METHOD 3: WHATSAPP DIRECT COORDINATION
     // -------------------------------------------------------------------------
     if (selectedMethod === "whatsapp") {
+      const sessionSchedule = selectedItem.category === "Trial"
+        ? `• Scheduled LMS Session: ${trialDate} at ${selectedSlot?.time} (${selectedSlot?.dayFull || selectedSlot?.day})`
+        : "";
+
       const message = `Hi DreamSkates Academy! I would like to enroll/pay for:
 • Item: ${selectedItem.name}
 • Amount: S$ ${selectedItem.price}
 • Student/Parent: ${formData.name}
 • Mobile: ${formData.phone}
 • Email: ${formData.email}
-• Venue: ${formData.venue}
-${formData.preferredDate ? `• Preferred Date: ${formData.preferredDate}` : ""}
+• Venue: ${selectedItem.category === "Trial" ? "Jurong Lake Gardens Hub" : formData.venue}
+${sessionSchedule}
 ${formData.notes ? `• Notes: ${formData.notes}` : ""}`;
 
       const waUrl = `https://wa.me/6588549745?text=${encodeURIComponent(message)}`;
@@ -488,37 +538,117 @@ ${formData.notes ? `• Notes: ${formData.notes}` : ""}`;
                   />
                 </div>
 
-                <div>
-                  <Label htmlFor="qp-venue" className="text-xs font-bold text-slate-700 mb-1.5 block">
-                    Preferred Hub / Destination
-                  </Label>
-                  <select
-                    id="qp-venue"
-                    value={formData.venue}
-                    onChange={(e) => handleInputChange("venue", e.target.value)}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-slate-900 rounded-xl text-xs font-medium focus:outline-none focus:border-blue-500 focus:bg-white"
-                  >
-                    {TRAINING_HUBS.map((hub) => (
-                      <option key={hub} value={hub} className="bg-white text-slate-900">
-                        {hub}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                {selectedItem.category === "Trial" ? (
+                  <div>
+                    <Label className="text-xs font-bold text-slate-700 mb-1.5 block">
+                      Training Hub
+                    </Label>
+                    <div className="w-full px-3.5 py-2.5 bg-blue-50/60 border border-blue-200 text-blue-900 rounded-xl text-xs font-bold flex items-center gap-1.5">
+                      <MapPin size={13} className="text-blue-600 shrink-0" />
+                      <span>Jurong Lake Gardens Hub</span>
+                      <span className="ml-auto text-[9px] font-black uppercase tracking-wider bg-blue-600 text-white px-2 py-0.5 rounded-full">
+                        Only Location
+                      </span>
+                    </div>
+                  </div>
+                ) : (
+                  <div>
+                    <Label htmlFor="qp-venue" className="text-xs font-bold text-slate-700 mb-1.5 block">
+                      Delivery / Training Destination
+                    </Label>
+                    <select
+                      id="qp-venue"
+                      value={formData.venue}
+                      onChange={(e) => handleInputChange("venue", e.target.value)}
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 text-slate-900 rounded-xl text-xs font-medium focus:outline-none focus:border-blue-500 focus:bg-white"
+                    >
+                      {TRAINING_HUBS.map((hub) => (
+                        <option key={hub} value={hub} className="bg-white text-slate-900">
+                          {hub}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
               </div>
 
-              <div>
-                <Label htmlFor="qp-date" className="text-xs font-bold text-slate-700 mb-1.5 block">
-                  Preferred Date &amp; Timing or Notes (Optional)
-                </Label>
-                <Input
-                  id="qp-date"
-                  value={formData.preferredDate}
-                  onChange={(e) => handleInputChange("preferredDate", e.target.value)}
-                  placeholder="e.g. Saturday 4:00 PM at Jurong Lake Gardens, Skater shoe size EU 34"
-                  className="bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400 focus:bg-white focus:border-blue-500 rounded-xl"
-                />
-              </div>
+              {/* Concrete LMS Timeslot Selection (Matching Style 1 - No Open Ended Input) */}
+              {selectedItem.category === "Trial" ? (
+                <div className="pt-3 border-t border-slate-100 space-y-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <Label htmlFor="qp-trial-date" className="text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
+                        <Calendar size={13} className="text-blue-600" />
+                        <span>Trial Date *</span>
+                      </Label>
+                      <Input
+                        id="qp-trial-date"
+                        type="date"
+                        value={trialDate}
+                        min={new Date().toISOString().split("T")[0]}
+                        onChange={(e) => setTrialDate(e.target.value)}
+                        className="bg-slate-50 border-slate-200 text-slate-900 rounded-xl font-bold text-xs"
+                      />
+                    </div>
+
+                    <div>
+                      <Label className="text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
+                        <Clock size={13} className="text-indigo-600" />
+                        <span>Selected Timeslot From LMS *</span>
+                      </Label>
+                      <div className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-black text-slate-900 flex items-center justify-between">
+                        <span>{selectedSlot?.dayFull || selectedSlot?.day} at {selectedSlot?.time}</span>
+                        <span className="text-[9px] font-black uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
+                          Active LMS Slot
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <span className="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-2">
+                      Select Available Time Slot (From LMS):
+                    </span>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
+                      {availableSlots.map((slot) => {
+                        const isSelected = selectedSlot?.id === slot.id || (selectedSlot?.day === slot.day && selectedSlot?.time === slot.time);
+                        return (
+                          <button
+                            key={slot.id || `${slot.day}-${slot.time}`}
+                            type="button"
+                            onClick={() => setSelectedSlot(slot)}
+                            className={`p-2 rounded-xl border text-left transition-all cursor-pointer ${
+                              isSelected
+                                ? "bg-blue-600 border-blue-600 text-white shadow-sm ring-2 ring-blue-500/20"
+                                : "bg-slate-50 border-slate-200 text-slate-800 hover:bg-slate-100"
+                            }`}
+                          >
+                            <span className="text-[10px] font-bold block opacity-80">
+                              {slot.dayFull || slot.day}
+                            </span>
+                            <span className="text-xs font-black block">
+                              {slot.time}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div>
+                  <Label htmlFor="qp-date" className="text-xs font-bold text-slate-700 mb-1.5 block">
+                    Order Delivery / Size Notes (Optional)
+                  </Label>
+                  <Input
+                    id="qp-date"
+                    value={formData.notes}
+                    onChange={(e) => handleInputChange("notes", e.target.value)}
+                    placeholder="e.g. Shoe size EU 38, gate code, or delivery instructions"
+                    className="bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400 focus:bg-white focus:border-blue-500 rounded-xl"
+                  />
+                </div>
+              )}
             </div>
           </div>
 

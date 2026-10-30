@@ -82,7 +82,8 @@ export default function CheckoutPage() {
         clearCart();
         window.location.href = data.url;
       } else {
-        router.push(`/shop/success?order_id=${data.orderId || "DS-SUCCESS"}`);
+        const isTrialCart = cart.some(item => item.id?.includes("trial") || item.name?.toLowerCase().includes("trial"));
+        router.push(`/shop/success?order_id=${data.orderId || "DS-SUCCESS"}${isTrialCart ? "&type=trial" : ""}`);
       }
     } catch (err: any) {
       console.error("Checkout submission failed:", err);

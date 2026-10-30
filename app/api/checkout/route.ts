@@ -26,6 +26,13 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "No items in cart" }, { status: 400 });
     }
 
+    const isTrial = items.some(
+      (item) =>
+        item.id?.includes("trial") ||
+        item.productId?.includes("trial") ||
+        item.name?.toLowerCase().includes("trial")
+    );
+
     const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
     const stripeKey = process.env.STRIPE_SECRET_KEY;
 
@@ -51,7 +58,7 @@ export async function POST(req: Request) {
             currency: "sgd",
             product_data: {
               name: item.name,
-              description: descriptionParts.length > 0 ? descriptionParts.join(" | ") : "DreamSkates Pro Equipment",
+              description: descriptionParts.length > 0 ? descriptionParts.join(" | ") : (isTrial ? "DreamSkates 1-Hour Trial Lesson (Jurong Lake Gardens)" : "DreamSkates Pro Equipment"),
               images: item.image?.startsWith("http") ? [item.image] : undefined,
             },
             unit_amount: Math.round(item.price * 100), // SGD in cents
@@ -60,7 +67,7 @@ export async function POST(req: Request) {
         };
       });
 
-      // Add shipping fee if applicable
+      // Add shipping fee if applicable (only for physical goods)
       if (shipping > 0) {
         lineItems.push({
           price_data: {
@@ -87,8 +94,9 @@ export async function POST(req: Request) {
           customerName: customer?.name || "",
           customerPhone: customer?.phone || "",
           shippingAddress: `${customer?.address || ""} ${customer?.unitNumber || ""}, Singapore ${customer?.postalCode || ""}`,
+          isTrial: isTrial ? "true" : "false",
         },
-        success_url: `${appUrl}/shop/success?session_id={CHECKOUT_SESSION_ID}&order_id=${orderRef}`,
+        success_url: `${appUrl}/shop/success?session_id={CHECKOUT_SESSION_ID}&order_id=${orderRef}${isTrial ? "&type=trial" : ""}`,
         cancel_url: `${appUrl}/checkout?canceled=true`,
       });
 
@@ -145,7 +153,7 @@ export async function POST(req: Request) {
     }
     
     return NextResponse.json({
-      url: `${appUrl}/shop/success?order_id=${simulatedOrderId}&simulated=true`,
+      url: `${appUrl}/shop/success?order_id=${simulatedOrderId}&simulated=true${isTrial ? "&type=trial" : ""}`,
       orderId: simulatedOrderId,
       isLiveStripe: false,
       message: "Stripe test order created. Add STRIPE_SECRET_KEY in .env to activate live Stripe Checkout.",

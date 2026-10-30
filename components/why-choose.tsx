@@ -10,53 +10,39 @@ export default function WhyChooseUsSection() {
     setIsMounted(true);
   }, []);
 
-  // Left column: 1, 3, 5 (matching reference design)
+  // Left column: 1, 2 (displays in sequential order 1, 2 on all screen sizes)
   const leftCards = [
     {
       number: 1,
       badgeBg: 'bg-[#00a6ff]',
       tabBg: 'bg-[#d8f3ff]',
-      title: 'NROC & SRF Certified Coaching',
-      description: 'Expert instruction by certified coaches following Singapore Rollersports Federation and Sport Singapore NROC safety standards.',
+      title: 'NROC & First Aid Certified Coaching',
+      description: 'Expert instruction by certified coaches following Sport Singapore NROC standards and accredited First Aid safety protocols.',
     },
-    {
-      number: 3,
-      badgeBg: 'bg-[#ff5b79]',
-      tabBg: 'bg-[#ffe2e6]',
-      title: '4-Stage Progressive Curriculum',
-      description: 'Structured step-by-step syllabus taking learners from zero-balance to graceful power strides and parallel carving.',
-    },
-    {
-      number: 5,
-      badgeBg: 'bg-[#00a6ff]',
-      tabBg: 'bg-[#d8f3ff]',
-      title: 'Zero-Fall-Fear Safety Protocol',
-      description: 'Full protective gear protocols, safe falling drills, and small coach-to-student ratios ensure fearless confidence.',
-    },
-  ];
-
-  // Right column: 2, 4, 6 (matching reference design)
-  const rightCards = [
     {
       number: 2,
       badgeBg: 'bg-[#ff5b79]',
       tabBg: 'bg-[#ffe2e6]',
-      title: 'Precision Stride Mechanics',
-      description: 'Strong foundational training in edge control, stride posture, cornering balance, and power braking.',
+      title: 'Safety Drills',
+      description: 'Safe falling techniques to remove anxiety from day one.',
+    },
+  ];
+
+  // Right column: 3, 4 (displays in sequential order 3, 4 on all screen sizes)
+  const rightCards = [
+    {
+      number: 3,
+      badgeBg: 'bg-[#00a6ff]',
+      tabBg: 'bg-[#d8f3ff]',
+      title: 'Lesson Location : Rainforest Pavilion',
+      description: 'Scenic and conducive Indoor and Outdoor skating areas at Jurong Lake Gardens.',
     },
     {
       number: 4,
-      badgeBg: 'bg-[#00a6ff]',
-      tabBg: 'bg-[#d8f3ff]',
-      title: 'SRSC Competitive Circuit Prep',
-      description: 'Specialized race conditioning for Singapore Rollersports Championships and competitive rollercross circuits.',
-    },
-    {
-      number: 6,
       badgeBg: 'bg-[#ff5b79]',
       tabBg: 'bg-[#ffe2e6]',
-      title: 'Jurong Lake Gardens Hub',
-      description: 'Convenient weekend and weekday training grounds at Jurong Lake Gardens Lakeside Promenade.',
+      title: 'Age 4 to 65+',
+      description: 'Suitable for kids, teens, adults and seniors.',
     },
   ];
 
@@ -72,16 +58,13 @@ export default function WhyChooseUsSection() {
         
         {/* Headline */}
         <div className={`text-center mb-12 md:mb-16 transition-all duration-1000 transform ${isMounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <span className="text-blue-600 font-black tracking-[0.3em] uppercase text-[10px] md:text-xs mb-2.5 block">
-            Our Excellence
-          </span>
           <h2 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tighter uppercase italic">
             Why Choose <span className="text-blue-600">DreamSkates?</span>
           </h2>
           <div className="w-16 md:w-20 h-1.5 bg-gradient-to-r from-blue-600 to-cyan-500 mx-auto mt-3.5 rounded-full" />
         </div>
 
-        {/* 3-Column Grid: Left (1,3,5) | Center (1.png Pro Skate) | Right (2,4,6) */}
+        {/* 3-Column Grid: Left (1, 2) | Center (1.png Pro Skate) | Right (3, 4) */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8 items-center">
           
           {/* MOBILE: Center image moves to top */}
@@ -95,7 +78,7 @@ export default function WhyChooseUsSection() {
             </div>
           </div>
 
-          {/* LEFT COLUMN: Cards 1, 3, 5 */}
+          {/* LEFT COLUMN: Cards 1, 2 */}
           <div className="space-y-4 sm:space-y-5 order-2 lg:order-1">
             {leftCards.map((item, idx) => (
               <NumberedCard key={idx} item={item} isMounted={isMounted} delay={idx * 100} />
@@ -116,24 +99,23 @@ export default function WhyChooseUsSection() {
                   alt="DreamSkates Pro Inline Skate" 
                   className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" 
                 />
-             
               </div>
 
             </div>
           </div>
 
-          {/* RIGHT COLUMN: Cards 2, 4, 6 */}
+          {/* RIGHT COLUMN: Cards 3, 4 */}
           <div className="space-y-4 sm:space-y-5 order-3">
             {rightCards.map((item, idx) => (
-              <NumberedCard key={idx} item={item} isMounted={isMounted} delay={(idx + 3) * 100} />
+              <NumberedCard key={idx} item={item} isMounted={isMounted} delay={(idx + 2) * 100} />
             ))}
           </div>
 
         </div>
 
         {/* Bottom Social Proof Bar */}
-        <div className="mt-12 md:mt-16 pt-8 border-t border-slate-100 flex flex-wrap justify-center gap-6 md:gap-10 opacity-70">
-           {['Certified NROC Coaches', 'Singapore Rollersports Federation Aligned', '100% Safety Pad Protocol', 'Jurong Lake Gardens Hub'].map((text, i) => (
+        <div className="mt-12 md:mt-16 pt-8 border-t border-slate-100 flex flex-wrap justify-center gap-6 md:gap-10 opacity-75">
+           {['Certified NROC Coaches', 'First Aid Certified Coaches', '100% Safety Pad Protocol', 'Rainforest Pavilion Training Hub'].map((text, i) => (
              <div key={i} className="flex items-center gap-2 font-bold text-slate-600 uppercase tracking-widest text-[9px] md:text-[10px]">
                <CheckCircle2 size={14} className="text-blue-600" /> {text}
              </div>
@@ -153,7 +135,7 @@ function NumberedCard({ item, isMounted, delay }: { item: any; isMounted: boolea
       className={`relative group transition-all duration-700 ease-out ${isMounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
       style={{ transitionDelay: `${delay}ms` }}
     >
-      {/* Offset pastel backing tab on the left edge (matching reference design) */}
+      {/* Offset pastel backing tab on the left edge */}
       <div 
         className={`absolute top-2.5 bottom-2.5 -left-1.5 w-6 rounded-l-2xl ${item.tabBg} -z-0 transition-transform duration-300 group-hover:-translate-x-1`} 
       />
@@ -161,7 +143,7 @@ function NumberedCard({ item, isMounted, delay }: { item: any; isMounted: boolea
       {/* Main White Card Container */}
       <div className="relative z-10 p-4 sm:p-5 rounded-3xl bg-white border border-slate-100 shadow-[0_4px_20px_rgba(0,0,0,0.04)] group-hover:shadow-xl group-hover:border-slate-200 transition-all duration-300 flex items-center gap-3.5 sm:gap-4.5">
         
-        {/* Bold Circle Number Badge (1, 3, 5 or 2, 4, 6) */}
+        {/* Bold Circle Number Badge (1, 2, 3, 4 in perfect order) */}
         <div 
           className={`w-12 h-12 sm:w-14 sm:h-14 md:w-15 md:h-15 rounded-full ${item.badgeBg} text-white flex items-center justify-center font-black text-xl sm:text-2xl shrink-0 shadow-md group-hover:scale-105 transition-transform duration-300`}
         >
