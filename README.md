@@ -1,4 +1,3 @@
-
 # DreamSkates Academy Singapore (DREAMSKATES)
 
 Official website for **DreamSkates Academy Singapore** (UEN: `53497280B`), Singapore's premier inline skating academy established in 2024.
