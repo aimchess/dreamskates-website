@@ -14,6 +14,7 @@ import {
   Zap
 } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useDemoModal } from "@/context/DemoContext";
 
 // Facebook Icon SVG
@@ -35,7 +36,13 @@ function InstagramIcon({ className = "w-4 h-4" }: { className?: string }) {
 }
 
 export function Footer() {
+  const pathname = usePathname();
   const { openDemoModal } = useDemoModal();
+
+  // Do not render website marketing footer on Admin Control Center
+  if (pathname?.startsWith("/admin")) {
+    return null;
+  }
 
   return (
     <footer className="relative bg-[#0c1527] text-white font-sans overflow-hidden pt-10 sm:pt-14 md:pt-16">

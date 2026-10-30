@@ -843,11 +843,11 @@ export default function AdminPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-100 font-sans pt-24 pb-20 selection:bg-blue-600 selection:text-white">
+    <div className="min-h-screen bg-slate-100 font-sans pt-6 sm:pt-8 pb-20 selection:bg-blue-600 selection:text-white">
       
       {/* Toast Alert */}
       {toastMessage && (
-        <div className="fixed top-24 right-6 z-50 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-2 text-xs font-bold border border-slate-700 animate-slide-in">
+        <div className="fixed top-6 right-6 z-[250] bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-2 text-xs font-bold border border-slate-700 animate-slide-in">
           <Check size={16} className="text-emerald-400" />
           <span>{toastMessage}</span>
         </div>
@@ -1802,228 +1802,236 @@ export default function AdminPage() {
 
       {/* ================= MODAL: ADD / EDIT PRODUCT ================= */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-100 my-8">
+        <div className="fixed inset-0 z-[200] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-hidden">
+          <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-100 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
             
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-6">
+            {/* Header (Always Visible) */}
+            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 shrink-0 bg-white">
               <div>
                 <span className="text-[10px] font-black uppercase tracking-wider text-blue-600 block">
                   Inventory Editor
                 </span>
-                <h3 className="text-xl font-black text-slate-900">
+                <h3 className="text-lg sm:text-xl font-black text-slate-900 truncate max-w-md sm:max-w-lg">
                   {editingProduct ? `Edit "${editingProduct.name}"` : "Add New Skate Product"}
                 </h3>
               </div>
               <button
+                type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="p-2 rounded-xl text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
+                className="p-2 rounded-xl text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition-colors cursor-pointer"
+                title="Close editor"
               >
-                <X size={18} />
+                <X size={20} />
               </button>
             </div>
 
-            <form onSubmit={handleSaveProduct} className="space-y-4 text-xs">
-              
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {/* Scrollable Form Body */}
+            <form onSubmit={handleSaveProduct} className="flex flex-col flex-1 min-h-0 overflow-hidden">
+              <div className="overflow-y-auto px-5 sm:px-6 py-5 flex-1 space-y-4 text-xs">
+                
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                  <div>
+                    <label className="font-black text-slate-700 uppercase tracking-wider block mb-1">
+                      Product Title *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      placeholder="e.g. Apex Viper Pro Speed Skates"
+                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 outline-none focus:border-blue-600 focus:bg-white transition-colors"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="font-black text-slate-700 uppercase tracking-wider block mb-1">
+                      Category *
+                    </label>
+                    <select
+                      value={formData.category}
+                      onChange={(e) => setFormData({ ...formData, category: e.target.value as ProductCategory })}
+                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 outline-none focus:border-blue-600 focus:bg-white transition-colors"
+                    >
+                      {CATEGORIES.map((c) => (
+                        <option key={c} value={c}>{c}</option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+                  <div>
+                    <label className="font-black text-slate-700 uppercase tracking-wider block mb-1">
+                      Price (SGD) *
+                    </label>
+                    <input
+                      type="number"
+                      required
+                      min={0}
+                      step="0.01"
+                      value={formData.price}
+                      onChange={(e) => setFormData({ ...formData, price: Number(e.target.value) })}
+                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 outline-none focus:border-blue-600 focus:bg-white transition-colors"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="font-black text-slate-700 uppercase tracking-wider block mb-1">
+                      Original Price ($)
+                    </label>
+                    <input
+                      type="number"
+                      min={0}
+                      step="0.01"
+                      value={formData.originalPrice}
+                      onChange={(e) => setFormData({ ...formData, originalPrice: e.target.value })}
+                      placeholder="Optional"
+                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 outline-none focus:border-blue-600 focus:bg-white transition-colors"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="font-black text-slate-700 uppercase tracking-wider block mb-1">
+                      Units Stock *
+                    </label>
+                    <input
+                      type="number"
+                      required
+                      min={0}
+                      value={formData.stock}
+                      onChange={(e) => setFormData({ ...formData, stock: Number(e.target.value) })}
+                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 outline-none focus:border-blue-600 focus:bg-white transition-colors"
+                    />
+                  </div>
+                </div>
+
+                {/* Photo Selector */}
                 <div>
                   <label className="font-black text-slate-700 uppercase tracking-wider block mb-1">
-                    Product Title *
+                    Selected Product Photo ({formData.image})
+                  </label>
+                  <div className="flex items-center gap-2 overflow-x-auto pb-2 pt-1">
+                    {AVAILABLE_IMAGES.slice(0, 16).map((img) => (
+                      <button
+                        key={img}
+                        type="button"
+                        onClick={() => setFormData({ ...formData, image: img })}
+                        className={`relative w-12 h-12 rounded-xl overflow-hidden shrink-0 border-2 transition-all cursor-pointer ${
+                          formData.image === img ? "border-blue-600 scale-105 shadow-md ring-2 ring-blue-500/20" : "border-slate-200 opacity-60 hover:opacity-100"
+                        }`}
+                      >
+                        <img src={img} alt="Product option" className="w-full h-full object-cover" />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Badge Selection */}
+                <div>
+                  <label className="font-black text-slate-700 uppercase tracking-wider block mb-1">
+                    Marketing Badge
+                  </label>
+                  <select
+                    value={formData.badge}
+                    onChange={(e) => setFormData({ ...formData, badge: e.target.value })}
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 outline-none focus:border-blue-600 focus:bg-white transition-colors"
+                  >
+                    <option value="None">None</option>
+                    <option value="Best Seller">Best Seller</option>
+                    <option value="Top Rated">Top Rated</option>
+                    <option value="Pro Choice">Pro Choice</option>
+                    <option value="New Release">New Release</option>
+                    <option value="Coach Pick">Coach Pick</option>
+                  </select>
+                </div>
+
+                {/* Size Presets Shortcut */}
+                <div>
+                  <label className="font-black text-slate-700 uppercase tracking-wider block mb-1">
+                    Quick Size Presets
+                  </label>
+                  <div className="flex flex-wrap gap-1.5 mb-2">
+                    {SIZE_PRESETS.map((preset) => (
+                      <button
+                        key={preset.name}
+                        type="button"
+                        onClick={() => setFormData({ ...formData, sizesText: preset.sizes.join(", ") })}
+                        className="px-2.5 py-1 rounded-lg bg-white border border-blue-200 text-blue-700 hover:bg-blue-600 hover:text-white transition-all text-[10px] font-bold cursor-pointer"
+                      >
+                        {preset.name}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <label className="font-black text-slate-700 uppercase tracking-wider block mb-1">
+                    Sizes (Comma separated)
                   </label>
                   <input
                     type="text"
-                    required
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="e.g. Apex Viper Pro Speed Skates"
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 outline-none focus:border-blue-600"
+                    value={formData.sizesText}
+                    onChange={(e) => setFormData({ ...formData, sizesText: e.target.value })}
+                    placeholder="e.g. EU 28-31, EU 32-35, EU 36-39"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 outline-none focus:border-blue-600 focus:bg-white transition-colors"
                   />
                 </div>
 
                 <div>
                   <label className="font-black text-slate-700 uppercase tracking-wider block mb-1">
-                    Category *
+                    Description
                   </label>
-                  <select
-                    value={formData.category}
-                    onChange={(e) => setFormData({ ...formData, category: e.target.value as ProductCategory })}
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 outline-none"
-                  >
-                    {CATEGORIES.map((c) => (
-                      <option key={c} value={c}>{c}</option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-3 gap-4">
-                <div>
-                  <label className="font-black text-slate-700 uppercase tracking-wider block mb-1">
-                    Price (SGD) *
-                  </label>
-                  <input
-                    type="number"
-                    required
-                    min={0}
-                    step="0.01"
-                    value={formData.price}
-                    onChange={(e) => setFormData({ ...formData, price: Number(e.target.value) })}
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 outline-none"
+                  <textarea
+                    rows={2}
+                    value={formData.description}
+                    onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                    placeholder="Detailed product writeup for skaters..."
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-medium text-slate-900 outline-none resize-none focus:border-blue-600 focus:bg-white transition-colors"
                   />
                 </div>
 
                 <div>
                   <label className="font-black text-slate-700 uppercase tracking-wider block mb-1">
-                    Original Price ($)
+                    Bullet Points Features (One per line)
                   </label>
-                  <input
-                    type="number"
-                    min={0}
-                    step="0.01"
-                    value={formData.originalPrice}
-                    onChange={(e) => setFormData({ ...formData, originalPrice: e.target.value })}
-                    placeholder="Optional"
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 outline-none"
+                  <textarea
+                    rows={2}
+                    value={formData.featuresText}
+                    onChange={(e) => setFormData({ ...formData, featuresText: e.target.value })}
+                    placeholder="Expandable 4-size push-button system&#10;ABEC-7 chrome bearings"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-mono text-slate-900 outline-none resize-none text-[11px] focus:border-blue-600 focus:bg-white transition-colors"
                   />
                 </div>
 
                 <div>
                   <label className="font-black text-slate-700 uppercase tracking-wider block mb-1">
-                    Units Stock *
+                    Technical Specs (Key: Value per line)
                   </label>
-                  <input
-                    type="number"
-                    required
-                    min={0}
-                    value={formData.stock}
-                    onChange={(e) => setFormData({ ...formData, stock: Number(e.target.value) })}
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 outline-none"
+                  <textarea
+                    rows={2}
+                    value={formData.specsText}
+                    onChange={(e) => setFormData({ ...formData, specsText: e.target.value })}
+                    placeholder="Frame: CNC Extruded Aluminum&#10;Wheels: 76mm 82A"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-mono text-slate-900 outline-none resize-none text-[11px] focus:border-blue-600 focus:bg-white transition-colors"
                   />
                 </div>
+
               </div>
 
-              {/* Photo Selector */}
-              <div>
-                <label className="font-black text-slate-700 uppercase tracking-wider block mb-1">
-                  Selected Product Photo ({formData.image})
-                </label>
-                <div className="flex items-center gap-2 overflow-x-auto pb-2 pt-1">
-                  {AVAILABLE_IMAGES.slice(0, 16).map((img) => (
-                    <button
-                      key={img}
-                      type="button"
-                      onClick={() => setFormData({ ...formData, image: img })}
-                      className={`relative w-12 h-12 rounded-xl overflow-hidden shrink-0 border-2 transition-all cursor-pointer ${
-                        formData.image === img ? "border-blue-600 scale-105 shadow-md" : "border-slate-200 opacity-60 hover:opacity-100"
-                      }`}
-                    >
-                      <img src={img} alt="Product option" className="w-full h-full object-cover" />
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Badge Selection */}
-              <div>
-                <label className="font-black text-slate-700 uppercase tracking-wider block mb-1">
-                  Marketing Badge
-                </label>
-                <select
-                  value={formData.badge}
-                  onChange={(e) => setFormData({ ...formData, badge: e.target.value })}
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 outline-none"
-                >
-                  <option value="None">None</option>
-                  <option value="Best Seller">Best Seller</option>
-                  <option value="Top Rated">Top Rated</option>
-                  <option value="Pro Choice">Pro Choice</option>
-                  <option value="New Release">New Release</option>
-                  <option value="Coach Pick">Coach Pick</option>
-                </select>
-              </div>
-
-              {/* Size Presets Shortcut */}
-              <div>
-                <label className="font-black text-slate-700 uppercase tracking-wider block mb-1">
-                  Quick Size Presets
-                </label>
-                <div className="flex flex-wrap gap-1.5 mb-2">
-                  {SIZE_PRESETS.map((preset) => (
-                    <button
-                      key={preset.name}
-                      type="button"
-                      onClick={() => setFormData({ ...formData, sizesText: preset.sizes.join(", ") })}
-                      className="px-2.5 py-1 rounded-lg bg-white border border-blue-200 text-blue-700 hover:bg-blue-600 hover:text-white transition-all text-[10px] font-bold cursor-pointer"
-                    >
-                      {preset.name}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <label className="font-black text-slate-700 uppercase tracking-wider block mb-1">
-                  Sizes (Comma separated)
-                </label>
-                <input
-                  type="text"
-                  value={formData.sizesText}
-                  onChange={(e) => setFormData({ ...formData, sizesText: e.target.value })}
-                  placeholder="e.g. EU 28-31, EU 32-35, EU 36-39"
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 outline-none"
-                />
-              </div>
-
-              <div>
-                <label className="font-black text-slate-700 uppercase tracking-wider block mb-1">
-                  Description
-                </label>
-                <textarea
-                  rows={2}
-                  value={formData.description}
-                  onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  placeholder="Detailed product writeup for skaters..."
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-medium text-slate-900 outline-none resize-none"
-                />
-              </div>
-
-              <div>
-                <label className="font-black text-slate-700 uppercase tracking-wider block mb-1">
-                  Bullet Points Features (One per line)
-                </label>
-                <textarea
-                  rows={2}
-                  value={formData.featuresText}
-                  onChange={(e) => setFormData({ ...formData, featuresText: e.target.value })}
-                  placeholder="Expandable 4-size push-button system&#10;ABEC-7 chrome bearings"
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-mono text-slate-900 outline-none resize-none text-[11px]"
-                />
-              </div>
-
-              <div>
-                <label className="font-black text-slate-700 uppercase tracking-wider block mb-1">
-                  Technical Specs (Key: Value per line)
-                </label>
-                <textarea
-                  rows={2}
-                  value={formData.specsText}
-                  onChange={(e) => setFormData({ ...formData, specsText: e.target.value })}
-                  placeholder="Frame: CNC Extruded Aluminum&#10;Wheels: 76mm 82A"
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-mono text-slate-900 outline-none resize-none text-[11px]"
-                />
-              </div>
-
-              <div className="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
+              {/* Fixed Footer with Actions (Always in view) */}
+              <div className="px-6 py-4 border-t border-slate-100 flex items-center justify-end gap-3 shrink-0 bg-slate-50/90 backdrop-blur-sm">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-700 font-bold hover:bg-slate-50 cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-700 font-bold hover:bg-slate-100 transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
 
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black uppercase tracking-wider shadow-md shadow-blue-500/25 active:scale-95 cursor-pointer"
+                  className="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black uppercase tracking-wider shadow-md shadow-blue-500/25 active:scale-95 transition-all cursor-pointer"
                 >
                   {editingProduct ? "Save Changes" : "Create Product"}
                 </button>
@@ -2037,27 +2045,32 @@ export default function AdminPage() {
 
       {/* ================= MODAL: ADD / EDIT CUSTOMER REVIEW ================= */}
       {isReviewModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-slate-100 my-8">
+        <div className="fixed inset-0 z-[200] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-hidden">
+          <div className="bg-white rounded-3xl max-w-xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-100 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
             
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-6">
+            {/* Header (Fixed) */}
+            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 shrink-0 bg-white">
               <div>
                 <span className="text-[10px] font-black uppercase tracking-wider text-blue-600 block">
                   Reviews &amp; Testimonials
                 </span>
-                <h3 className="text-xl font-black text-slate-900">
+                <h3 className="text-lg sm:text-xl font-black text-slate-900 truncate max-w-xs sm:max-w-md">
                   {editingReview ? `Edit Review from "${editingReview.name}"` : "Add Customer Review"}
                 </h3>
               </div>
               <button
+                type="button"
                 onClick={() => setIsReviewModalOpen(false)}
-                className="p-2 rounded-xl text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
+                className="p-2 rounded-xl text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition-colors cursor-pointer"
+                title="Close modal"
               >
-                <X size={18} />
+                <X size={20} />
               </button>
             </div>
 
-            <form onSubmit={handleSaveReview} className="space-y-4 text-xs">
+            {/* Scrollable Form Body */}
+            <form onSubmit={handleSaveReview} className="flex flex-col flex-1 min-h-0 overflow-hidden">
+              <div className="overflow-y-auto px-5 sm:px-6 py-5 flex-1 space-y-4 text-xs">
               
               {/* Platform Choice: Google vs Facebook */}
               <div>
@@ -2289,23 +2302,25 @@ export default function AdminPage() {
                   value={reviewFormData.text}
                   onChange={(e) => setReviewFormData({ ...reviewFormData, text: e.target.value })}
                   placeholder="Paste the genuine parent / learner testimonial here..."
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-medium text-slate-900 outline-none resize-none leading-relaxed"
+                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-medium text-slate-900 outline-none resize-none leading-relaxed focus:border-blue-600 focus:bg-white transition-colors"
                 />
               </div>
 
-              {/* Modal Buttons */}
-              <div className="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
+              </div>
+
+              {/* Fixed Footer with Actions */}
+              <div className="px-6 py-4 border-t border-slate-100 flex items-center justify-end gap-3 shrink-0 bg-slate-50/90 backdrop-blur-sm">
                 <button
                   type="button"
                   onClick={() => setIsReviewModalOpen(false)}
-                  className="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-700 font-bold hover:bg-slate-50 cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-700 font-bold hover:bg-slate-100 transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
 
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black uppercase tracking-wider shadow-md shadow-blue-500/25 active:scale-95 cursor-pointer"
+                  className="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black uppercase tracking-wider shadow-md shadow-blue-500/25 active:scale-95 transition-all cursor-pointer"
                 >
                   {editingReview ? "Save Review" : "Publish Review"}
                 </button>
@@ -2319,26 +2334,32 @@ export default function AdminPage() {
 
       {/* ================= MODAL: ADD / EDIT BLOG POST ================= */}
       {isBlogModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white rounded-3xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl border border-slate-100 my-8">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-6">
+        <div className="fixed inset-0 z-[200] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-hidden">
+          <div className="bg-white rounded-3xl max-w-3xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-100 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            
+            {/* Header (Fixed) */}
+            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 shrink-0 bg-white">
               <div>
                 <span className="text-[10px] font-black uppercase tracking-wider text-blue-600 block">
                   Academy Journal Manager
                 </span>
-                <h3 className="text-xl font-black text-slate-900">
+                <h3 className="text-lg sm:text-xl font-black text-slate-900 truncate max-w-sm sm:max-w-lg">
                   {editingBlog ? `Edit "${editingBlog.title}"` : "Publish New Article"}
                 </h3>
               </div>
               <button
+                type="button"
                 onClick={() => setIsBlogModalOpen(false)}
-                className="p-2 rounded-xl text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
+                className="p-2 rounded-xl text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition-colors cursor-pointer"
+                title="Close editor"
               >
-                <X size={18} />
+                <X size={20} />
               </button>
             </div>
 
-            <form onSubmit={handleSaveBlog} className="space-y-5 text-xs">
+            {/* Scrollable Form Body */}
+            <form onSubmit={handleSaveBlog} className="flex flex-col flex-1 min-h-0 overflow-hidden">
+              <div className="overflow-y-auto px-5 sm:px-6 py-5 flex-1 space-y-5 text-xs">
               {/* Cloudinary Image Uploader Component */}
               <CloudinaryUploader
                 value={blogFormData.image}
@@ -2493,12 +2514,14 @@ export default function AdminPage() {
                 </label>
               </div>
 
-              {/* Actions */}
-              <div className="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
+              </div>
+
+              {/* Fixed Footer with Actions */}
+              <div className="px-6 py-4 border-t border-slate-100 flex items-center justify-end gap-3 shrink-0 bg-slate-50/90 backdrop-blur-sm">
                 <button
                   type="button"
                   onClick={() => setIsBlogModalOpen(false)}
-                  className="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-700 font-bold hover:bg-slate-50 cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-700 font-bold hover:bg-slate-100 transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -2506,7 +2529,7 @@ export default function AdminPage() {
                 <button
                   type="submit"
                   disabled={blogSaving}
-                  className="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black uppercase tracking-wider shadow-md shadow-blue-500/25 active:scale-95 cursor-pointer disabled:opacity-50 flex items-center gap-2"
+                  className="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black uppercase tracking-wider shadow-md shadow-blue-500/25 active:scale-95 transition-all cursor-pointer disabled:opacity-50 flex items-center gap-2"
                 >
                   {blogSaving && <RefreshCw size={14} className="animate-spin" />}
                   <span>{editingBlog ? "Save Article" : "Publish Article"}</span>

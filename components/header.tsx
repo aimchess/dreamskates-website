@@ -60,6 +60,11 @@ const Header: React.FC = () => {
     { name: "Contact", href: "/contact" },
   ];
 
+  // Do not render website navigation header on Admin Control Center
+  if (pathname?.startsWith("/admin")) {
+    return null;
+  }
+
   return (
     <>
       <header

@@ -29,8 +29,12 @@ export async function POST(req: Request) {
     const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
     const stripeKey = process.env.STRIPE_SECRET_KEY;
 
-    // Check if live/test Stripe Secret Key is provided
-    if (stripeKey && !stripeKey.includes("placeholder") && stripeKey.startsWith("sk_")) {
+    // Check if live/test Stripe Secret Key or Restricted Key is provided
+    if (
+      stripeKey &&
+      !stripeKey.includes("placeholder") &&
+      (stripeKey.startsWith("sk_") || stripeKey.startsWith("rk_"))
+    ) {
       const stripe = new Stripe(stripeKey, {
         apiVersion: "2024-11-20.acacia" as any,
       });

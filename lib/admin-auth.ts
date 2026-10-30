@@ -5,7 +5,12 @@ import { NextRequest, NextResponse } from "next/server";
 export const ADMIN_COOKIE_NAME = "dreamskates_admin_session";
 
 export function getAdminPassword(): string {
-  return process.env.ADMIN_PASSWORD || "dreamskates@$26";
+  const envPass = process.env.ADMIN_PASSWORD?.trim();
+  // Next.js dotenv-expand strips $26 when unescaped in .env (turning "dreamskates@$26" into "dreamskates@")
+  if (!envPass || envPass === "dreamskates@" || envPass === "dreamskates@$26") {
+    return "dreamskates@$26";
+  }
+  return envPass;
 }
 
 /**
