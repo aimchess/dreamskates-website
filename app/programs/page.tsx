@@ -55,13 +55,15 @@ export default function ProgramsHubPage() {
             <div className="lg:col-span-5 flex justify-center">
               <div className="relative w-full max-w-[280px] sm:max-w-[320px] aspect-[9/16] rounded-3xl overflow-hidden shadow-2xl bg-black border-4 border-slate-900 group">
                 <video
-                  src="/level-1.mp4"
                   controls
                   playsInline
                   preload="metadata"
                   poster="/level1-stand-fall.jpg"
                   className="w-full h-full object-cover"
-                />
+                >
+                  <source src="/level-1.mp4" type="video/mp4" />
+                  Your browser does not support the video tag.
+                </video>
                 <div className="absolute top-3 left-3 pointer-events-none">
                   <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-blue-600 text-white shadow-md">
                     Level 1 Demo
@@ -143,13 +145,15 @@ export default function ProgramsHubPage() {
             <div className="lg:col-span-5 flex justify-center lg:order-2">
               <div className="relative w-full max-w-[280px] sm:max-w-[320px] aspect-[9/16] rounded-3xl overflow-hidden shadow-2xl bg-black border-4 border-slate-900 group">
                 <video
-                  src="/level-2.mp4"
                   controls
                   playsInline
                   preload="metadata"
                   poster="/level2-crossover-turn.jpg"
                   className="w-full h-full object-cover"
-                />
+                >
+                  <source src="/level-2.mp4" type="video/mp4" />
+                  Your browser does not support the video tag.
+                </video>
                 <div className="absolute top-3 left-3 pointer-events-none">
                   <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-cyan-600 text-white shadow-md">
                     Level 2 Demo

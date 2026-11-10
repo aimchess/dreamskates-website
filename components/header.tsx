@@ -46,9 +46,11 @@ const Header: React.FC = () => {
     { name: "About", href: "/about" },
     { 
       name: "Programs", 
+      href: "/programs",
       subItems: [
-        { name: "Level 1", href: "/programs/level-1" },
-        { name: "Level 2", href: "/programs/level-2" },
+        { name: "All Programs & Videos", href: "/programs" },
+        { name: "Level 1 Foundation", href: "/programs/level-1" },
+        { name: "Level 2 Agility & Speed", href: "/programs/level-2" },
       ] 
     },
     { name: "Pricing", href: "/pricing" },
@@ -91,9 +93,9 @@ const Header: React.FC = () => {
               {/* --- RESPONSIVE LOGO SECTION --- */}
               <a href="/" className="flex items-center gap-2 sm:gap-3 group shrink-0">
                 <img
-                  src="/dreamskate-logo.png"
+                  src="/dreamskates-neon-logo.jpg"
                   alt="DreamSkates Academy Singapore"
-                  className={`object-contain transition-all duration-300 drop-shadow-md rounded-full bg-black p-0.5 border border-blue-500/30 ${
+                  className={`object-cover transition-all duration-300 drop-shadow-md rounded-full bg-black border border-cyan-400/40 ${
                     scrolled
                       ? "w-9 h-9 sm:w-10 sm:h-10 lg:w-11 lg:h-11"
                       : "w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14"
@@ -134,7 +136,8 @@ const Header: React.FC = () => {
                     return (
                       <div key={item.name} className="relative group">
                         {item.subItems ? (
-                          <button
+                          <a
+                            href={item.href || "/programs"}
                             className={`flex items-center gap-1 px-2.5 xl:px-3.5 py-1.5 text-[11px] xl:text-[12.5px] font-bold uppercase tracking-wider rounded-full transition-all duration-200 cursor-pointer ${
                               isItemActive
                                 ? "text-blue-600 bg-blue-50 font-black shadow-xs"
@@ -143,7 +146,7 @@ const Header: React.FC = () => {
                           >
                             {item.name}
                             <ChevronDown className="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180" />
-                          </button>
+                          </a>
                         ) : (
                           <a
                             href={item.href}
@@ -159,7 +162,7 @@ const Header: React.FC = () => {
 
                         {/* Dropdown Menu */}
                         {item.subItems && (
-                          <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2.5 w-52 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 translate-y-1 group-hover:translate-y-0 z-50">
+                          <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2.5 w-60 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 translate-y-1 group-hover:translate-y-0 z-50">
                             <div className="p-[1px] rounded-2xl bg-gradient-to-b from-blue-500/40 via-cyan-400/30 to-pink-500/30 shadow-2xl">
                               <div className="bg-white/98 dark:bg-slate-900/98 backdrop-blur-xl rounded-2xl p-2 ring-1 ring-slate-900/5">
                                 {item.subItems.map((sub) => {
@@ -254,9 +257,9 @@ const Header: React.FC = () => {
         <div className="flex items-center justify-between px-6 py-5 border-b border-slate-100">
           <a href="/" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-2.5">
             <img
-              src="/dreamskate-logo.png"
+              src="/dreamskates-neon-logo.jpg"
               alt="DreamSkates Academy Singapore"
-              className="w-10 h-10 object-contain drop-shadow-md rounded-full bg-black p-0.5 border border-blue-500/30"
+              className="w-10 h-10 object-cover drop-shadow-md rounded-full bg-black border border-cyan-400/40"
             />
             <div className="flex flex-col whitespace-nowrap">
               <span className="font-black tracking-tighter text-base text-slate-900 uppercase italic leading-none">
@@ -291,7 +294,7 @@ const Header: React.FC = () => {
                       <span>{item.name}</span>
                       <ChevronDown className={`w-5 h-5 transition-transform duration-200 ${isMobileDropdownOpen ? 'rotate-180 text-blue-600' : 'text-slate-400'}`} />
                     </button>
-                    <div className={`overflow-hidden transition-all duration-300 ${isMobileDropdownOpen ? 'max-h-48 pb-3' : 'max-h-0'}`}>
+                    <div className={`overflow-hidden transition-all duration-300 ${isMobileDropdownOpen ? 'max-h-64 pb-3' : 'max-h-0'}`}>
                       {item.subItems.map((sub) => {
                         const isSubActive = pathname === sub.href;
                         return (

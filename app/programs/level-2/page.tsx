@@ -268,13 +268,15 @@ export default function Level2Page() {
           <div className="lg:col-span-5 flex justify-center relative">
             <div className="relative w-full max-w-[280px] sm:max-w-[320px] aspect-[9/16] rounded-3xl overflow-hidden border-4 border-slate-900 shadow-2xl bg-black group">
               <video
-                src="/level-2.mp4"
                 controls
                 playsInline
                 preload="metadata"
                 poster="/level2-crossover-turn.jpg"
                 className="w-full h-full object-cover"
-              />
+              >
+                <source src="/level-2.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
               <div className="absolute top-3 left-3 pointer-events-none">
                 <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-cyan-600 text-white shadow-md">
                   Level 2 Demo

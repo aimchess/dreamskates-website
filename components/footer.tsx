@@ -244,9 +244,9 @@ export function Footer() {
             <div className="inline-block bg-white p-3 sm:p-3.5 rounded-2xl shadow-xl border border-slate-200/60 hover:shadow-2xl transition-all">
               <div className="flex items-center gap-3">
                 <img
-                  src="/dreamskate-logo.png"
+                  src="/dreamskates-neon-logo.jpg"
                   alt="DreamSkates Academy Singapore"
-                  className="h-10 sm:h-11 w-auto object-contain"
+                  className="h-10 sm:h-11 w-10 sm:w-11 object-cover rounded-full bg-black border border-cyan-400/30"
                 />
                 <div>
                   <h3 className="font-black text-slate-900 tracking-tight text-base sm:text-lg leading-none">
