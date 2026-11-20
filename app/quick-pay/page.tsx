@@ -156,6 +156,67 @@ function getNextSaturdayString() {
   return d.toISOString().split("T")[0];
 }
 
+function getDayDetails(dateStr: string) {
+  if (!dateStr) return { dayFull: "Saturday", dayShort: "Sat", formattedLabel: "" };
+  const parts = dateStr.split("-").map(Number);
+  if (parts.length !== 3) return { dayFull: "Saturday", dayShort: "Sat", formattedLabel: "" };
+  const [year, month, day] = parts;
+  const d = new Date(year, month - 1, day);
+  const dayIndex = d.getDay();
+  const dayFullNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const dayShortNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  
+  const dayFull = dayFullNames[dayIndex];
+  const dayShort = dayShortNames[dayIndex];
+  const formattedLabel = `${dayFull}, ${day} ${monthNames[month - 1]} ${year}`;
+  
+  return { dayFull, dayShort, formattedLabel };
+}
+
+function formatTimeTo12Hour(timeStr: string) {
+  if (!timeStr) return "";
+  const [hStr, mStr] = timeStr.split(":");
+  const h = parseInt(hStr, 10);
+  const ampm = h >= 12 ? "PM" : "AM";
+  const dh = h % 12 || 12;
+  return `${dh}:${mStr || "00"} ${ampm}`;
+}
+
+function getAvailableTimesForDate(dateStr: string, allSlots: any[]) {
+  const { dayShort, dayFull } = getDayDetails(dateStr);
+  const matched = (allSlots || []).filter(
+    (s) => s.day?.toLowerCase() === dayShort.toLowerCase() ||
+           s.dayFull?.toLowerCase().startsWith(dayShort.toLowerCase())
+  );
+
+  if (matched.length > 0) {
+    const seen = new Set<string>();
+    const times: { time: string; label: string; dayFull: string; day: string }[] = [];
+    matched.forEach((s) => {
+      if (!seen.has(s.time)) {
+        seen.add(s.time);
+        times.push({
+          time: s.time,
+          label: formatTimeTo12Hour(s.time),
+          dayFull: s.dayFull || s.day,
+          day: s.day,
+        });
+      }
+    });
+    times.sort((a, b) => a.time.localeCompare(b.time));
+    return times;
+  }
+
+  const defaultTimes = ["15:00", "16:00", "17:00", "18:00"];
+  return defaultTimes.map((t) => ({
+    time: t,
+    label: formatTimeTo12Hour(t),
+    dayFull,
+    day: dayShort,
+  }));
+}
+
 function QuickPayContent() {
   const searchParams = useSearchParams();
   const preselectedParam = searchParams.get("item") || searchParams.get("course") || searchParams.get("program") || "";
@@ -575,59 +636,53 @@ ${formData.notes ? `• Notes: ${formData.notes}` : ""}`;
               {/* Concrete LMS Timeslot Selection (Matching Style 1 - No Open Ended Input) */}
               {selectedItem.category === "Trial" ? (
                 <div className="pt-3 border-t border-slate-100 space-y-3">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                      <Label htmlFor="qp-trial-date" className="text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
+                  <div>
+                    <div className="flex items-center justify-between mb-1.5">
+                      <Label htmlFor="qp-trial-date" className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
                         <Calendar size={13} className="text-blue-600" />
                         <span>Trial Date *</span>
                       </Label>
-                      <Input
-                        id="qp-trial-date"
-                        type="date"
-                        value={trialDate}
-                        min={new Date().toISOString().split("T")[0]}
-                        onChange={(e) => setTrialDate(e.target.value)}
-                        className="bg-slate-50 border-slate-200 text-slate-900 rounded-xl font-bold text-xs"
-                      />
+                      <span className="text-[11px] font-black text-blue-700">
+                        {getDayDetails(trialDate).formattedLabel}
+                      </span>
                     </div>
-
-                    <div>
-                      <Label className="text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
-                        <Clock size={13} className="text-indigo-600" />
-                        <span>Selected Timeslot From LMS *</span>
-                      </Label>
-                      <div className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-black text-slate-900 flex items-center justify-between">
-                        <span>{selectedSlot?.dayFull || selectedSlot?.day} at {selectedSlot?.time}</span>
-                        <span className="text-[9px] font-black uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
-                          Active LMS Slot
-                        </span>
-                      </div>
-                    </div>
+                    <Input
+                      id="qp-trial-date"
+                      type="date"
+                      value={trialDate}
+                      min={new Date().toISOString().split("T")[0]}
+                      onChange={(e) => {
+                        const newDate = e.target.value;
+                        setTrialDate(newDate);
+                        const times = getAvailableTimesForDate(newDate, availableSlots);
+                        if (times.length > 0) {
+                          setSelectedSlot(times[0]);
+                        }
+                      }}
+                      className="bg-slate-50 border-slate-200 text-slate-900 rounded-xl font-bold text-xs"
+                    />
                   </div>
 
                   <div>
                     <span className="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-2">
-                      Select Available Time Slot (From LMS):
+                      Select Available Time Slot for {getDayDetails(trialDate).dayFull}:
                     </span>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
-                      {availableSlots.map((slot) => {
-                        const isSelected = selectedSlot?.id === slot.id || (selectedSlot?.day === slot.day && selectedSlot?.time === slot.time);
+                    <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                      {getAvailableTimesForDate(trialDate, availableSlots).map((slot) => {
+                        const isSelected = selectedSlot?.time === slot.time;
                         return (
                           <button
-                            key={slot.id || `${slot.day}-${slot.time}`}
+                            key={slot.time}
                             type="button"
                             onClick={() => setSelectedSlot(slot)}
-                            className={`p-2 rounded-xl border text-left transition-all cursor-pointer ${
+                            className={`py-2 px-3 rounded-xl border text-center transition-all cursor-pointer ${
                               isSelected
-                                ? "bg-blue-600 border-blue-600 text-white shadow-sm ring-2 ring-blue-500/20"
-                                : "bg-slate-50 border-slate-200 text-slate-800 hover:bg-slate-100"
+                                ? "bg-blue-600 border-blue-600 text-white shadow-sm ring-2 ring-blue-500/20 font-black"
+                                : "bg-slate-50 border-slate-200 text-slate-800 hover:bg-slate-100 font-bold"
                             }`}
                           >
-                            <span className="text-[10px] font-bold block opacity-80">
-                              {slot.dayFull || slot.day}
-                            </span>
                             <span className="text-xs font-black block">
-                              {slot.time}
+                              {slot.label}
                             </span>
                           </button>
                         );

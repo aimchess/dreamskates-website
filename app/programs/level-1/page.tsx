@@ -4,8 +4,6 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import Level1Banner from "@/components/ui/Level1Banner";
-import DemoBookingCTA from "@/components/demo-booking-cta";
-import TestimonialsSection from "@/components/testimonials-section";
 import { useDemoModal } from "@/context/DemoContext";
 import { 
   ShieldCheck, 
@@ -745,12 +743,6 @@ export default function Level1Page() {
           })}
         </div>
       </section>
-
-      {/* Testimonials */}
-      <TestimonialsSection />
-
-      {/* Demo Booking CTA */}
-      <DemoBookingCTA />
 
     </div>
   );

@@ -48,17 +48,15 @@ const Header: React.FC = () => {
       name: "Programs", 
       href: "/programs",
       subItems: [
-        { name: "All Programs & Videos", href: "/programs" },
-        { name: "Level 1 Foundation", href: "/programs/level-1" },
-        { name: "Level 2 Agility & Speed", href: "/programs/level-2" },
+        { name: "Weekly Lessons", href: "/programs#weekly-lessons" },
+        { name: "Holiday Camps", href: "/programs#holiday-camps" },
+        { name: "Themed Urban Skate", href: "/programs#urban-skate" },
+        { name: "SRSC Rollercross 2026", href: "/programs#rollercross-2026" },
+        { name: "Ernsports Mini Comp 2026", href: "/programs#mini-comp-2026" },
+        { name: "SRSC Junior Speed Slalom", href: "/programs#speed-slalom" },
       ] 
     },
     { name: "Pricing", href: "/pricing" },
-    { name: "Instructors", href: "/instructors" },
-    { name: "Gallery", href: "/gallery" },
-    { name: "Blogs", href: "/blogs" },
-    { name: "Shop", href: "/shop" },
-    { name: "Quick Pay", href: "/quick-pay" },
     { name: "Contact", href: "/contact" },
   ];
 
@@ -201,24 +199,6 @@ const Header: React.FC = () => {
 
               {/* --- Right Actions --- */}
               <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-                {/* Cart Trigger Button */}
-                <button
-                  onClick={() => setIsCartOpen(true)}
-                  aria-label="View Shopping Cart"
-                  className={`relative p-2 sm:p-2.5 rounded-full transition-all duration-300 active:scale-95 cursor-pointer ${
-                    scrolled
-                      ? "bg-slate-100 hover:bg-blue-50 text-slate-800 hover:text-blue-600 border border-slate-200/80"
-                      : "bg-white/90 hover:bg-white text-slate-800 hover:text-blue-600 border border-slate-200/80 shadow-xs"
-                  }`}
-                >
-                  <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />
-                  {cartCount > 0 && (
-                    <span className="absolute -top-1 -right-1 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-blue-600 text-white text-[9px] sm:text-[10px] font-black flex items-center justify-center shadow-md animate-pulse">
-                      {cartCount}
-                    </span>
-                  )}
-                </button>
-
                 <button
                   onClick={openDemoModal}
                   className="hidden sm:flex items-center gap-2 font-extrabold uppercase text-[10px] lg:text-[11px] tracking-wider transition-all duration-300 rounded-full px-4 lg:px-5 py-2 lg:py-2.5 active:scale-95 cursor-pointer bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-500 hover:to-indigo-500 text-white shadow-md shadow-blue-500/25 border border-transparent"

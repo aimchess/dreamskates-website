@@ -4,194 +4,151 @@ import React from "react";
 import Image from "next/image";
 import { 
   Award, 
-  Trophy, 
-  Sparkles, 
   ShieldCheck, 
-  ExternalLink, 
-  Quote, 
-  MapPin, 
   CheckCircle2, 
-  ArrowRight
+  MapPin, 
+  HeartHandshake
 } from "lucide-react";
-import { useDemoModal } from "@/context/DemoContext";
+
+interface Founder {
+  name: string;
+  role: string;
+  image: string;
+  bio: string;
+}
+
+const founders: Founder[] = [
+  {
+    name: "Vivien Siow",
+    role: "Co-Founder & Head Coach",
+    image: "/vivien-siow.png",
+    bio: "With 10+ years of experience in inline skating and sports coaching (since 2016), Vivien combines competitive excellence with a passion for nurturing skaters of all levels. With her background in competitive figure skating (Singapore National Figure Skating Championships 2022 & 2023), she breaks down balance, edge control, and biomechanics into clear, simple steps on wheels. Vivien is an NROC SG-Coach Level 1 certified coach with Basic First Aid (CPR + AED) certification, dedicated to helping learners of all ages overcome fear and build lasting confidence."
+  },
+  {
+    name: "Leonard Tan",
+    role: "Co-Founder & Head Coach",
+    image: "/4.webp",
+    bio: "Tapping on his 10+ years of experience in inline skating and sports coaching (since 2016), Leonard leads the coaching team at Dreamskates Academy, ensuring consistent high-quality coaching by all instructors. As a NROC SG-Coach Level 1 and Basic First Aid (CPR + AED) certified coach, he is committed to fostering a safe, structured, and encouraging environment—guiding young learners to adults as they master the fundamentals at their own pace."
+  }
+];
+
+const badges = [
+  {
+    title: "10+ Years Coaching Experience",
+    subtitle: "Over a decade dedicated to roller sports",
+    icon: Award,
+    color: "text-blue-600 bg-blue-50 border-blue-200"
+  },
+  {
+    title: "NROC Certified Coaches",
+    subtitle: "National Registry of Coaches Singapore",
+    icon: ShieldCheck,
+    color: "text-emerald-600 bg-emerald-50 border-emerald-200"
+  },
+  {
+    title: "First Aid & AED Certified",
+    subtitle: "Complete safety protocol & CPR trained",
+    icon: HeartHandshake,
+    color: "text-cyan-600 bg-cyan-50 border-cyan-200"
+  }
+];
 
 export default function FounderSection() {
-  const { openDemoModal } = useDemoModal();
-
   return (
-    <section id="founder" className="relative py-10 sm:py-14 bg-gradient-to-b from-white via-slate-50/70 to-white font-sans overflow-hidden border-b border-slate-100">
+    <section id="founders" className="relative py-14 sm:py-20 bg-gradient-to-b from-white via-slate-50/70 to-white font-sans overflow-hidden border-b border-slate-100">
       
       {/* Subtle ambient lighting */}
-      <div className="absolute top-1/3 -right-28 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-5 -left-28 w-72 h-72 bg-cyan-400/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/4 -right-28 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-10 -left-28 w-80 h-80 bg-cyan-400/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl relative z-10">
         
         {/* =========================================================================
-            COMPACT HEADER
+            HEADER: "MEET THE FOUNDERS"
             ========================================================================= */}
-        <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 text-[11px] font-bold uppercase tracking-wider mb-2">
-            <Sparkles className="w-3 h-3 text-cyan-500" />
-            <span>Leadership & Vision • Singapore</span>
-          </div>
-
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 uppercase italic tracking-tight leading-tight">
-            MEET THE <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-sky-500 to-cyan-500">FOUNDER</span>
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 uppercase italic tracking-tight leading-tight">
+            MEET THE <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-sky-500 to-cyan-500">FOUNDERS</span>
           </h2>
+          <p className="text-slate-500 text-sm sm:text-base mt-2 font-medium">
+            Dedicated leadership guiding every skater’s journey at Jurong Lake Gardens.
+          </p>
         </div>
 
         {/* =========================================================================
-            COMPACT FOUNDER CARD
+            2 FOUNDERS SIDE-BY-SIDE GRID
             ========================================================================= */}
-        <div className="bg-white rounded-2xl sm:rounded-3xl shadow-[0_12px_40px_-15px_rgba(15,23,42,0.08)] border border-slate-200/80 overflow-hidden p-5 sm:p-7 lg:p-8">
-          <div className="grid md:grid-cols-12 gap-6 lg:gap-8 items-center">
-            
-            {/* ---------------------------------------------------------------------
-                LEFT: COMPACT IMAGE & QUICK TAG (4 Columns)
-                --------------------------------------------------------------------- */}
-            <div className="md:col-span-5 lg:col-span-4">
-              <div className="relative rounded-2xl overflow-hidden aspect-[4/5] max-h-[360px] bg-slate-900 shadow-lg border-2 border-slate-100 group">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 mb-12 sm:mb-16">
+          {founders.map((founder, idx) => (
+            <div 
+              key={idx}
+              className="bg-white rounded-3xl shadow-[0_12px_40px_-15px_rgba(15,23,42,0.08)] border border-slate-200/90 overflow-hidden flex flex-col group hover:shadow-xl hover:border-blue-300 transition-all duration-300"
+            >
+              {/* Photo Frame */}
+              <div className="relative h-72 sm:h-80 w-full bg-slate-900 overflow-hidden">
                 <Image
-                  src="/vivien-siow.png"
-                  alt="Vivien Siow - Founder of DreamSkates Academy Singapore"
+                  src={founder.image}
+                  alt={`${founder.name} - ${founder.role}`}
                   fill
-                  sizes="(max-width: 768px) 100vw, 360px"
+                  sizes="(max-width: 768px) 100vw, 500px"
                   className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                  priority
+                  priority={idx === 0}
                 />
-
-                {/* Subtle bottom gradient */}
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent pointer-events-none" />
+                
+                {/* Gradient Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/25 to-transparent pointer-events-none" />
 
                 {/* Overlaid Title & Role */}
-                <div className="absolute bottom-0 left-0 right-0 p-4 text-white">
-                  <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-600/90 backdrop-blur-md text-[10px] font-bold uppercase tracking-wider text-white mb-1">
-                    <CheckCircle2 className="w-2.5 h-2.5 text-cyan-300" />
-                    <span>Founder & Owner</span>
+                <div className="absolute bottom-0 left-0 right-0 p-5 text-white">
+                  <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-blue-600/90 backdrop-blur-md text-[10px] sm:text-xs font-bold uppercase tracking-wider text-white mb-2 shadow-sm">
+                    <CheckCircle2 className="w-3 h-3 text-cyan-300" />
+                    <span>{founder.role}</span>
                   </div>
-                  <h3 className="text-xl font-black italic uppercase tracking-tight text-white leading-tight">
-                    Vivien Siow
+                  <h3 className="text-2xl sm:text-3xl font-black italic uppercase tracking-tight text-white leading-tight">
+                    {founder.name}
                   </h3>
-                  <p className="text-cyan-200 text-xs font-medium flex items-center gap-1 mt-0.5">
+                  <p className="text-cyan-200 text-xs font-medium flex items-center gap-1 mt-1">
                     <MapPin className="w-3 h-3 shrink-0" />
                     <span>DreamSkates • Singapore</span>
                   </p>
                 </div>
               </div>
 
-              {/* Quick Athlete Badge below photo */}
-              <div className="mt-3 flex items-center justify-between gap-2 px-3 py-2 bg-blue-50/80 rounded-xl border border-blue-100 text-[11px] text-blue-900 font-semibold">
-                <span className="flex items-center gap-1.5 truncate">
-                  <Trophy className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                  <span className="truncate">The Rink Skater of the Month</span>
-                </span>
-                <span className="text-[10px] uppercase font-bold text-blue-600 bg-white px-2 py-0.5 rounded-md border border-blue-200/60 shrink-0">
-                  🇸🇬 Athlete
-                </span>
+              {/* Bio Content */}
+              <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-normal">
+                  {founder.bio}
+                </p>
               </div>
             </div>
+          ))}
+        </div>
 
-            {/* ---------------------------------------------------------------------
-                RIGHT: CONDENSED BIO, QUOTE & STATS (8 Columns)
-                --------------------------------------------------------------------- */}
-            <div className="md:col-span-7 lg:col-span-8 space-y-4">
-              
-              {/* Top Tags */}
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold uppercase tracking-wide">
-                  🇸🇬 Singapore
-                </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[11px] font-bold uppercase tracking-wide border border-blue-100">
-                  UEN: 53497280B
-                </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold uppercase tracking-wide border border-emerald-100">
-                  NROC Coaching Standards
-                </span>
-              </div>
-
-              {/* Headline */}
-              <div>
-                <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight uppercase italic leading-tight">
-                  Vivien Siow
-                </h3>
-                <p className="text-blue-600 font-bold text-sm">
-                  Founder & Managing Director, DreamSkates Academy
-                </p>
-              </div>
-
-              {/* Condensed Bio */}
-              <div className="space-y-2 text-slate-600 text-xs sm:text-sm leading-relaxed font-normal">
-                <p>
-                  A competitive adult figure skater representing Singapore and a podium medalist at the 
-                  <strong className="text-slate-900 font-semibold"> Singapore National Figure Skating Championships</strong> and 
-                  <strong className="text-slate-900 font-semibold"> Singapore Adult Figure Skating Competition</strong>, Vivien Siow founded DreamSkates Academy to elevate rollersports coaching in Singapore.
-                </p>
-                <p>
-                  Honored as <strong className="text-slate-900 font-semibold">"Adult Skater of the Month"</strong> by <em>The Rink</em>, she brings elite biomechanics, certified NROC safety protocols, and fearless falling techniques to learners of all ages—from 4-year-old beginners to active adult skaters.
-                </p>
-              </div>
-
-              {/* Compact Quote */}
-              <div className="p-3.5 rounded-xl bg-gradient-to-r from-blue-50/80 to-slate-50 border-l-4 border-blue-600 text-slate-800 text-xs sm:text-sm italic font-medium leading-relaxed">
-                “Skating is about conquering fear, finding balance, and discovering confidence that stays with you long after the skates come off.”
-              </div>
-
-              {/* Compact 3-Column Highlights */}
-              <div className="grid grid-cols-3 gap-2 pt-1">
-                <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200/70 text-center">
-                  <div className="text-xs font-black text-slate-900 flex items-center justify-center gap-1">
-                    <Trophy className="w-3.5 h-3.5 text-blue-600" />
-                    <span>Podium Finisher</span>
-                  </div>
-                  <div className="text-[10px] text-slate-500 mt-0.5">National Championships</div>
+        {/* =========================================================================
+            BOTTOM BADGES
+            ========================================================================= */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 pt-2">
+          {badges.map((b, i) => {
+            const Icon = b.icon;
+            return (
+              <div 
+                key={i} 
+                className={`p-5 rounded-2xl border ${b.color} flex items-center gap-4 shadow-xs`}
+              >
+                <div className="w-12 h-12 rounded-xl bg-white shadow-xs flex items-center justify-center shrink-0">
+                  <Icon className="w-6 h-6" />
                 </div>
-
-                <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200/70 text-center">
-                  <div className="text-xs font-black text-slate-900 flex items-center justify-center gap-1">
-                    <Award className="w-3.5 h-3.5 text-amber-500" />
-                    <span>The Rink Honoree</span>
-                  </div>
-                  <div className="text-[10px] text-slate-500 mt-0.5">Skater of the Month</div>
-                </div>
-
-                <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200/70 text-center">
-                  <div className="text-xs font-black text-slate-900 flex items-center justify-center gap-1">
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>Zero-Injury Focus</span>
-                  </div>
-                  <div className="text-[10px] text-slate-500 mt-0.5">NROC Certified Fall Safe</div>
+                <div>
+                  <h4 className="font-black text-slate-900 text-sm sm:text-base leading-snug uppercase italic tracking-tight">
+                    {b.title}
+                  </h4>
+                  <p className="text-slate-500 text-xs font-medium mt-0.5">
+                    {b.subtitle}
+                  </p>
                 </div>
               </div>
-
-              {/* Compact Action Buttons */}
-              <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                <button
-                  onClick={openDemoModal}
-                  className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-wider shadow-md shadow-blue-500/25 active:scale-95 transition-all cursor-pointer flex items-center justify-center gap-1.5"
-                >
-                  <span>Book 1-Hour Trial ($40)</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-
-                <a
-                  href="https://sg.linkedin.com/in/viviensiow"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-slate-100 hover:bg-[#0077b5] text-slate-700 hover:text-white border border-slate-200 hover:border-[#0077b5] text-xs font-bold transition-all group shadow-xs cursor-pointer"
-                  title="View Vivien Siow on LinkedIn"
-                >
-                  <svg className="w-3.5 h-3.5 fill-current group-hover:text-white text-[#0077b5] transition-colors" viewBox="0 0 24 24">
-                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                  </svg>
-                  <span>Connect on LinkedIn</span>
-                  <ExternalLink className="w-3 h-3 opacity-60 group-hover:opacity-100 transition-opacity" />
-                </a>
-              </div>
-
-            </div>
-
-          </div>
+            );
+          })}
         </div>
 
       </div>

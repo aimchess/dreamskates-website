@@ -328,39 +328,27 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/programs/level-1" className="text-slate-300 hover:text-white transition-colors flex items-center gap-1.5 group">
+                <Link href="/programs#weekly-lessons" className="text-slate-300 hover:text-white transition-colors flex items-center gap-1.5 group">
                   <ChevronRight size={13} className="text-blue-500 group-hover:translate-x-0.5 transition-transform" />
-                  <span>Level 1: Foundation &amp; Play</span>
+                  <span>Weekly Lessons (Level 1–3)</span>
                 </Link>
               </li>
               <li>
-                <Link href="/programs/level-2" className="text-slate-300 hover:text-white transition-colors flex items-center gap-1.5 group">
+                <Link href="/programs#holiday-camps" className="text-slate-300 hover:text-white transition-colors flex items-center gap-1.5 group">
                   <ChevronRight size={13} className="text-blue-500 group-hover:translate-x-0.5 transition-transform" />
-                  <span>Level 2: Agility &amp; Maneuvers</span>
+                  <span>Holiday Camps</span>
                 </Link>
               </li>
               <li>
-                <Link href="/gallery" className="text-slate-300 hover:text-white transition-colors flex items-center gap-1.5 group">
+                <Link href="/programs#urban-skate" className="text-slate-300 hover:text-white transition-colors flex items-center gap-1.5 group">
                   <ChevronRight size={13} className="text-blue-500 group-hover:translate-x-0.5 transition-transform" />
-                  <span>Dream Gallery</span>
+                  <span>Themed Urban Skate</span>
                 </Link>
               </li>
               <li>
                 <Link href="/#why-choose" className="text-slate-300 hover:text-white transition-colors flex items-center gap-1.5 group">
                   <ChevronRight size={13} className="text-blue-500 group-hover:translate-x-0.5 transition-transform" />
                   <span>Why Choose Us</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/blogs" className="text-slate-300 hover:text-white transition-colors flex items-center gap-1.5 group">
-                  <ChevronRight size={13} className="text-blue-500 group-hover:translate-x-0.5 transition-transform" />
-                  <span>Skater Insights &amp; Blogs</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/shop" className="text-slate-300 hover:text-white transition-colors flex items-center gap-1.5 group">
-                  <ChevronRight size={13} className="text-blue-500 group-hover:translate-x-0.5 transition-transform" />
-                  <span className="text-cyan-300 font-bold">Pro Skate Shop</span>
                 </Link>
               </li>
             </ul>
@@ -390,12 +378,6 @@ export function Footer() {
                 </button>
               </li>
               <li>
-                <Link href="/quick-pay" className="text-slate-300 hover:text-white transition-colors flex items-center gap-1.5 group">
-                  <ChevronRight size={13} className="text-cyan-400 group-hover:translate-x-0.5 transition-transform" />
-                  <span className="text-emerald-400 font-bold">Quick Pay (Stripe Portal)</span>
-                </Link>
-              </li>
-              <li>
                 <Link href="/#faq" className="text-slate-300 hover:text-white transition-colors flex items-center gap-1.5 group">
                   <ChevronRight size={13} className="text-cyan-400 group-hover:translate-x-0.5 transition-transform" />
                   <span>Frequently Asked Questions</span>
@@ -411,18 +393,6 @@ export function Footer() {
                 <Link href="/#why-choose" className="text-slate-300 hover:text-white transition-colors flex items-center gap-1.5 group">
                   <ChevronRight size={13} className="text-cyan-400 group-hover:translate-x-0.5 transition-transform" />
                   <span>Safety &amp; Gear Protocol</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/programs/level-1" className="text-slate-300 hover:text-white transition-colors flex items-center gap-1.5 group">
-                  <ChevronRight size={13} className="text-cyan-400 group-hover:translate-x-0.5 transition-transform" />
-                  <span>Level 1 &amp; 2 Programs</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/admin" className="text-slate-400 hover:text-white transition-colors flex items-center gap-1.5 group">
-                  <ChevronRight size={13} className="text-slate-500 group-hover:translate-x-0.5 transition-transform" />
-                  <span className="text-[11px] uppercase tracking-wider text-slate-400">Admin Portal</span>
                 </Link>
               </li>
             </ul>
@@ -446,7 +416,7 @@ export function Footer() {
               
               {/* Facebook Button */}
               <a
-                href="https://facebook.com"
+                href="https://www.facebook.com/dreamskatesacademy"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Follow us on Facebook"
@@ -496,6 +466,14 @@ export function Footer() {
               <p className="text-[10px] text-slate-400 italic">
                 (Pre-booking required for trial classes)
               </p>
+            </div>
+
+            {/* Relocated Admin Portal link below Operating Hours */}
+            <div className="pt-2 border-t border-slate-800/60">
+              <Link href="/admin" className="text-slate-400 hover:text-white transition-colors inline-flex items-center gap-1.5 group">
+                <ChevronRight size={13} className="text-slate-500 group-hover:translate-x-0.5 transition-transform" />
+                <span className="text-[11px] uppercase tracking-wider text-slate-400 group-hover:text-cyan-300">Admin Portal</span>
+              </Link>
             </div>
 
           </div>

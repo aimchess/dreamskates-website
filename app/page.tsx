@@ -3,7 +3,6 @@ import WhyChooseUsSection from "@/components/why-choose";
 import AchievementsSection from "@/components/ui/AchievementsSection";
 import TestimonialsSection from "@/components/testimonials-section";
 import FaqSection from "@/components/stats-section";
-import DemoBookingCTA from "@/components/demo-booking-cta";
 
 export default function HomePage() {
   return (
@@ -14,7 +13,6 @@ export default function HomePage() {
         <AchievementsSection />
         <TestimonialsSection />
         <FaqSection />
-        <DemoBookingCTA />
       </main>
     </div>
   );

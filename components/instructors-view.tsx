@@ -22,8 +22,6 @@ import {
 } from "lucide-react";
 import InstructorsBanner from "@/components/ui/InstructorsBanner";
 import CoachesBanner from "@/components/ui/CoachesBanner";
-import TestimonialsSection from "@/components/testimonials-section";
-import DemoBookingCTA from "@/components/demo-booking-cta";
 import { useDemoModal } from "@/context/DemoContext";
 
 interface InstructorsViewProps {
@@ -573,12 +571,6 @@ export default function InstructorsView({ bannerVariant = "instructors" }: Instr
         </section>
 
       </main>
-
-      {/* =======================================================================
-          5. SOCIAL PROOF & FINAL CTA (MATCHING OTHER PAGES)
-          ======================================================================= */}
-      <TestimonialsSection />
-      <DemoBookingCTA />
 
     </div>
   );

@@ -10,6 +10,7 @@ import { DemoProvider } from "@/context/DemoContext"
 import { CartProvider } from "@/context/CartContext"
 import BookDemoModal from "@/components/BookDemoModal"
 import CartDrawer from "@/components/shop/CartDrawer"
+import FloatingWhatsApp from "@/components/FloatingWhatsApp"
 import "./globals.css"
 
 export const metadata: Metadata = {
@@ -81,6 +82,7 @@ export default function RootLayout({
             {/* Global Modal sits here, listening to the provider */}
             <BookDemoModal />
             <CartDrawer />
+            <FloatingWhatsApp />
           </DemoProvider>
         </CartProvider>
       </body>

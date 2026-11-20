@@ -44,11 +44,74 @@ function getNextSaturdayString() {
   return d.toISOString().split("T")[0];
 }
 
+function getDayDetails(dateStr: string) {
+  if (!dateStr) return { dayFull: "Saturday", dayShort: "Sat", formattedLabel: "" };
+  const parts = dateStr.split("-").map(Number);
+  if (parts.length !== 3) return { dayFull: "Saturday", dayShort: "Sat", formattedLabel: "" };
+  const [year, month, day] = parts;
+  const d = new Date(year, month - 1, day);
+  const dayIndex = d.getDay();
+  const dayFullNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const dayShortNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  
+  const dayFull = dayFullNames[dayIndex];
+  const dayShort = dayShortNames[dayIndex];
+  const formattedLabel = `${dayFull}, ${day} ${monthNames[month - 1]} ${year}`;
+  
+  return { dayFull, dayShort, formattedLabel };
+}
+
+function formatTimeTo12Hour(timeStr: string) {
+  if (!timeStr) return "";
+  const [hStr, mStr] = timeStr.split(":");
+  const h = parseInt(hStr, 10);
+  const ampm = h >= 12 ? "PM" : "AM";
+  const dh = h % 12 || 12;
+  return `${dh}:${mStr || "00"} ${ampm}`;
+}
+
+function getAvailableTimesForDate(dateStr: string, allSlots: any[]) {
+  const { dayShort } = getDayDetails(dateStr);
+  const matched = (allSlots || []).filter(
+    (s) => s.day?.toLowerCase() === dayShort.toLowerCase() ||
+           s.dayFull?.toLowerCase().startsWith(dayShort.toLowerCase())
+  );
+
+  if (matched.length > 0) {
+    const seen = new Set<string>();
+    const times: { time: string; label: string }[] = [];
+    matched.forEach((s) => {
+      if (!seen.has(s.time)) {
+        seen.add(s.time);
+        times.push({
+          time: s.time,
+          label: formatTimeTo12Hour(s.time),
+        });
+      }
+    });
+    times.sort((a, b) => a.time.localeCompare(b.time));
+    return times;
+  }
+
+  // Weekday fallback slots when no regular group slot is scheduled
+  const defaultTimes = ["15:00", "16:00", "17:00", "18:00"];
+  return defaultTimes.map((t) => ({
+    time: t,
+    label: formatTimeTo12Hour(t),
+  }));
+}
+
 export default function BookDemoModal() {
   const { isOpen, closeDemoModal } = useDemoModal();
 
   const [availableSlots, setAvailableSlots] = useState<any[]>(DEFAULT_LMS_SLOTS);
   const [isLoadingSlots, setIsLoadingSlots] = useState(false);
+
+  const initialDate = getNextSaturdayString();
+  const initialDayDetails = getDayDetails(initialDate);
+  const initialTimes = getAvailableTimesForDate(initialDate, DEFAULT_LMS_SLOTS);
+  const initialTime = initialTimes[0]?.time || "10:00";
 
   const [formData, setFormData] = useState({
     studentName: "",
@@ -58,10 +121,10 @@ export default function BookDemoModal() {
     age: "",
     experience: "Beginner",
     centreName: "Jurong Lake Gardens",
-    slotKey: "sat-10",
-    day: "Saturday",
-    time: "10:00",
-    classDate: getNextSaturdayString(),
+    slotKey: `${initialDayDetails.dayShort.toLowerCase()}-${initialTime.replace(":", "")}`,
+    day: initialDayDetails.dayFull,
+    time: initialTime,
+    classDate: initialDate,
     equipment: "Free rental skates and gear",
     shoeSize: "",
   });
@@ -95,16 +158,18 @@ export default function BookDemoModal() {
         .then((data) => {
           if (data?.slots && Array.isArray(data.slots) && data.slots.length > 0) {
             setAvailableSlots(data.slots);
-            // Default to first available slot if not selected
-            const first = data.slots[0];
-            if (first) {
-              setFormData((prev) => ({
+            setFormData((prev) => {
+              const { dayFull, dayShort } = getDayDetails(prev.classDate);
+              const times = getAvailableTimesForDate(prev.classDate, data.slots);
+              const isCurrentTimeValid = times.some((t) => t.time === prev.time);
+              const selectedTime = isCurrentTimeValid ? prev.time : (times[0]?.time || "10:00");
+              return {
                 ...prev,
-                slotKey: `${first.day}-${first.time}`,
-                day: first.dayFull || first.day,
-                time: first.time,
-              }));
-            }
+                day: dayFull,
+                time: selectedTime,
+                slotKey: `${dayShort.toLowerCase()}-${selectedTime.replace(":", "")}`,
+              };
+            });
           }
         })
         .catch((err) => {
@@ -118,12 +183,27 @@ export default function BookDemoModal() {
 
   if (!isOpen) return null;
 
-  const handleSlotSelect = (slot: any) => {
+  const handleDateChange = (newDate: string) => {
+    const { dayFull, dayShort } = getDayDetails(newDate);
+    const times = getAvailableTimesForDate(newDate, availableSlots);
+    const isCurrentTimeValid = times.some((t) => t.time === formData.time);
+    const nextTime = isCurrentTimeValid ? formData.time : (times[0]?.time || "10:00");
+
     setFormData((prev) => ({
       ...prev,
-      slotKey: `${slot.day}-${slot.time}`,
-      day: slot.dayFull || slot.day,
-      time: slot.time,
+      classDate: newDate,
+      day: dayFull,
+      time: nextTime,
+      slotKey: `${dayShort.toLowerCase()}-${nextTime.replace(":", "")}`,
+    }));
+  };
+
+  const handleTimeSelect = (timeStr: string) => {
+    const { dayShort } = getDayDetails(formData.classDate);
+    setFormData((prev) => ({
+      ...prev,
+      time: timeStr,
+      slotKey: `${dayShort.toLowerCase()}-${timeStr.replace(":", "")}`,
     }));
   };
 
@@ -252,7 +332,7 @@ export default function BookDemoModal() {
             </h3>
             <p className="text-xs text-slate-500 mt-1.5 flex items-center gap-1.5">
               <MapPin size={13} className="text-blue-600 shrink-0" />
-              <span>Location: <b>Jurong Lake Gardens</b> (Exclusive Singapore Training Hub)</span>
+              <span>Location: <b>Jurong Lake Gardens</b></span>
             </p>
           </div>
 
@@ -497,59 +577,43 @@ export default function BookDemoModal() {
                 </div>
               </div>
 
-              {/* Row 2: Location Fixed Notice & LMS Timeslot Selection */}
+              {/* Row 2: Date & LMS Timeslot Selection */}
               <div className="space-y-3 pt-3 border-t border-slate-100">
                 <div className="flex items-center justify-between">
                   <p className="text-[11px] font-black uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
                     <Calendar className="w-3.5 h-3.5 text-indigo-600" />
-                    2. Choose LMS Timeslot (Jurong Lake Gardens)
+                    2. Choose Session Date &amp; Time
                   </p>
                   <span className="text-[10px] font-bold text-blue-600 flex items-center gap-1">
                     <MapPin size={11} /> Jurong Lake Gardens Hub
                   </span>
                 </div>
 
-                {/* Training Location Fixed Badge */}
-                <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between text-xs">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping" />
-                    <span className="font-extrabold text-slate-800">Training Location: Jurong Lake Gardens</span>
-                  </div>
-                  <span className="text-[10px] font-black uppercase tracking-wider bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">
-                    Only Training Location
-                  </span>
-                </div>
-
                 {/* Date Picker */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label className="text-[10px] font-bold uppercase tracking-wider text-slate-600 block mb-1">
+                <div>
+                  <div className="flex items-center justify-between mb-1">
+                    <label className="text-[10px] font-bold uppercase tracking-wider text-slate-600 block">
                       Trial Date *
                     </label>
-                    <input 
-                      type="date"
-                      required
-                      className="modal-input text-xs"
-                      value={formData.classDate}
-                      onChange={(e) => setFormData({...formData, classDate: e.target.value})}
-                    />
+                    <span className="text-[11px] font-black text-blue-700">
+                      {getDayDetails(formData.classDate).formattedLabel}
+                    </span>
                   </div>
-                  <div>
-                    <label className="text-[10px] font-bold uppercase tracking-wider text-slate-600 block mb-1">
-                      Selected Timeslot from LMS *
-                    </label>
-                    <div className="modal-input text-xs font-black text-blue-700 bg-blue-50/70 border-blue-200 flex items-center justify-between">
-                      <span>{formData.day} at {formData.time}</span>
-                      <span className="text-[10px] text-emerald-600 uppercase font-black">Active LMS Slot</span>
-                    </div>
-                  </div>
+                  <input 
+                    type="date"
+                    required
+                    min={new Date().toISOString().split("T")[0]}
+                    className="modal-input text-xs font-semibold cursor-pointer"
+                    value={formData.classDate}
+                    onChange={(e) => handleDateChange(e.target.value)}
+                  />
                 </div>
 
                 {/* LMS Timeslot Buttons */}
                 <div>
-                  <div className="flex items-center justify-between mb-1.5">
+                  <div className="flex items-center justify-between mb-2">
                     <label className="text-[10px] font-bold uppercase tracking-wider text-slate-600 block">
-                      Select Available Time Slot (From LMS):
+                      Select Available Time Slot for {getDayDetails(formData.classDate).dayFull}:
                     </label>
                     {isLoadingSlots && (
                       <span className="text-[10px] text-blue-600 font-semibold flex items-center gap-1">
@@ -557,34 +621,29 @@ export default function BookDemoModal() {
                       </span>
                     )}
                   </div>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-36 overflow-y-auto p-1 border border-slate-200 rounded-xl bg-slate-50/50">
-                    {availableSlots.map((slot) => {
-                      const isSelected = 
-                        formData.day === (slot.dayFull || slot.day) && 
-                        formData.time === slot.time;
+                  <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                    {getAvailableTimesForDate(formData.classDate, availableSlots).map((slot) => {
+                      const isSelected = formData.time === slot.time;
                       return (
                         <button
-                          key={`${slot.day}-${slot.time}-${slot.id || ""}`}
+                          key={slot.time}
                           type="button"
-                          onClick={() => handleSlotSelect(slot)}
-                          className={`p-2 rounded-lg text-left transition-all border text-xs cursor-pointer ${
+                          onClick={() => handleTimeSelect(slot.time)}
+                          className={`py-2.5 px-3 rounded-xl text-center transition-all border cursor-pointer ${
                             isSelected
-                              ? "bg-blue-600 text-white border-blue-600 shadow-xs"
-                              : "bg-white hover:bg-blue-50/60 text-slate-700 border-slate-200"
+                              ? "bg-blue-600 text-white border-blue-600 shadow-md font-black ring-2 ring-blue-500/30 scale-[1.02]"
+                              : "bg-white hover:bg-blue-50/70 text-slate-800 border-slate-200 font-bold hover:border-blue-300"
                           }`}
                         >
-                          <span className="font-extrabold block text-[11px] leading-tight">
-                            {slot.dayFull || slot.day}
-                          </span>
-                          <span className={`text-[10px] block font-bold ${isSelected ? "text-cyan-200" : "text-blue-600"}`}>
-                            {slot.formattedTime || `${slot.time} SGT`}
+                          <span className="text-xs sm:text-sm font-extrabold block">
+                            {slot.label}
                           </span>
                         </button>
                       );
                     })}
                   </div>
-                  <p className="text-[10px] text-slate-400 mt-1">
-                    * Coaches are assigned automatically by the LMS for your selected timeslot.
+                  <p className="text-[10px] text-slate-400 mt-1.5">
+                    * Certified NROC coaches are allocated automatically by the LMS for your session.
                   </p>
                 </div>
 

@@ -1,240 +1,208 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
-import { CheckIcon, ClockIcon, UsersIcon, SparklesIcon, CreditCard, ArrowRight, ShieldCheck } from "lucide-react";
+import { 
+  Users, 
+  Calendar, 
+  Sparkles, 
+  MessageCircle, 
+  CheckCircle2, 
+  ShieldCheck, 
+  Clock, 
+  ArrowRight 
+} from "lucide-react";
+import { useDemoModal } from "@/context/DemoContext";
 
-interface Course {
+interface PricingPlan {
   id: string;
-  title: string;
-  subtitle: string;
-  image: string;
-  goals: string;
-  schedule: string;
-  groupSize: string;
-  monthlyPrice: string;
-  threeMonthPrice: string;
-  privateMonthlyPrice: string;
-  privateThreeMonthPrice: string;
-  benefits: string;
+  name: string;
+  priceDisplay: string;
+  priceNote: string;
+  description: string;
+  highlights: string[];
+  ctaLabel: string;
+  isTrial: boolean;
   isPopular?: boolean;
+  whatsappMessage?: string;
 }
 
-const courses: Course[] = [
+const plans: PricingPlan[] = [
   {
-    id: "trial-1hr",
-    title: "1-Hour Trial Lesson",
-    subtitle: "First-Timers & Assessment",
-    image: "/1.webp",
-    goals:
-      "Stance and balance assessment, safe falling technique, forward stride gliding, and certified instructor evaluation for Level placement.",
-    schedule: "1 Session · 60 minutes (1 Hour)",
-    groupSize: "Dedicated instructor ratio",
-    monthlyPrice: "S$ 40 / session",
-    threeMonthPrice: "S$ 40 (All Gear Included)",
-    privateMonthlyPrice: "S$ 90 / 1-on-1 private session",
-    privateThreeMonthPrice: "S$ 340 (4 private sessions)",
-    benefits: "Free skate & full 6-piece safety pad loan. Instant Stripe confirmation.",
+    id: "trial",
+    name: "Trial",
+    priceDisplay: "$40",
+    priceNote: "/ Pax / Session",
+    description: "Up to 5 kids to 1 coach",
+    highlights: [
+      "60-minute complete starter assessment",
+      "Free rental skates & 6-piece safety gear",
+      "Zero-fear balance & fall recovery drills",
+      "Instructor evaluation & syllabus placement"
+    ],
+    ctaLabel: "Book 1-Hour Trial",
+    isTrial: true,
     isPopular: true,
   },
   {
-    id: "beginner-foundation",
-    title: "Beginner Foundations",
-    subtitle: "Ages 4+ & Adult Starters",
-    image: "/40.webp",
-    goals:
-      "Master inline balance, safe falling & recovery, forward gliding, heel braking, and introductory turning with confidence.",
-    schedule: "4 classes / month · 60 minutes each",
-    groupSize: "Small outdoor groups (max 6–8 students)",
-    monthlyPrice: "S$ 180 / month",
-    threeMonthPrice: "S$ 490 (Save S$50)",
-    privateMonthlyPrice: "S$ 340 / month (4 sessions)",
-    privateThreeMonthPrice: "S$ 950 (12 sessions)",
-    benefits: "Free safety assessment, equipment fitting guide, and graduation certificate."
+    id: "group",
+    name: "Group",
+    priceDisplay: "FROM $36",
+    priceNote: "/ Pax / Session",
+    description: "Up to 5 kids to 1 coach",
+    highlights: [
+      "Structured weekly progressive syllabus",
+      "Level 1 to Level 3 curriculum badges",
+      "Engaging peer drills & confidence building",
+      "NROC certified coach supervision"
+    ],
+    ctaLabel: "Inquire on WhatsApp",
+    isTrial: false,
+    whatsappMessage: "Hi DreamSkates! I would like to inquire about Group Lessons ($36/pax/session)."
   },
   {
-    id: "intermediate-control",
-    title: "Intermediate Control",
-    subtitle: "Active Skaters & Teens",
-    image: "/204.jpeg",
-    goals:
-      "T-stop mastery, parallel turns, crossovers, cone agility, backward skating, and park connector confidence.",
-    schedule: "4 classes / month · 75 minutes each",
-    groupSize: "Small groups with dedicated feedback",
-    monthlyPrice: "S$ 220 / month",
-    threeMonthPrice: "S$ 600 (Save S$60)",
-    privateMonthlyPrice: "S$ 390 / month (4 sessions)",
-    privateThreeMonthPrice: "S$ 1,100 (12 sessions)",
-    benefits: "Urban obstacle maneuvering, agility challenges, and video technique review."
+    id: "private",
+    name: "Private",
+    priceDisplay: "FROM $45",
+    priceNote: "/ Pax / Session",
+    description: "1-1 or 1-2. Recommended for individuals and siblings (up to 2 kids).",
+    highlights: [
+      "Dedicated 1-on-1 or 1-on-2 personalized coaching",
+      "Customized progression pacing & deep technique",
+      "Ideal for accelerated learning or focused goals",
+      "Flexible weekend & weekday slots"
+    ],
+    ctaLabel: "Inquire on WhatsApp",
+    isTrial: false,
+    whatsappMessage: "Hi DreamSkates! I would like to inquire about Private Lessons ($45/pax/session)."
   },
   {
-    id: "speed-rollercross",
-    title: "Speed & Rollercross",
-    subtitle: "Advanced & SRSC Racers",
-    image: "/207.jpeg",
-    goals:
-      "Double-push stride mechanics, high-speed pack skating, race tactics, and competitive prep for SRSC championships.",
-    schedule: "8 classes / month · 90 minutes each",
-    groupSize: "High-performance training squad",
-    monthlyPrice: "S$ 320 / month",
-    threeMonthPrice: "S$ 880 (Save S$80)",
-    privateMonthlyPrice: "S$ 450 / month (4 sessions)",
-    privateThreeMonthPrice: "S$ 1,280 (12 sessions)",
-    benefits: "Track strategy, race timing analysis, and competition entry support."
+    id: "family",
+    name: "Family",
+    priceDisplay: "FROM $37.50",
+    priceNote: "/ Pax / Session",
+    description: "Recommended for parent-child groups and parents with more than 2 kids",
+    highlights: [
+      "Fun active bonding for parents & multiple kids",
+      "Customized family pacing & joint drills",
+      "Great value for families learning together",
+      "Free safety gear loan included"
+    ],
+    ctaLabel: "Inquire on WhatsApp",
+    isTrial: false,
+    whatsappMessage: "Hi DreamSkates! I would like to inquire about Family Lessons ($37.50/pax/session)."
   }
 ];
 
-const CoursesSection: React.FC = () => {
+const PricingSection: React.FC = () => {
+  const { openDemoModal } = useDemoModal();
+
   return (
-    <section className="py-24 bg-gray-50">
-      <div className="container mx-auto px-6 md:px-12">
+    <section className="py-20 sm:py-24 bg-slate-50 font-sans">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
 
-        {/* Header */}
-        <div className="text-center mb-16 max-w-3xl mx-auto">
-          <span className="inline-flex items-center gap-1.5 px-4 py-1.5 mb-4 text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-100 rounded-full">
-            <SparklesIcon className="w-3.5 h-3.5" />
-            <span>DreamSkates Academy Singapore • Stripe Checkout Active</span>
-          </span>
-          <h2 className="text-4xl md:text-5xl font-extrabold text-[#090d16] tracking-tight">
-            Skating Course <span className="text-blue-600">Fees (SGD)</span>
-          </h2>
-          <p className="mt-4 text-sm text-gray-600 leading-relaxed">
-            Pay safely online with <b>Stripe</b> (Visa, Mastercard, Amex, Apple Pay) or Singapore PayNow. 
-            All trial lessons are <b>1 Hour for S$ 40</b> with full equipment rental included.
-          </p>
-          <p className="mt-2 text-xs text-gray-500 font-semibold">
-            Venue: <strong>Jurong Lake Gardens Hub</strong> · All Prices in <strong>SGD (S$)</strong>
-          </p>
-        </div>
-
-        {/* 1-Hour Trial Spotlight Banner */}
-        <div className="mb-12 bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden border border-blue-500/20">
-          <div className="absolute top-0 right-0 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
-          
-          <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="space-y-2 text-center md:text-left">
-              <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-                1-Hour Trial Lesson Special • S$ 40
-              </span>
-              <h3 className="text-2xl sm:text-3xl font-black uppercase italic tracking-tight text-white">
-                Ready to try inline skating? 1 Hour for just S$ 40
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
-                Experience our NROC certified coaching assessment at Jurong Lake Gardens. Free rental skates and gear included. Settle securely via Stripe in seconds.
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-3 shrink-0">
-              <Link
-                href="/quick-pay?item=trial-1hr"
-                className="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-blue-500 to-cyan-400 hover:from-blue-400 hover:to-cyan-300 text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-blue-500/25 active:scale-95 transition-all"
-              >
-                <CreditCard size={15} />
-                <span>Pay S$40 Trial via Stripe</span>
-              </Link>
-              <Link
-                href="/shop"
-                className="px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all border border-white/20"
-              >
-                <span>Browse Merchandise</span>
-                <ArrowRight size={13} />
-              </Link>
-            </div>
+        {/* Section Header */}
+        <div className="text-center mb-14 sm:mb-16 max-w-3xl mx-auto">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 text-xs font-bold uppercase tracking-wider mb-3">
+            <Sparkles className="w-3.5 h-3.5 text-cyan-500" />
+            <span>Jurong Lake Gardens • All Equipment Provided</span>
           </div>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight uppercase italic">
+            Lesson Fees <span className="text-blue-600">&amp; Packages</span>
+          </h2>
+          <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed font-medium">
+            Transparent rates with zero hidden charges. Choose from trial assessments, structured group cohorts, or dedicated private coaching.
+          </p>
         </div>
 
-        {/* Courses Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {courses.map((course, index) => (
+        {/* 4 Pricing Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+          {plans.map((plan) => (
             <div
-              key={index}
-              className={`group bg-white rounded-[24px] border overflow-hidden hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 flex flex-col relative ${
-                course.isPopular ? "border-blue-500 ring-2 ring-blue-500/20" : "border-gray-200"
+              key={plan.id}
+              className={`bg-white rounded-3xl border overflow-hidden flex flex-col justify-between transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 relative ${
+                plan.isPopular 
+                  ? "border-blue-500 ring-2 ring-blue-500/20 shadow-xl" 
+                  : "border-slate-200/90 shadow-md"
               }`}
             >
-              {course.isPopular && (
-                <div className="absolute top-3 right-3 z-30 bg-blue-600 text-white text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full shadow-md">
-                  Most Popular
+              {plan.isPopular && (
+                <div className="absolute top-4 right-4 z-20 bg-gradient-to-r from-blue-600 to-cyan-500 text-white text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full shadow-md">
+                  Recommended
                 </div>
               )}
 
-              {/* Image */}
-              <div className="relative h-48 overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent z-10" />
-                <img
-                  src={course.image}
-                  alt={course.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                />
-                <div className="absolute bottom-3 left-4 right-4 z-20 text-white">
-                  <h3 className="text-xl font-black leading-tight">{course.title}</h3>
-                  <p className="text-xs text-blue-200 mt-0.5">{course.subtitle}</p>
+              {/* Card Header & Price */}
+              <div className="p-6 sm:p-7 border-b border-slate-100">
+                <h3 className="text-2xl font-black uppercase italic tracking-tight text-slate-900 mb-2">
+                  {plan.name}
+                </h3>
+                
+                <div className="my-4">
+                  <div className="text-2xl sm:text-3xl font-black text-blue-600 uppercase tracking-tight">
+                    {plan.priceDisplay}
+                  </div>
+                  <div className="text-xs sm:text-sm font-bold text-slate-500 uppercase tracking-wider mt-0.5">
+                    {plan.priceNote}
+                  </div>
+                </div>
+
+                <div className="bg-slate-50 rounded-2xl p-3 border border-slate-100 min-h-[58px] flex items-center">
+                  <p className="text-xs text-slate-700 font-semibold leading-snug">
+                    {plan.description}
+                  </p>
                 </div>
               </div>
 
-              {/* Content */}
-              <div className="p-5 flex flex-col flex-1">
-
-                {/* Goals */}
-                <div className="mb-4">
-                  <h4 className="flex items-center gap-1.5 text-xs font-bold uppercase text-gray-400 mb-1.5">
-                    <SparklesIcon className="w-3.5 h-3.5 text-blue-500" /> Key Goals
-                  </h4>
-                  <p className="text-xs text-gray-600 leading-relaxed">{course.goals}</p>
-                </div>
-
-                <hr className="border-dashed border-gray-200 mb-4" />
-
-                {/* Details */}
-                <ul className="space-y-2.5 mb-6 flex-1 text-xs text-gray-700">
-                  <li className="flex gap-2.5">
-                    <ClockIcon className="w-4 h-4 text-blue-500 shrink-0 mt-0.5" />
-                    <span>{course.schedule}</span>
-                  </li>
-                  <li className="flex gap-2.5">
-                    <UsersIcon className="w-4 h-4 text-blue-500 shrink-0 mt-0.5" />
-                    <span>{course.groupSize}</span>
-                  </li>
-                  <li className="flex gap-2.5">
-                    <CheckIcon className="w-4 h-4 text-green-500 shrink-0 mt-0.5" />
-                    <span>{course.benefits}</span>
-                  </li>
+              {/* Card Features List */}
+              <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-6">
+                <ul className="space-y-3 text-xs sm:text-[13px] text-slate-600">
+                  {plan.highlights.map((item, i) => (
+                    <li key={i} className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                      <span className="font-medium leading-relaxed">{item}</span>
+                    </li>
+                  ))}
                 </ul>
 
-                {/* Pricing Box */}
-                <div className="bg-gray-50 rounded-2xl p-4 border border-gray-100 mb-5">
-                  <div className="mb-2">
-                    <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Fee Structure</p>
-                    <p className="text-xl font-black text-slate-900">
-                      {course.monthlyPrice}
-                    </p>
-                    <p className="text-[11px] text-gray-500 font-medium">
-                      {course.threeMonthPrice}
-                    </p>
-                  </div>
-
-                  <div className="pt-2 border-t border-gray-200 text-xs">
-                    <p className="text-[11px] text-gray-500">1-to-1 Option</p>
-                    <p className="font-bold text-purple-700 text-xs">
-                      {course.privateMonthlyPrice}
-                    </p>
-                  </div>
+                {/* Card CTA Button */}
+                <div className="pt-4 border-t border-slate-100">
+                  {plan.isTrial ? (
+                    <button
+                      onClick={openDemoModal}
+                      className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-blue-500/25 active:scale-95 transition-all cursor-pointer"
+                    >
+                      <Calendar className="w-4 h-4" />
+                      <span>{plan.ctaLabel}</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  ) : (
+                    <a
+                      href={`https://wa.me/6588549745?text=${encodeURIComponent(plan.whatsappMessage || "Hi DreamSkates!")}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full py-3.5 px-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all active:scale-95 text-center shadow-md border border-slate-700"
+                    >
+                      <MessageCircle className="w-4 h-4 text-emerald-400 fill-emerald-400/30" />
+                      <span>{plan.ctaLabel}</span>
+                    </a>
+                  )}
                 </div>
-
-                <Link
-                  href={`/quick-pay?item=${course.id}`}
-                  className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-md shadow-blue-500/20 active:scale-95"
-                >
-                  <CreditCard size={14} />
-                  <span>Pay with Stripe</span>
-                </Link>
               </div>
+
             </div>
           ))}
         </div>
+
+        {/* Bottom Trust Note */}
+        <div className="mt-12 text-center text-xs text-slate-500 font-medium">
+          <p>
+            * Payment collection is currently active for <strong>1-Hour Trial Classes ($40)</strong>. For ongoing monthly group, private, or family terms, inquiries and schedule coordination are handled via WhatsApp.
+          </p>
+        </div>
+
       </div>
     </section>
   );
 };
 
-export default CoursesSection;
+export default PricingSection;

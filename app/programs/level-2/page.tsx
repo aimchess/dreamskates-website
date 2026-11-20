@@ -4,8 +4,6 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import Level2Banner from "@/components/ui/Level2Banner";
-import DemoBookingCTA from "@/components/demo-booking-cta";
-import TestimonialsSection from "@/components/testimonials-section";
 import { useDemoModal } from "@/context/DemoContext";
 import { 
   Zap, 
@@ -706,12 +704,6 @@ export default function Level2Page() {
           })}
         </div>
       </section>
-
-      {/* Testimonials */}
-      <TestimonialsSection />
-
-      {/* Demo Booking CTA */}
-      <DemoBookingCTA />
 
     </div>
   );
