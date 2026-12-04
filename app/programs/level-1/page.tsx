@@ -34,7 +34,7 @@ export default function Level1Page() {
   const skills = [
     {
       number: "01",
-      title: "Stand Up & Fall on Skates Safely",
+      title: "Stand Up & Safe Fall Recovery",
       tagline: "The #1 core skill that removes fear and builds courage",
       description: "Kids learn the proper ready position (knees soft, hands forward like a superhero) and the correct safe fall technique. We teach them to fall forward onto their knee pads, elbows, and wrist guards without injury, then stand up independently using the four-point 'tripod' recovery without rolling away.",
       keyTakeaway: "Zero tears, complete injury prevention, and total independence on the rink.",
@@ -43,16 +43,16 @@ export default function Level1Page() {
     },
     {
       number: "02",
-      title: "Learn to do Swizzles (Bubbles / Lemons)",
-      tagline: "Propelling forward smoothly without lifting feet off the ground",
-      description: "Swizzles teach essential inside and outside edge control. Skaters start with heels together and toes pointed outward (V-shape), push out to make a round circle like a lemon, and pull toes back together at the front. It builds inner thigh strength and introduces natural propulsion.",
-      keyTakeaway: "Develops intuitive edge control and forward momentum with both feet safely planted.",
-      badge: "Edge Control",
-      img: "/level1-swizzle-glide.jpg"
+      title: "V Walk",
+      tagline: "Building initial balance and controlled stepping on wheels",
+      description: "Skaters place their heels together and toes pointed outward in a 'V' stance, taking small, controlled steps forward. This prevents wheels from rolling uncontrollably while teaching weight shifting from foot to foot.",
+      keyTakeaway: "Builds confidence and stability during a skater's very first steps on inline skates.",
+      badge: "First Steps",
+      img: "/level1-stand-fall.jpg"
     },
     {
       number: "03",
-      title: "11 Roll (Parallel Glide)",
+      title: "11 Roll",
       tagline: "Mastering balance and smooth rolling with parallel feet",
       description: "Named after the parallel digits '11', this skill trains skaters to maintain a narrow, parallel skate stance with knees flexed and shoulders level while gliding forward. It eliminates wobbly ankles and teaches kids how to ride their glide smoothly.",
       keyTakeaway: "Builds core balance, correct posture alignment, and steady rolling rhythm.",
@@ -61,16 +61,7 @@ export default function Level1Page() {
     },
     {
       number: "04",
-      title: "Heel Brake Stopping",
-      tagline: "The most reliable, essential stopping mechanism for inline skaters",
-      description: "Skaters enter a scissor stance with their braking skate out front, bend their support knee deeply, and lift their front toes up to press the rubber heel brake firmly into the pavement. We drill smooth, gradual deceleration as well as emergency halts.",
-      keyTakeaway: "Gives children the absolute certainty that they can stop whenever they want.",
-      badge: "Stopping Mastery",
-      img: "/level1-swizzle-glide.jpg"
-    },
-    {
-      number: "05",
-      title: "Scissor Roll",
+      title: "Scissors Roll",
       tagline: "The secret to gliding safely over road cracks, bumps, and pavers",
       description: "By placing one skate ahead of the other in a staggered 'scissor' stance, the skater creates an elongated wheelbase that prevents tipping when encountering pavement cracks, tactile ground tiles, or small debris. An absolute must for Singapore park connectors.",
       keyTakeaway: "Essential stability for outdoor tracks, park connectors, and street navigation.",
@@ -78,16 +69,52 @@ export default function Level1Page() {
       img: "/level1-play-games.jpg"
     },
     {
+      number: "05",
+      title: "Heel Brake (Down slope)",
+      tagline: "Reliable stopping control on flat ground and gentle slopes",
+      description: "Skaters enter a scissor stance with their braking skate out front, bend their support knee deeply, and lift their front toes up to press the rubber heel brake firmly into the pavement. Practiced on flat ground and down slopes for confident speed control.",
+      keyTakeaway: "Gives skaters the absolute certainty that they can stop safely even on down slopes.",
+      badge: "Stopping Mastery",
+      img: "/level1-swizzle-glide.jpg"
+    },
+    {
       number: "06",
+      title: "Swizzles",
+      tagline: "Propelling forward smoothly without lifting feet off the ground",
+      description: "Swizzles teach essential inside and outside edge control. Skaters start with heels together and toes pointed outward (V-shape), push out to make a round circle like a lemon, and pull toes back together at the front. It builds inner thigh strength and introduces natural propulsion.",
+      keyTakeaway: "Develops intuitive edge control and forward momentum with both feet safely planted.",
+      badge: "Edge Control",
+      img: "/level1-swizzle-glide.jpg"
+    },
+    {
+      number: "07",
+      title: "Scootering",
+      tagline: "Single-leg push propulsion for smooth forward momentum",
+      description: "One skate glides straight ahead as the supporting leg while the other skate pushes outward at a 45-degree angle—just like riding a kick-scooter. Builds single-leg balance and efficient pushing power.",
+      keyTakeaway: "Develops single-leg stability and natural forward propulsion.",
+      badge: "Propulsion",
+      img: "/level1-play-games.jpg"
+    },
+    {
+      number: "08",
       title: "Scooter Turn",
-      tagline: "Dynamic steering like riding their favorite kick-scooter",
-      description: "Kids instinctively understand riding a scooter! We leverage this familiar motor pattern: one skate glides forward providing direction while the other skate pushes gently to the side and steers around smooth gentle arcs.",
+      tagline: "Dynamic steering like riding a kick-scooter",
+      description: "Skaters use the familiar scooter motion to steer through smooth arcs: one skate glides forward providing direction while the other skate pushes gently to the side to guide the turn.",
       keyTakeaway: "Bridges familiar childhood play with technical directional skating control.",
       badge: "Steering",
       img: "/level1-play-games.jpg"
     },
     {
-      number: "07",
+      number: "09",
+      title: "Alternate Scootering",
+      tagline: "Linking left and right pushes into a continuous skate stride",
+      description: "Skaters alternate pushing with their left and right skates in sequence, transferring body weight smoothly from one gliding leg to the other for continuous, balanced forward skating.",
+      keyTakeaway: "Transitions skaters from basic gliding into true alternating skating strides.",
+      badge: "Stride Flow",
+      img: "/level1-swizzle-glide.jpg"
+    },
+    {
+      number: "10",
       title: "A-Frame Turn",
       tagline: "Wide-stance weight shifting for smooth, fluid curves",
       description: "With feet positioned in a stable 'A' shape slightly wider than shoulder-width, skaters transfer body weight to the outside skate to carve a controlled turn. This teaches pressure sensitivity and natural upper-body rotation.",
@@ -96,11 +123,11 @@ export default function Level1Page() {
       img: "/level1-stand-fall.jpg"
     },
     {
-      number: "08",
-      title: "A-Frame Stop (Snowplow Stop)",
+      number: "11",
+      title: "A-Frame Stop",
       tagline: "Brake-pad-free stopping using inside wheel edges",
       description: "From a wide A-frame stance, the skater presses their knees slightly inward and pivots both heels outward, applying gentle pressure on the inside edges of all wheels to create friction and come to a gentle stop.",
-      keyTakeaway: "Alternative stopping skill that prepares skaters for quad skates and advanced speed stops.",
+      keyTakeaway: "Alternative stopping skill that builds inside-edge control without relying on a heel brake.",
       badge: "Inside Edge Stop",
       img: "/level1-swizzle-glide.jpg"
     },
@@ -166,14 +193,14 @@ export default function Level1Page() {
           KEY HIGHLIGHTS BAR
           ========================================================================= */}
       <section className="relative z-30 -mt-10 sm:-mt-14 max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 p-4 sm:p-6 rounded-3xl bg-white border border-slate-200/90 shadow-xl">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 sm:p-6 rounded-3xl bg-white border border-slate-200/90 shadow-xl">
           <div className="flex items-center gap-3.5 p-3 rounded-2xl bg-blue-50/60">
             <div className="w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-md">
               <Users className="w-5 h-5" />
             </div>
             <div>
               <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Class Ratio</span>
-              <strong className="text-sm sm:text-base font-black text-slate-900">1:6 Coach Ratio</strong>
+              <strong className="text-sm sm:text-base font-black text-slate-900">1:5 Coach Ratio</strong>
             </div>
           </div>
 
@@ -187,23 +214,13 @@ export default function Level1Page() {
             </div>
           </div>
 
-          <div className="flex items-center gap-3.5 p-3 rounded-2xl bg-emerald-50/60">
-            <div className="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-md">
-              <ShieldCheck className="w-5 h-5" />
-            </div>
-            <div>
-              <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Safety Record</span>
-              <strong className="text-sm sm:text-base font-black text-slate-900">100% Gear Protocol</strong>
-            </div>
-          </div>
-
           <div className="flex items-center gap-3.5 p-3 rounded-2xl bg-purple-50/60">
             <div className="w-11 h-11 rounded-xl bg-purple-600 text-white flex items-center justify-center shrink-0 shadow-md">
               <Award className="w-5 h-5" />
             </div>
             <div>
               <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Graduation</span>
-              <strong className="text-sm sm:text-base font-black text-slate-900">Level 1 Badge</strong>
+              <strong className="text-sm sm:text-base font-black text-slate-900">Level 1 Certificate</strong>
             </div>
           </div>
         </div>
@@ -443,7 +460,7 @@ export default function Level1Page() {
           </h2>
 
           <p className="text-slate-600 text-sm sm:text-base font-medium leading-relaxed">
-            Here is the complete syllabus our certified instructors teach across the 8 core modules in Level 1.
+            Here is the complete syllabus our certified instructors teach across the 11 core modules in Level 1.
           </p>
         </div>
 

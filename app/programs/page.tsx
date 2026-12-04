@@ -194,7 +194,7 @@ export default function ProgramsHubPage() {
               </span>
               {[
                 { key: "level-1", label: "Level 1 Foundation (Video)" },
-                { key: "level-2", label: "Level 2 Agility (Video)" },
+                { key: "level-2", label: "Level 2 Intermediate (Video)" },
                 { key: "level-3", label: "Level 3 Advanced" },
                 { key: "freestyle", label: "Inline Freestyle" }
               ].map((layer) => (
@@ -254,13 +254,16 @@ export default function ProgramsHubPage() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
                       {[
                         "Stand Up & Safe Fall Recovery",
-                        "Swizzles (Inside Edge Propulsion)",
-                        "11-Roll Parallel Glide",
-                        "Heel Brake & A-Frame Stops",
-                        "T-Stance Static Balance",
-                        "Introductory Turning Arcs",
-                        "Balance Games & Relay Drills",
-                        "Graduation Certificate"
+                        "V Walk",
+                        "11 Roll",
+                        "Scissors Roll",
+                        "Heel Brake (Down slope)",
+                        "Swizzles",
+                        "Scootering",
+                        "Scooter Turn",
+                        "Alternate Scootering",
+                        "A-Frame Turn",
+                        "A-Frame Stop"
                       ].map((item, i) => (
                         <div key={i} className="flex items-center gap-2 text-xs text-slate-700 font-bold bg-slate-50 p-2 rounded-xl border border-slate-100">
                           <CheckCircle2 size={15} className="text-blue-600 shrink-0" />
@@ -330,14 +333,14 @@ export default function ProgramsHubPage() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
                       {[
-                        "Parallel Carving Turns",
-                        "Forward Crossover Circles",
-                        "Backward Skating & Glides",
-                        "T-Stop Emergency Braking",
-                        "Slope & Incline Navigation",
-                        "Cone Slalom Agility Runs",
-                        "Rapid Directional Shifts",
-                        "Level 2 Merit Badge"
+                        "Backward striding and glide",
+                        "Parallel turns",
+                        "Forward crossover turns",
+                        "T-stop",
+                        "Slope confidence",
+                        "Forward to backward transitions",
+                        "One foot skating",
+                        "Spin stop"
                       ].map((item, i) => (
                         <div key={i} className="flex items-center gap-2 text-xs text-slate-700 font-bold bg-slate-50 p-2 rounded-xl border border-slate-100">
                           <CheckCircle2 size={15} className="text-cyan-600 shrink-0" />
@@ -384,12 +387,12 @@ export default function ProgramsHubPage() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                     {[
-                      "Powerslide & Magic Slide Deceleration",
-                      "Double Push Stride Mechanics",
-                      "High-Speed Pack Gliding & Drafting",
-                      "Curb Hops & Obstacle Jumping",
-                      "Advanced Backward Crossovers",
-                      "Park Connector 10km Endurance Prep"
+                      "Forward to backward transitions",
+                      "Backward crossovers",
+                      "Powerslides",
+                      "Hockey stop",
+                      "Heel and toe glides",
+                      "Rolling/Hopping over kerbs obstacles"
                     ].map((item, i) => (
                       <div key={i} className="flex items-center gap-2 text-xs text-slate-700 font-bold bg-slate-50 p-2.5 rounded-xl border border-slate-100">
                         <CheckCircle2 size={15} className="text-purple-600 shrink-0" />
@@ -422,21 +425,18 @@ export default function ProgramsHubPage() {
                   </div>
 
                   <h2 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase italic text-slate-900 tracking-tight leading-tight">
-                    Inline <span className="text-pink-600">Freestyle &amp; Slalom</span>
+                    Inline <span className="text-pink-600">Freestyle</span>
                   </h2>
 
                   <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
-                    Led by competitive slalom specialists. Skaters master rhythmic 20-cone footwork, deep edge carving, cross-steps, toe-heel spins, and artistic movement synchronization on wheels.
+                    Skaters perform tricks around a straight line of equally spaced cones! There are 5 categories of tricks: sitting, jumping, spinning, wheeling, and others.
                   </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                     {[
-                      "Cone Slalom: Fish, Snake, & Cross Steps",
-                      "Nelson & Crazy Agility Combos",
-                      "Toe-Toe & Heel-Toe Balance Lines",
-                      "Artistic Upper Body Flow & Posture",
-                      "Freestyle Music Choreography",
-                      "Competition Routine Structuring"
+                      "Freestyle slalom",
+                      "Freestyle slide",
+                      "Speed slalom"
                     ].map((item, i) => (
                       <div key={i} className="flex items-center gap-2 text-xs text-slate-700 font-bold bg-slate-50 p-2.5 rounded-xl border border-slate-100">
                         <CheckCircle2 size={15} className="text-pink-600 shrink-0" />

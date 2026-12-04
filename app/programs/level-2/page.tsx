@@ -173,7 +173,7 @@ export default function Level2Page() {
             </div>
             <div>
               <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Curriculum</span>
-              <strong className="text-sm sm:text-base font-black text-slate-900">10 Advanced Drills</strong>
+              <strong className="text-sm sm:text-base font-black text-slate-900">15 Intermediate Drills</strong>
             </div>
           </div>
 
@@ -217,11 +217,7 @@ export default function Level2Page() {
             </h2>
 
             <p className="text-slate-600 text-base sm:text-lg leading-relaxed font-normal">
-              Once a skater is confident rolling forward, <strong className="text-slate-900 font-bold">Level 2</strong> unlocks complete three-dimensional mastery. We guide students beyond basic forward glides into backward power carves, slope control, and high-speed cornering.
-            </p>
-
-            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-              From the elegant precision of a one-foot glide to the raw acceleration of crossover turns and the downhill reassurance of a T-stop on steep inclines, Level 2 creates truly versatile athletes.
+              Once a skater is confident rolling forward, we guide students beyond basic forward glides into backward power carves, slope control, and high-speed cornering.
             </p>
 
             {/* Feature Bullets */}
