@@ -27,7 +27,7 @@ const founders: Founder[] = [
   {
     name: "Leonard Tan",
     role: "Co-Founder & Head Coach",
-    image: "/4.webp",
+    image: "/leonardo.jpeg",
     bio: "Tapping on his 10+ years of experience in inline skating and sports coaching (since 2016), Leonard leads the coaching team at Dreamskates Academy, ensuring consistent high-quality coaching by all instructors. As a NROC SG-Coach Level 1 and Basic First Aid (CPR + AED) certified coach, he is committed to fostering a safe, structured, and encouraging environment—guiding young learners to adults as they master the fundamentals at their own pace."
   }
 ];

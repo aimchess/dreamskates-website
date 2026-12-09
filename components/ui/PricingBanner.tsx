@@ -35,7 +35,7 @@ const PricingBanner: React.FC = () => {
           ========================================================================= */}
       <div className="absolute inset-0 z-0">
         <Image 
-          src="/4.webp" 
+          src="/pricing-cover.jpg" 
           alt="DreamSkates Pricing & Packages"
           fill
           className="object-cover object-center"

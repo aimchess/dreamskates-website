@@ -35,8 +35,8 @@ const AboutBanner: React.FC = () => {
           ========================================================================= */}
       <div className="absolute inset-0 z-0">
         <Image 
-          src="/3.webp" 
-          alt="DreamSkates Academy Singapore"
+          src="/shop-front.jpg" 
+          alt="DreamSkates Academy Singapore Shop Front"
           fill
           className="object-cover object-center"
           priority

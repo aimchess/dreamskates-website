@@ -20,7 +20,7 @@ const coachesData: Coach[] = [
     role: "Inline Skating Coach",
     experience: "2 Years Coaching Experience",
     specialty: "Recreational slalom skater",
-    image: "/15.webp",
+    image: "/coach-jingyi.jpeg",
   },
   {
     id: 2,
@@ -64,7 +64,7 @@ export default function CoachCarousel() {
             MEET OUR <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-sky-500 to-cyan-500">COACHES</span>
           </h2>
           <p className="text-slate-500 text-sm sm:text-base mt-2 font-medium">
-            Certified, patient instructors passionate about guiding every skater step by step.
+            Patient, dedicated instructors passionate about guiding every skater step by step.
           </p>
         </div>
 

@@ -35,7 +35,7 @@ export default function ProgramsHubPage() {
   // Sub-layer states
   const [weeklyLayer, setWeeklyLayer] = useState<"level-1" | "level-2" | "level-3" | "freestyle">("level-1");
   const [campLayer, setCampLayer] = useState<"learn-to-skate" | "multisports">("learn-to-skate");
-  const [urbanLayer, setUrbanLayer] = useState<"christmas" | "halloween">("christmas");
+  const [urbanLayer, setUrbanLayer] = useState<"christmas" | "city-skate">("christmas");
   const [slalomLayer, setSlalomLayer] = useState<"2022" | "2023">("2023");
 
   // Sync with URL hash if present
@@ -493,44 +493,63 @@ export default function ProgramsHubPage() {
             {/* 3 Day Learn to Skate Camp */}
             {campLayer === "learn-to-skate" && (
               <div className="bg-white rounded-3xl border border-slate-200/90 shadow-xl p-6 sm:p-8 lg:p-10 space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
-                    <span className="px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-emerald-100 text-emerald-800">
-                      School Holiday Special • Ages 4 to 12
-                    </span>
-                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase italic text-slate-900 tracking-tight leading-tight mt-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-emerald-100 text-emerald-800">
+                        School Holiday Special • Ages 4 to 12
+                      </span>
+                      <span className="px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200">
+                        Includes Brand-New Inline Skates &amp; Full Gear to Keep
+                      </span>
+                    </div>
+                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase italic text-slate-900 tracking-tight leading-tight mt-3">
                       3-Day Learn to Skate Holiday Camp
                     </h2>
                   </div>
-                  <div className="text-right">
-                    <div className="text-2xl font-black text-blue-600">3 Half-Day Sessions</div>
-                    <div className="text-xs text-slate-500 font-bold uppercase">All Gear Included</div>
+                  <div className="text-left sm:text-right">
+                    <div className="text-2xl font-black text-blue-600">3 Day x 2-Hour Sessions</div>
+                    <div className="text-xs text-slate-500 font-bold uppercase">Brand-New Skates &amp; Gear to Keep</div>
                   </div>
                 </div>
 
-                <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
-                  An immersive, action-packed holiday camp designed to transform complete beginners into confident, fearless skaters in just 3 days! Includes skate equipment rental, safety pads, certified NROC coach ratio, snack breaks, and graduation fun games.
-                </p>
+                <div className="space-y-2 text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
+                  <p>
+                    An immersive, action-packed holiday camp designed to transform complete beginners into confident, fearless skaters in just 3 days! Includes a brand new set of skates, gears and helmet, guided instruction, light refreshments, and games.
+                  </p>
+                  <p className="text-slate-800 font-semibold">
+                    Our Learn to Skate camp consists of a progressive structure, covering Level 1 skating skills!
+                  </p>
+                </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
                   <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100">
-                    <h4 className="font-bold text-slate-900 text-sm mb-1">Day 1: Zero-Fear Foundations</h4>
-                    <p className="text-xs text-slate-500">Stance, safe falling, recovery, and initial forward glides.</p>
+                    <h4 className="font-bold text-slate-900 text-sm mb-1">Day 1: Foundations &amp; Safety</h4>
+                    <p className="text-xs text-slate-500">Standing up, forward glide, and safe falling methods.</p>
                   </div>
                   <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100">
-                    <h4 className="font-bold text-slate-900 text-sm mb-1">Day 2: Steering &amp; Braking</h4>
-                    <p className="text-xs text-slate-500">Swizzles, A-frame stops, cone weaving, and balance relays.</p>
+                    <h4 className="font-bold text-slate-900 text-sm mb-1">Day 2: Control &amp; Steering</h4>
+                    <p className="text-xs text-slate-500">Basic turns, braking skills, and forward swizzles.</p>
                   </div>
                   <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100">
-                    <h4 className="font-bold text-slate-900 text-sm mb-1">Day 3: Mini Challenge &amp; Grad</h4>
-                    <p className="text-xs text-slate-500">Fun obstacle track, graduation certificate, and group photo.</p>
+                    <h4 className="font-bold text-slate-900 text-sm mb-1">Day 3: Outdoor confidence (or games on skates in the event of a rainy day)</h4>
+                    <p className="text-xs text-slate-500">Skate on the PCN using newly learnt skills.</p>
                   </div>
                 </div>
 
-                {/* Media Showcase Banner */}
-                <div className="relative rounded-2xl overflow-hidden bg-slate-900 text-white p-8 text-center border-2 border-slate-800">
-                  <p className="text-xs uppercase tracking-widest text-cyan-400 font-black mb-1">Camp Highlights &amp; Media</p>
-                  <p className="text-sm text-slate-300">Holiday Camp photos and video recap can be uploaded here.</p>
+                {/* Camp Video Player */}
+                <div className="flex justify-center">
+                  <div className="relative w-full max-w-md aspect-[9/16] sm:aspect-video sm:max-w-2xl rounded-2xl overflow-hidden bg-black border-2 border-slate-900 shadow-xl">
+                    <video
+                      controls
+                      playsInline
+                      preload="metadata"
+                      className="w-full h-full object-contain bg-black"
+                    >
+                      <source src="/3-days-learn-to-skate-camp.mp4" type="video/mp4" />
+                      Your browser does not support the video tag.
+                    </video>
+                  </div>
                 </div>
 
                 <div className="pt-2 flex flex-wrap items-center gap-3">
@@ -550,44 +569,58 @@ export default function ProgramsHubPage() {
             {/* 3 Day Multisports Camp */}
             {campLayer === "multisports" && (
               <div className="bg-white rounded-3xl border border-slate-200/90 shadow-xl p-6 sm:p-8 lg:p-10 space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
-                    <span className="px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-amber-100 text-amber-800">
-                      Multi-Activity Adventure • Ages 5 to 14
-                    </span>
-                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase italic text-slate-900 tracking-tight leading-tight mt-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-amber-100 text-amber-800">
+                        Multi-Activity Adventure • Ages 5 to 14
+                      </span>
+                      <span className="px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200">
+                        Includes Brand-New Inline Skates &amp; Full Gear to Keep
+                      </span>
+                    </div>
+                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase italic text-slate-900 tracking-tight leading-tight mt-3">
                       3-Day Multisports Camp
                     </h2>
                   </div>
-                  <div className="text-right">
+                  <div className="text-left sm:text-right">
                     <div className="text-2xl font-black text-blue-600">Multi-Discipline Fun</div>
-                    <div className="text-xs text-slate-500 font-bold uppercase">Jurong Lake Gardens</div>
+                    <div className="text-xs text-slate-500 font-bold uppercase">Lunch Provided</div>
                   </div>
                 </div>
 
                 <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
-                  Combining inline skating fundamentals with cross-training sports drills, agility circuits, coordination relays, and outdoor nature exploration at Jurong Lake Gardens. Fosters cardiovascular endurance, team camaraderie, and versatile motor skills.
+                  Give your kids the ultimate multi-sport experience at Jurong Lake Gardens! Over three action-packed days, let your little ones pick up inline skating, skateboarding, and aikido—guided by passionate coaches from Dreamskates Academy, United Skates, and Aikiforest. Every camper receives a brand-new pair of skates, protective gear, and a helmet to keep!
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
                   <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100">
-                    <h4 className="font-bold text-slate-900 text-sm mb-1">Inline Skating Mastery</h4>
-                    <p className="text-xs text-slate-500">Core balance, propulsion drills, and park connector maneuvering.</p>
+                    <h4 className="font-bold text-slate-900 text-sm mb-1">Inline Skating • Dreamskates Academy</h4>
+                    <p className="text-xs text-slate-500">Balance, forward glide, safe falling techniques, and basic turns.</p>
                   </div>
                   <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100">
-                    <h4 className="font-bold text-slate-900 text-sm mb-1">Agility &amp; Ball Drills</h4>
-                    <p className="text-xs text-slate-500">Hand-eye coordination, reaction training, and sprint pacing.</p>
+                    <h4 className="font-bold text-slate-900 text-sm mb-1">Skateboarding • United Skates</h4>
+                    <p className="text-xs text-slate-500">Board stance, pushing, carving, and basic ramp confidence.</p>
                   </div>
                   <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100">
-                    <h4 className="font-bold text-slate-900 text-sm mb-1">Team Building Games</h4>
-                    <p className="text-xs text-slate-500">Outdoor scavenger relays, sportsmanship challenges, and awards.</p>
+                    <h4 className="font-bold text-slate-900 text-sm mb-1">Aikido • AikiForest</h4>
+                    <p className="text-xs text-slate-500">Coordination, body awareness, self-discipline, and safe ukemi (rolling/falling) skills.</p>
                   </div>
                 </div>
 
-                {/* Media Showcase Banner */}
-                <div className="relative rounded-2xl overflow-hidden bg-slate-900 text-white p-8 text-center border-2 border-slate-800">
-                  <p className="text-xs uppercase tracking-widest text-cyan-400 font-black mb-1">Multisports Camp Media</p>
-                  <p className="text-sm text-slate-300">Camp photos and video highlights can be uploaded here.</p>
+                {/* Multisports Camp Video */}
+                <div className="flex justify-center">
+                  <div className="relative w-full max-w-md aspect-[9/16] sm:aspect-video sm:max-w-2xl rounded-2xl overflow-hidden bg-black border-2 border-slate-900 shadow-xl">
+                    <video
+                      controls
+                      playsInline
+                      preload="metadata"
+                      className="w-full h-full object-contain bg-black"
+                    >
+                      <source src="/multisports-camp-video.mp4" type="video/mp4" />
+                      Your browser does not support the video tag.
+                    </video>
+                  </div>
                 </div>
 
                 <div className="pt-2 flex flex-wrap items-center gap-3">
@@ -618,7 +651,7 @@ export default function ProgramsHubPage() {
               </span>
               {[
                 { key: "christmas", label: "Christmas Adventure" },
-                { key: "halloween", label: "Halloween Night Skate" }
+                { key: "city-skate", label: "Experience Skating in the City" }
               ].map((layer) => (
                 <button
                   key={layer.key}
@@ -650,10 +683,19 @@ export default function ProgramsHubPage() {
                   Celebrate the holiday season on wheels! Skaters dressed in festive costumes glide through illuminated waterfront park trails, accompanied by upbeat holiday tunes, glowing LED wheel displays, and Santa cheer. Suitable for parents, kids, and youth skaters.
                 </p>
 
-                {/* Media Placeholder */}
-                <div className="rounded-2xl bg-gradient-to-tr from-slate-900 via-slate-950 to-red-950 text-white p-8 text-center border-2 border-red-900/40">
-                  <p className="text-xs uppercase tracking-widest text-red-400 font-black mb-1">Christmas Adventure Media</p>
-                  <p className="text-sm text-slate-300">Event photos, holiday reels, and community videos can be uploaded here.</p>
+                {/* Christmas Adventure Video */}
+                <div className="flex justify-center">
+                  <div className="relative w-full max-w-md aspect-[9/16] sm:aspect-video sm:max-w-2xl rounded-2xl overflow-hidden bg-black border-2 border-red-900/40 shadow-xl">
+                    <video
+                      controls
+                      playsInline
+                      preload="metadata"
+                      className="w-full h-full object-contain bg-black"
+                    >
+                      <source src="/christmas-adventure-video.mp4" type="video/mp4" />
+                      Your browser does not support the video tag.
+                    </video>
+                  </div>
                 </div>
 
                 <div className="pt-2">
@@ -670,31 +712,40 @@ export default function ProgramsHubPage() {
               </div>
             )}
 
-            {/* Halloween Skate */}
-            {urbanLayer === "halloween" && (
+            {/* Experience Skating in the City */}
+            {urbanLayer === "city-skate" && (
               <div className="bg-white rounded-3xl border border-slate-200/90 shadow-xl p-6 sm:p-8 lg:p-10 space-y-6">
                 <div>
-                  <span className="px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-orange-100 text-orange-800">
-                    Spooky Night Edition
+                  <span className="px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-cyan-100 text-cyan-800">
+                    Scenic City Skate
                   </span>
                   <h2 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase italic text-slate-900 tracking-tight leading-tight mt-2">
-                    Halloween Night Skate
+                    Experience Skating in the City
                   </h2>
                 </div>
 
                 <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
-                  An exciting themed night rally featuring trick-or-treat cone obstacle courses, best costume contests, neon glow bracelets, and fun team agility missions across safe park trails.
+                  Explore the heart of Singapore on wheels! Enjoy a guided, scenic group skate along smooth urban waterfront routes and iconic city landmarks. Suitable for confident beginners, parents, kids, and youth skaters looking to explore the city on wheels.
                 </p>
 
-                {/* Media Placeholder */}
-                <div className="rounded-2xl bg-gradient-to-tr from-slate-900 via-slate-950 to-orange-950 text-white p-8 text-center border-2 border-orange-900/40">
-                  <p className="text-xs uppercase tracking-widest text-orange-400 font-black mb-1">Halloween Media</p>
-                  <p className="text-sm text-slate-300">Halloween event photos and highlight videos can be uploaded here.</p>
+                {/* City Skate Video */}
+                <div className="flex justify-center">
+                  <div className="relative w-full max-w-md aspect-[9/16] sm:aspect-video sm:max-w-2xl rounded-2xl overflow-hidden bg-black border-2 border-cyan-900/40 shadow-xl">
+                    <video
+                      controls
+                      playsInline
+                      preload="metadata"
+                      className="w-full h-full object-contain bg-black"
+                    >
+                      <source src="/city-skating-video.mp4" type="video/mp4" />
+                      Your browser does not support the video tag.
+                    </video>
+                  </div>
                 </div>
 
                 <div className="pt-2">
                   <a
-                    href="https://wa.me/6588549745?text=Hi%20DreamSkates!%20I'd%20like%20to%20know%20more%20about%20the%20Halloween%20Night%20Skate."
+                    href="https://wa.me/6588549745?text=Hi%20DreamSkates!%20I'd%20like%20to%20know%20more%20about%20Experience%20Skating%20in%20the%20City."
                     target="_blank"
                     rel="noopener noreferrer"
                     className="py-3 px-5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider inline-flex items-center gap-2"
@@ -750,10 +801,19 @@ export default function ProgramsHubPage() {
               </div>
             </div>
 
-            {/* Media Placeholder */}
-            <div className="rounded-2xl bg-slate-950 text-white p-10 text-center border-2 border-slate-800">
-              <p className="text-xs uppercase tracking-widest text-cyan-400 font-black mb-1">SRSC Rollercross Media</p>
-              <p className="text-sm text-slate-300">Rollercross race footage, photos, and team highlights can be uploaded here.</p>
+            {/* SRSC Rollercross Video */}
+            <div className="flex justify-center">
+              <div className="relative w-full max-w-md aspect-[9/16] sm:aspect-video sm:max-w-2xl rounded-2xl overflow-hidden bg-black border-2 border-slate-900 shadow-xl">
+                <video
+                  controls
+                  playsInline
+                  preload="metadata"
+                  className="w-full h-full object-contain bg-black"
+                >
+                  <source src="/rollercross.mp4" type="video/mp4" />
+                  Your browser does not support the video tag.
+                </video>
+              </div>
             </div>
 
             <div className="pt-2">
@@ -812,10 +872,40 @@ export default function ProgramsHubPage() {
               </div>
             </div>
 
-            {/* Media Placeholder */}
-            <div className="rounded-2xl bg-slate-950 text-white p-10 text-center border-2 border-slate-800">
-              <p className="text-xs uppercase tracking-widest text-emerald-400 font-black mb-1">Ernsports Mini Comp Media</p>
-              <p className="text-sm text-slate-300">Competition photos, medal presentations, and event videos can be uploaded here.</p>
+            {/* Ernsports Mini Comp Video & Photo Gallery */}
+            <div className="space-y-6">
+              <div className="flex justify-center">
+                <div className="relative w-full max-w-md aspect-[9/16] sm:aspect-video sm:max-w-2xl rounded-2xl overflow-hidden bg-black border-2 border-slate-900 shadow-xl">
+                  <video
+                    controls
+                    playsInline
+                    preload="metadata"
+                    className="w-full h-full object-contain bg-black"
+                  >
+                    <source src="/ern-sports.mp4" type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
+                {[
+                  { src: "/1.jpeg", alt: "Ernsports Mini Comp Podium Winners" },
+                  { src: "/ern-sports-2.jpeg", alt: "DreamSkates Team at Ernsports Mini Comp" },
+                  { src: "/ern-sports-3.jpeg", alt: "Ernsports Medalist with Family" },
+                  { src: "/4.jpeg", alt: "Cone Slalom Run at Ernsports" },
+                  { src: "/5.jpeg", alt: "Junior Skater Slalom Action" },
+                  { src: "/6.jpeg", alt: "Slalom Agility Turn" }
+                ].map((photo, idx) => (
+                  <div key={idx} className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-slate-200 shadow-sm group">
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+                ))}
+              </div>
             </div>
 
             <div className="pt-2">
@@ -876,10 +966,30 @@ export default function ProgramsHubPage() {
                   Showcasing explosive 12-meter acceleration and precision one-foot slalom passes across 20 cones at 80cm intervals. DreamSkates competitors and coaches achieved personal best sprint timings under international regulation timing gates.
                 </p>
 
-                {/* Media Showcase Banner */}
-                <div className="rounded-2xl bg-slate-950 text-white p-10 text-center border-2 border-slate-800">
-                  <p className="text-xs uppercase tracking-widest text-cyan-400 font-black mb-1">SRSC 2023 Media</p>
-                  <p className="text-sm text-slate-300">Competition footage, podium photos, and timing highlights can be uploaded here.</p>
+                {/* SRSC 2023 Video & Action Photo */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                  <div className="lg:col-span-7">
+                    <div className="relative w-full aspect-[9/16] sm:aspect-video rounded-2xl overflow-hidden bg-black border-2 border-slate-900 shadow-xl">
+                      <video
+                        controls
+                        playsInline
+                        preload="metadata"
+                        className="w-full h-full object-contain bg-black"
+                      >
+                        <source src="/srsc-speed-slalom.mp4" type="video/mp4" />
+                        Your browser does not support the video tag.
+                      </video>
+                    </div>
+                  </div>
+                  <div className="lg:col-span-5">
+                    <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-slate-200 shadow-md">
+                      <img
+                        src="/srsc-speed-slalom-photo.jpeg"
+                        alt="SRSC Junior Speed Slalom Action"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  </div>
                 </div>
 
                 <div className="pt-2">
@@ -912,10 +1022,30 @@ export default function ProgramsHubPage() {
                   The foundational championship campaign where our coaching ethos in edge control, explosive foot turnover, and mental composure proved itself on the national stage.
                 </p>
 
-                {/* Media Showcase Banner */}
-                <div className="rounded-2xl bg-slate-950 text-white p-10 text-center border-2 border-slate-800">
-                  <p className="text-xs uppercase tracking-widest text-cyan-400 font-black mb-1">SRSC 2022 Media</p>
-                  <p className="text-sm text-slate-300">Historic SRSC 2022 photos and sprint video clips can be uploaded here.</p>
+                {/* SRSC 2022 Video & Action Photo */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                  <div className="lg:col-span-7">
+                    <div className="relative w-full aspect-[9/16] sm:aspect-video rounded-2xl overflow-hidden bg-black border-2 border-slate-900 shadow-xl">
+                      <video
+                        controls
+                        playsInline
+                        preload="metadata"
+                        className="w-full h-full object-contain bg-black"
+                      >
+                        <source src="/srsc-speed-slalom-2.mp4" type="video/mp4" />
+                        Your browser does not support the video tag.
+                      </video>
+                    </div>
+                  </div>
+                  <div className="lg:col-span-5">
+                    <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-slate-200 shadow-md">
+                      <img
+                        src="/srsc-speed-slalom-photo.jpeg"
+                        alt="SRSC Junior Speed Slalom Action"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  </div>
                 </div>
 
                 <div className="pt-2">

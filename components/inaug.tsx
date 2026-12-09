@@ -19,8 +19,8 @@ export default function InaugurationSection() {
               <div className="col-span-8 relative z-20">
                 <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white transform -rotate-2 hover:rotate-0 transition-transform duration-500">
                   <img 
-                    src="/4.webp" 
-                    alt="DreamSkates Rink Training" 
+                    src="/indoor-rink.jpg" 
+                    alt="DreamSkates Indoor Skate School and Pro Shop" 
                     className="w-full h-[380px] sm:h-[400px] object-cover"
                   />
                 </div>
@@ -30,8 +30,8 @@ export default function InaugurationSection() {
               <div className="col-span-4 self-end mb-8 relative z-30">
                 <div className="rounded-2xl overflow-hidden shadow-xl border-4 border-white transform rotate-3 hover:rotate-0 transition-transform duration-500">
                   <img 
-                    src="/23.webp" 
-                    alt="Skate Session" 
+                    src="/indoor-slope.jpg" 
+                    alt="Beginner-friendly Indoor Slope" 
                     className="w-full h-[180px] object-cover"
                   />
                 </div>
@@ -42,9 +42,9 @@ export default function InaugurationSection() {
                 <div className="rounded-2xl overflow-hidden shadow-2xl border-4 border-white transform rotate-1 hover:rotate-0 transition-transform duration-500">
                   <div className="absolute inset-0 bg-blue-600/10 z-10"></div>
                   <img 
-                    src="/11.webp" 
-                    alt="DreamSkates Students on Wheels" 
-                    className="w-full h-[220px] object-cover"
+                    src="/indoor-students.jpg" 
+                    alt="DreamSkates Students and Coach" 
+                    className="w-full h-[220px] object-cover object-center"
                   />
                   {/* Small Caption Overlay */}
                   <div className="absolute bottom-4 left-4 z-20 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest text-blue-600 shadow-sm">
