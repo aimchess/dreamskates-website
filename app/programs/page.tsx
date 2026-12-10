@@ -36,7 +36,6 @@ export default function ProgramsHubPage() {
   const [weeklyLayer, setWeeklyLayer] = useState<"level-1" | "level-2" | "level-3" | "freestyle">("level-1");
   const [campLayer, setCampLayer] = useState<"learn-to-skate" | "multisports">("learn-to-skate");
   const [urbanLayer, setUrbanLayer] = useState<"christmas" | "city-skate">("christmas");
-  const [slalomLayer, setSlalomLayer] = useState<"2022" | "2023">("2023");
 
   // Sync with URL hash if present
   useEffect(() => {
@@ -780,19 +779,19 @@ export default function ProgramsHubPage() {
             </div>
 
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
-              The premier national obstacle and sprint race in Singapore. DreamSkates Academy competitors train on specialized agility setups, sharp berm turns, sprint accelerations, and ramp clearing, testing their skill and courage against Singapore’s top club racers.
+              The most highly anticipated sprint race course in Singapore, where youth skaters take on sharp bends, challenging their skills and courage against contestants from other skate schools across the island.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
               <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100">
                 <Trophy size={20} className="text-amber-500 mb-1" />
-                <h4 className="font-bold text-slate-900 text-sm">Obstacle Sprint</h4>
-                <p className="text-xs text-slate-500">Fast-paced sprint course with chicanes, ramps, and deceleration lines.</p>
+                <h4 className="font-bold text-slate-900 text-sm">Race Course</h4>
+                <p className="text-xs text-slate-500">A fast-paced sprint course of sharp bends — where speed, controlled and efficient strides win the race.</p>
               </div>
               <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100">
                 <CheckCircle2 size={20} className="text-blue-500 mb-1" />
                 <h4 className="font-bold text-slate-900 text-sm">Competitive Squad</h4>
-                <p className="text-xs text-slate-500">Coached by experienced SRSC competitors with personalized race tactics.</p>
+                <p className="text-xs text-slate-500">Coached by experienced coaches who are well-versed in training and preparing students for annual competitions.</p>
               </div>
               <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100">
                 <Sparkles size={20} className="text-cyan-500 mb-1" />
@@ -838,7 +837,7 @@ export default function ProgramsHubPage() {
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <span className="px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-emerald-100 text-emerald-800">
-                  Grassroots Invitational
+                  Friendly Competition
                 </span>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase italic text-slate-900 tracking-tight leading-tight mt-2">
                   Ernsports Mini Comp 2026
@@ -851,7 +850,7 @@ export default function ProgramsHubPage() {
             </div>
 
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
-              A high-spirited invitational mini tournament designed to introduce junior and novice skaters to the thrill of friendly competition. Focuses on sportsmanship, personal best times, cone accuracy, and community celebration.
+              An invitational mini tournament designed to introduce junior and novice skaters to the thrill of friendly competition. Focuses on personal best times and sportsmanship.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
@@ -923,144 +922,67 @@ export default function ProgramsHubPage() {
         )}
 
         {/* =====================================================================
-            6. SRSC JUNIOR SPEED SLALOM 2022 & 2023 (LAYER: 2022, 2023)
+            6. SRSC JUNIOR SPEED SLALOM 2022 & 2023
             ===================================================================== */}
         {activeTab === "speed-slalom" && (
-          <div className="space-y-8 animate-fadeIn">
-            {/* Sub-Layer Selector */}
-            <div className="flex flex-wrap items-center justify-center gap-2 border-b border-slate-200 pb-5">
-              <span className="text-xs font-bold text-slate-400 uppercase tracking-widest mr-2">
-                Select Year:
+          <div className="bg-white rounded-3xl border border-slate-200/90 shadow-xl p-6 sm:p-8 lg:p-10 space-y-6 animate-fadeIn">
+            <div>
+              <span className="px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-blue-100 text-blue-800">
+                Singapore Rollersports Championships 2022 &amp; 2023
               </span>
-              {[
-                { key: "2023", label: "SRSC 2023 Speed Slalom" },
-                { key: "2022", label: "SRSC 2022 Speed Slalom" }
-              ].map((layer) => (
-                <button
-                  key={layer.key}
-                  onClick={() => setSlalomLayer(layer.key as any)}
-                  className={`px-4 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wider transition-all cursor-pointer ${
-                    slalomLayer === layer.key
-                      ? "bg-slate-900 text-white shadow-sm"
-                      : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50"
-                  }`}
-                >
-                  {layer.label}
-                </button>
-              ))}
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase italic text-slate-900 tracking-tight leading-tight mt-2">
+                SRSC Junior Speed Slalom 2022 &amp; 2023
+              </h2>
             </div>
 
-            {/* SRSC 2023 */}
-            {slalomLayer === "2023" && (
-              <div className="bg-white rounded-3xl border border-slate-200/90 shadow-xl p-6 sm:p-8 lg:p-10 space-y-6">
-                <div>
-                  <span className="px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-blue-100 text-blue-800">
-                    Singapore Rollersports Championships 2023
-                  </span>
-                  <h2 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase italic text-slate-900 tracking-tight leading-tight mt-2">
-                    SRSC Junior Speed Slalom 2023
-                  </h2>
-                </div>
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
+              Showcasing explosive 12-meter acceleration and precision one-foot slalom passes across 20 cones at 80cm intervals. Dreamskates competitor placed 1st out of 11 competitors in the Junior Women&apos;s Category and personal best speed slalom timings under World Skate rules and regulations.
+            </p>
 
-                <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
-                  Showcasing explosive 12-meter acceleration and precision one-foot slalom passes across 20 cones at 80cm intervals. DreamSkates competitors and coaches achieved personal best sprint timings under international regulation timing gates.
-                </p>
-
-                {/* SRSC 2023 Video & Action Photo */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                  <div className="lg:col-span-7">
-                    <div className="relative w-full aspect-[9/16] sm:aspect-video rounded-2xl overflow-hidden bg-black border-2 border-slate-900 shadow-xl">
-                      <video
-                        controls
-                        playsInline
-                        preload="metadata"
-                        className="w-full h-full object-contain bg-black"
-                      >
-                        <source src="/srsc-speed-slalom.mp4" type="video/mp4" />
-                        Your browser does not support the video tag.
-                      </video>
-                    </div>
-                  </div>
-                  <div className="lg:col-span-5">
-                    <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-slate-200 shadow-md">
-                      <img
-                        src="/srsc-speed-slalom-photo.jpeg"
-                        alt="SRSC Junior Speed Slalom Action"
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                <div className="pt-2">
-                  <a
-                    href="https://wa.me/6588549745?text=Hi%20DreamSkates!%20I'm%20interested%20in%20Speed%20Slalom%20training."
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="py-3 px-5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider inline-flex items-center gap-2"
-                  >
-                    <MessageCircle size={14} className="text-emerald-400" />
-                    <span>Inquire Speed Slalom on WhatsApp</span>
-                  </a>
-                </div>
+            {/* Videos & Action Photo */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-center">
+              <div className="relative w-full aspect-[9/16] sm:aspect-video rounded-2xl overflow-hidden bg-black border-2 border-slate-900 shadow-xl">
+                <video
+                  controls
+                  playsInline
+                  preload="metadata"
+                  className="w-full h-full object-contain bg-black"
+                >
+                  <source src="/srsc-speed-slalom.mp4" type="video/mp4" />
+                  Your browser does not support the video tag.
+                </video>
               </div>
-            )}
-
-            {/* SRSC 2022 */}
-            {slalomLayer === "2022" && (
-              <div className="bg-white rounded-3xl border border-slate-200/90 shadow-xl p-6 sm:p-8 lg:p-10 space-y-6">
-                <div>
-                  <span className="px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-blue-100 text-blue-800">
-                    Singapore Rollersports Championships 2022
-                  </span>
-                  <h2 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase italic text-slate-900 tracking-tight leading-tight mt-2">
-                    SRSC Junior Speed Slalom 2022
-                  </h2>
-                </div>
-
-                <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
-                  The foundational championship campaign where our coaching ethos in edge control, explosive foot turnover, and mental composure proved itself on the national stage.
-                </p>
-
-                {/* SRSC 2022 Video & Action Photo */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                  <div className="lg:col-span-7">
-                    <div className="relative w-full aspect-[9/16] sm:aspect-video rounded-2xl overflow-hidden bg-black border-2 border-slate-900 shadow-xl">
-                      <video
-                        controls
-                        playsInline
-                        preload="metadata"
-                        className="w-full h-full object-contain bg-black"
-                      >
-                        <source src="/srsc-speed-slalom-2.mp4" type="video/mp4" />
-                        Your browser does not support the video tag.
-                      </video>
-                    </div>
-                  </div>
-                  <div className="lg:col-span-5">
-                    <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-slate-200 shadow-md">
-                      <img
-                        src="/srsc-speed-slalom-photo.jpeg"
-                        alt="SRSC Junior Speed Slalom Action"
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                <div className="pt-2">
-                  <a
-                    href="https://wa.me/6588549745?text=Hi%20DreamSkates!%20I'm%20interested%20in%20Speed%20Slalom%20training."
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="py-3 px-5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider inline-flex items-center gap-2"
-                  >
-                    <MessageCircle size={14} className="text-emerald-400" />
-                    <span>Inquire Speed Slalom on WhatsApp</span>
-                  </a>
-                </div>
+              <div className="relative w-full aspect-[9/16] sm:aspect-video rounded-2xl overflow-hidden bg-black border-2 border-slate-900 shadow-xl">
+                <video
+                  controls
+                  playsInline
+                  preload="metadata"
+                  className="w-full h-full object-contain bg-black"
+                >
+                  <source src="/srsc-speed-slalom-2.mp4" type="video/mp4" />
+                  Your browser does not support the video tag.
+                </video>
               </div>
-            )}
+              <div className="relative aspect-[4/3] sm:aspect-video rounded-2xl overflow-hidden border border-slate-200 shadow-md">
+                <img
+                  src="/srsc-speed-slalom-photo.jpeg"
+                  alt="SRSC Junior Speed Slalom Action"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+
+            <div className="pt-2">
+              <a
+                href="https://wa.me/6588549745?text=Hi%20DreamSkates!%20I'm%20interested%20in%20Speed%20Slalom%20training."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="py-3 px-5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider inline-flex items-center gap-2"
+              >
+                <MessageCircle size={14} className="text-emerald-400" />
+                <span>Inquire Speed Slalom on WhatsApp</span>
+              </a>
+            </div>
           </div>
         )}
 

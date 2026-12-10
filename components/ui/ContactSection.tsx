@@ -222,10 +222,10 @@ export default function ContactSection() {
             </div>
             <div>
               <h4 className="text-base font-black uppercase italic tracking-tight text-slate-900">
-                Weekly Training Lessons:
+                Opening Hours:
               </h4>
               <p className="text-xs sm:text-sm text-slate-600 font-medium">
-                <strong>Weekend:</strong> Sat &amp; Sun: 8:00 AM – 7:30 PM &nbsp;|&nbsp; <strong>Weekday:</strong> Tue – Fri: 4:30 PM – 8:30 PM
+                <strong>Tue – Fri:</strong> 10:00 AM – 8:00 PM &nbsp;|&nbsp; <strong>Sat – Sun:</strong> 9:00 AM – 7:00 PM &nbsp;|&nbsp; <strong>Mon:</strong> Closed
               </p>
             </div>
           </div>

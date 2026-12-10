@@ -454,14 +454,17 @@ export function Footer() {
               <div className="flex items-center gap-1.5 text-slate-200 font-bold mb-1">
                 <Clock className="w-3.5 h-3.5 text-cyan-400" />
                 <span className="text-white font-extrabold text-xs uppercase tracking-wider">
-                  Training Hours:
+                  Opening Hours:
                 </span>
               </div>
               <p className="text-[11px] leading-relaxed text-slate-300">
-                <strong className="text-slate-100 font-bold">Weekend Lessons:</strong> Sat &amp; Sun: 8:00 AM – 7:30 PM
+                <strong className="text-slate-100 font-bold">Tue – Fri:</strong> 10:00 AM – 8:00 PM
               </p>
               <p className="text-[11px] leading-relaxed text-slate-300">
-                <strong className="text-slate-100 font-bold">Weekday Lessons:</strong> Tue – Fri: 4:30 PM – 8:30 PM
+                <strong className="text-slate-100 font-bold">Sat – Sun:</strong> 9:00 AM – 7:00 PM
+              </p>
+              <p className="text-[11px] leading-relaxed text-slate-300">
+                <strong className="text-slate-100 font-bold">Monday:</strong> Closed
               </p>
               <p className="text-[10px] text-slate-400 italic">
                 (Pre-booking required for trial classes)

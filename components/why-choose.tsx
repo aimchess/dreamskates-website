@@ -95,9 +95,9 @@ export default function WhyChooseUsSection() {
               {/* Showcase Container */}
               <div className="relative rounded-[2.5rem] overflow-hidden border-4 border-white shadow-2xl shadow-blue-900/15 bg-slate-950 transition-all duration-500 group-hover:scale-[1.02]">
                 <img 
-                  src="/1.png" 
-                  alt="DreamSkates Pro Inline Skate" 
-                  className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" 
+                  src="/why-choose-family.jpg" 
+                  alt="Family Inline Skating at DreamSkates Academy Singapore" 
+                  className="w-full h-[380px] object-cover object-center transition-transform duration-700 group-hover:scale-105" 
                 />
               </div>
 
@@ -115,7 +115,7 @@ export default function WhyChooseUsSection() {
 
         {/* Bottom Social Proof Bar */}
         <div className="mt-12 md:mt-16 pt-8 border-t border-slate-100 flex flex-wrap justify-center gap-6 md:gap-10 opacity-75">
-           {['Certified NROC Coaches', 'First Aid Certified Coaches', '100% Safety Pad Protocol', 'Rainforest Pavilion Training Hub'].map((text, i) => (
+           {['NROC and First Aid Certified Coaches', 'Safety-first approach', 'Indoor facility for lessons', 'Wide and smooth PCN paths'].map((text, i) => (
              <div key={i} className="flex items-center gap-2 font-bold text-slate-600 uppercase tracking-widest text-[9px] md:text-[10px]">
                <CheckCircle2 size={14} className="text-blue-600" /> {text}
              </div>

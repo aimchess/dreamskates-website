@@ -22,6 +22,7 @@ interface FAQItem {
   question: string;
   answer: string;
   highlight?: string;
+  hasPolicyPopup?: boolean;
 }
 
 interface FAQCategory {
@@ -71,14 +72,14 @@ const faqCategories: FAQCategory[] = [
       {
         question: "What is the right age to start inline skating?",
         answer:
-          "We welcome kids as young as 4 years old, teenagers, and adult learners! Children develop balance, agility, and muscular coordination rapidly, while adults enjoy low-impact cardiovascular fitness and scenic park connector cruising.",
+          "We welcome kids as young as 4 years old, teenagers, and adult learners! Children develop balance, agility, and psychomotor skills rapidly, while adults enjoy low-impact cardiovascular fitness and scenic park connector cruising.",
         highlight: "Kids from age 4, teens & adults welcome",
       },
       {
         question: "What makes DreamSkates Academy different from other schools?",
         answer:
-          "Established in Singapore in 2024 (UEN: 53497280B), DreamSkates combines certified NROC & SRF coaching standards with a structured 3-level progression, small group ratios, and competitive pathways to the Singapore Rollersports Championships (SRSC).",
-        highlight: "NROC & SRF Certified with SRSC Racing Pathways",
+          "Established in Singapore in 2024 (UEN: 53497280B), DreamSkates combines certified NROC & SRF coaching standards with a structured 3-level progression, small group ratios, and competitive pathways to the Singapore Rollersports Championships (SRSC). We're the only indoor skate school in the west of Singapore — our dedicated facility at Rainforest Pavilion, Jurong Lake Gardens (a short walk from Lakeside MRT) so lessons run rain or shine, with no weather cancellations.",
+        highlight: "NROC Certified and Indoor location",
       },
       {
         question: "How quickly can a beginner learn to skate independently?",
@@ -117,7 +118,7 @@ const faqCategories: FAQCategory[] = [
       {
         question: "Is skating safe for absolute first-timers?",
         answer:
-          "Safety is our absolute #1 priority. Every session begins with mandatory protective gear inspection and our signature safe-fall drills. Skaters learn to fall forward safely onto padded knee and wrist guards, completely removing the fear of falling.",
+          "Safety is our absolute #1 priority. Every session begins with protective gear checks. Skaters learn to fall forward safely onto padded knee and wrist guards, completely removing the fear of falling.",
         highlight: "Mandatory Safe-Fall Training from Day 1",
       },
       {
@@ -167,10 +168,10 @@ const faqCategories: FAQCategory[] = [
         highlight: "Jurong Lake Gardens Flagship Grounds",
       },
       {
-        question: "Are weekend and weekday evening slots available?",
+        question: "What time are your classes?",
         answer:
-          "Yes! We offer Saturday and Sunday morning lessons (popular with families), as well as weekday late-afternoon and evening slots for both kids and working adults.",
-        highlight: "Weekend Mornings & Weekday Evenings",
+          "Our opening hours are: Tue–Fri: 10am–8pm | Sat–Sun: 9am–7pm. We're closed on Mondays 😊",
+        highlight: "Tue–Fri: 10am–8pm • Sat–Sun: 9am–7pm",
       },
       {
         question: "Can students reschedule if their schedule changes?",
@@ -215,8 +216,8 @@ const faqCategories: FAQCategory[] = [
       {
         question: "What should students wear to training?",
         answer:
-          "Comfortable athletic sportswear (breathable t-shirt and shorts/track pants) along with tall athletic socks that reach above the skate collar to prevent blistering.",
-        highlight: "Sportswear & Tall Athletic Socks",
+          "Comfortable athletic sportswear (breathable t-shirt and shorts/track pants) along with long socks that reach above the skate collar to prevent blistering.",
+        highlight: "Sportswear & Long Socks",
       },
       {
         question: "How do I book a trial session?",
@@ -227,7 +228,7 @@ const faqCategories: FAQCategory[] = [
       {
         question: "What is covered in the first trial session?",
         answer:
-          "The trial covers safety gear fitting, stance & balance assessment, safe falling technique, first stride glides, and an instructor evaluation of your current skill level.",
+          "The trial covers safety gear fitting, stance & balance assessment, safe falling techniques, forward glide for beginners, and an instructor's evaluation of your current skill level (for non-beginners).",
         highlight: "Comprehensive Balance & Stride Evaluation",
       },
     ],
@@ -255,25 +256,19 @@ const faqCategories: FAQCategory[] = [
       {
         question: "Are certificates awarded upon completing curriculum levels?",
         answer:
-          "Yes! Skaters who successfully complete each of our 3 progressive levels receive official DreamSkates achievement certificates and skill badges recognized in Singapore rollersports.",
+          "Yes! Skaters who successfully complete each of our 3 progressive levels receive the official Dreamskates Certificate of Achievement.",
         highlight: "Official Level Achievement Certificates",
-      },
-      {
-        question: "Do you offer sibling discounts or multi-term packages?",
-        answer:
-          "Yes, we provide package discounts for sibling enrollments as well as multi-term course packages. Reach out to our team for current package pricing details.",
-        highlight: "Sibling & Multi-Term Packages Available",
       },
       {
         question: "What is the cancellation or rollover policy?",
         answer:
-          "Unused sessions due to medical reasons or pre-notified travel can be rolled over or made up in future lessons with flexible validity periods.",
-        highlight: "Flexible Medical & Travel Rollovers",
+          "Cancellation and validity terms depend on your package type. Click below to view full details for Private Class or Group Class packages:",
+        hasPolicyPopup: true,
       },
       {
         question: "What competitive pathways exist for aspiring athletes?",
         answer:
-          "High-potential students are invited to join our specialized competition squad training for the Singapore National Rollersports Championships (SRSC) and international circuits.",
+          "High-potential students will be invited to join our competitive training program in preparation for the Singapore National Rollersports Championships (SRSC) and other suitable competitions.",
         highlight: "SRSC Championship Training Squad",
       },
     ],
@@ -283,6 +278,7 @@ const faqCategories: FAQCategory[] = [
 export default function FaqSection() {
   const [activeCategory, setActiveCategory] = useState<number>(0);
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [policyModal, setPolicyModal] = useState<"private" | "group" | null>(null);
   const { openDemoModal } = useDemoModal();
 
   const handleCategoryChange = (index: number) => {
@@ -500,9 +496,31 @@ export default function FaqSection() {
 
                       {/* Answer Body */}
                       <div className="pt-4 mt-3.5 border-t border-slate-100 space-y-3">
-                        <p className="text-xs sm:text-[14px] text-slate-600 leading-relaxed font-normal">
+                        <p className="text-xs sm:text-[14px] text-slate-600 leading-relaxed font-normal whitespace-pre-line">
                           {item.answer}
                         </p>
+
+                        {/* Package Policy Popup Triggers */}
+                        {item.hasPolicyPopup && (
+                          <div className="flex flex-wrap gap-2.5 pt-1">
+                            <button
+                              type="button"
+                              onClick={() => setPolicyModal("private")}
+                              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold shadow-sm transition-all cursor-pointer active:scale-95"
+                            >
+                              <span>8 Private Class Package</span>
+                              <ChevronRight className="w-3.5 h-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setPolicyModal("group")}
+                              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition-all cursor-pointer active:scale-95"
+                            >
+                              <span>Group Class Package</span>
+                              <ChevronRight className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        )}
 
                         {/* Colorful Key Highlight Pill */}
                         {item.highlight && (
@@ -594,6 +612,123 @@ export default function FaqSection() {
         </div>
 
       </div>
+
+      {/* Package Policy Popup Modal */}
+      {policyModal && (
+        <div
+          className="fixed inset-0 z-[200] flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4"
+          onClick={() => setPolicyModal(null)}
+        >
+          <div
+            className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-5 relative animate-in fade-in zoom-in-95 duration-200"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <span className="text-[11px] font-black uppercase tracking-widest text-purple-600">
+                  Package Policy
+                </span>
+                <h3 className="text-xl sm:text-2xl font-black text-slate-900 mt-0.5">
+                  {policyModal === "private" ? "8 Private Class Package" : "Group Class Package"}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPolicyModal(null)}
+                className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 cursor-pointer shrink-0"
+                aria-label="Close policy popup"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Switcher Tabs */}
+            <div className="flex gap-2 p-1 bg-slate-100 rounded-xl">
+              <button
+                type="button"
+                onClick={() => setPolicyModal("private")}
+                className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  policyModal === "private"
+                    ? "bg-white text-purple-700 shadow-xs"
+                    : "text-slate-600 hover:text-slate-900"
+                }`}
+              >
+                8 Private Class
+              </button>
+              <button
+                type="button"
+                onClick={() => setPolicyModal("group")}
+                className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  policyModal === "group"
+                    ? "bg-white text-blue-700 shadow-xs"
+                    : "text-slate-600 hover:text-slate-900"
+                }`}
+              >
+                Group Class
+              </button>
+            </div>
+
+            {/* Policy Content */}
+            {policyModal === "private" ? (
+              <ul className="space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-purple-600 shrink-0 mt-0.5" />
+                  <span>You are allowed up to 4 cancellations per package (where applicable, all students in the group does not attend the lesson) (1 cancellation = 1 missed class).</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-purple-600 shrink-0 mt-0.5" />
+                  <span>The 5th cancellation will be forfeited if no make up lesson is arranged.</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-purple-600 shrink-0 mt-0.5" />
+                  <span>8 private class package is valid for 12 weeks from the date of first lesson.</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-purple-600 shrink-0 mt-0.5" />
+                  <span>Any unused lessons will be forfeited after 12 weeks from the date of first lesson.</span>
+                </li>
+              </ul>
+            ) : (
+              <ul className="space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+                  <span>Cancellations are not allowed. Sessions will proceed as scheduled regardless of total enrollment (minimum 1 participant).</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+                  <span>8 group lessons package is valid for 8 weeks from the date of the first lesson.</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+                  <span>12 group lessons package is valid for 12 weeks from the date of the first lesson.</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+                  <span>Please note that if a lesson is missed, you may reschedule to the next available group class timeslot by the following Sunday (e.g. attend 2 lessons the following week).</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+                  <span>Any unused lessons will be forfeited after 8 or 12 weeks from the date of first lesson.</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+                  <span>During school holidays, make up class is not required as we try to accommodate your family travel plans, so unused lessons will be brought forward (extend the 8 or 12 weeks accordingly).</span>
+                </li>
+              </ul>
+            )}
+
+            <div className="pt-2 flex justify-end">
+              <button
+                type="button"
+                onClick={() => setPolicyModal(null)}
+                className="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
     </section>
   );
