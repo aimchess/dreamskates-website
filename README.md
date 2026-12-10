@@ -1,8 +1,6 @@
 # DreamSkates Academy Singapore (DREAMSKATES)
 Official website for **DreamSkates Academy Singapore** (UEN: `53497280B`), Singapore's premier inline skating academy established in 2024.
 
-
-
 ## Brand Identity & Values
 - **Colors**: Midnight Black (`#06090e`), Electric Royal Blue (`#2563eb`), Ice Blue (`#60a5fa`), Crisp White (`#ffffff`)
 - **Accreditation**: NROC (National Registry of Coaches) & Singapore Rollersports Federation (SRF) aligned
