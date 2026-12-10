@@ -27,14 +27,14 @@ export default function AboutSection() {
     {
       capsule: "100% Safety",
       capsuleColor: "bg-cyan-100 text-cyan-900 border-cyan-200/80",
-      title: "Zero-Fear Drills",
+      title: "Safety-First Drills",
       desc: "Safe fall techniques remove anxiety from day one.",
       icon: ShieldCheck,
     },
     {
       capsule: "Ages 4 to 55+",
       capsuleColor: "bg-indigo-100 text-indigo-900 border-indigo-200/80",
-      title: "All Age Batches",
+      title: "All Age Lessons",
       desc: "Small ratios for kids, teens, and adult gliders.",
       icon: Users,
     },

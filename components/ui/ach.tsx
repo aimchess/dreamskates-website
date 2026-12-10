@@ -35,7 +35,7 @@ const categories = [
   { 
     title: "Progressive Skills", 
     desc: "From basic safe stops to advanced slalom agility and outdoor park connector cruising.",
-    count: "4 Stages",
+    count: "3 Levels",
     bg: "bg-amber-500",
     icon: Star
   }

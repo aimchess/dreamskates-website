@@ -58,79 +58,79 @@ const DEFAULT_REVIEWS: Review[] = [
   {
     id: "rev-01",
     platform: "google",
-    name: "Rachel Tan",
-    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
-    badge: "Local Guide · 18 reviews",
-    timeAgo: "2 weeks ago",
+    name: "Fiona Jeremy",
+    avatar: "",
+    badge: "Local Guide · 57 reviews",
+    timeAgo: "5 months ago",
     rating: 5,
-    location: "Jurong Lake Gardens Hub",
-    text: "DreamSkates Academy has been incredible for our 6-year-old son. He went from trembling on the wheels to confident balance glides and safe heel braking within just 4 sessions! The coaches are remarkably patient, encouraging, and strict on pad safety.",
-    helpfulCount: 14,
+    location: "Jurong Lake Gardens",
+    text: "Coaches Vivian and Ye-ye are patient and engage the kids really well. They also keep it easy for parents to choose on future skating lessons, be it skate camp, regular kids lessons or parent-child concurrent lessons. My daughter now asks to go practice her skate moves whenever the sun is out!",
+    helpfulCount: 0,
     isFeatured: true
   },
   {
     id: "rev-02",
-    platform: "facebook",
-    name: "Marcus Lim",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
-    badge: "Verified Parent",
-    timeAgo: "3 weeks ago · 🌐",
+    platform: "google",
+    name: "Huiyi Loh",
+    avatar: "",
+    badge: "5 reviews · 6 photos",
+    timeAgo: "5 months ago",
     rating: 5,
-    location: "Jurong Lake Gardens Hub",
-    text: "Top tier coaching team! Dhanush and the instructors break down stride mechanics and safe fall drills so intuitively. My daughter used to be terrified of falling, now she counts down the days until her weekend session.",
-    reactions: "👍 ❤️ 28",
+    location: "Jurong Lake Gardens",
+    text: "My 7yo son has zero experience from skating. He enjoys his 3day camp with Dreamskates. I’m amazed just after 1 day camp, he can alrdy move slightly on his skates.",
+    helpfulCount: 0,
     isFeatured: true
   },
   {
     id: "rev-03",
     platform: "google",
-    name: "Cheryl Ng",
-    avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&auto=format&fit=crop&q=80",
-    badge: "Verified Reviewer · 8 reviews",
-    timeAgo: "a month ago",
+    name: "Lim Jessica",
+    avatar: "",
+    badge: "Local Guide · 116 reviews",
+    timeAgo: "a year ago",
     rating: 5,
-    location: "Jurong Lake Gardens Hub",
-    text: "Joined the adult beginner batch with zero sports background. In 6 weeks, I learned proper stride pacing, parallel turns, and how to safely carve around cyclists. Very empowering, supportive, and fun workout for working adults!",
-    helpfulCount: 19,
+    location: "Jurong Lake Gardens",
+    text: "My kids managed to learn to skate for the 2 days beginners holiday camp. They are very excited and happy to learn a new sports. Thankful for the coaches patience and skillful teaching! Skates and gears are provided in the camp. Making it fuss free and stressless. Games were fun and kids made new friends.",
+    helpfulCount: 2,
     isFeatured: true
   },
   {
     id: "rev-04",
-    platform: "facebook",
-    name: "David Kumar",
-    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
-    badge: "Parent of 2 Skaters",
-    timeAgo: "1 month ago · 🌐",
+    platform: "google",
+    name: "Weina Teo",
+    avatar: "",
+    badge: "Local Guide · 111 reviews",
+    timeAgo: "6 months ago",
     rating: 5,
-    location: "Jurong Lake Gardens Hub",
-    text: "Outstanding coach-to-student ratio. They never rush learners into speed before balance is 100% solid. Full knee, elbow, and wrist guard protocol checks every single session. Best inline skating school in Singapore without a doubt.",
-    reactions: "👍 21",
+    location: "Jurong Lake Gardens",
+    text: "My 9yo and 7yo loved their recent June holiday camp with Dream Skates Academy, which they've just finished this June. The lessons were engaging, and they greatly enjoyed outdoor skating at Jurong Lake Gardens.",
+    helpfulCount: 1,
     isFeatured: true
   },
   {
     id: "rev-05",
     platform: "google",
-    name: "Wei Ling Toh",
-    avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80",
-    badge: "Local Guide · 32 reviews",
-    timeAgo: "2 months ago",
+    name: "Wai Tuck",
+    avatar: "",
+    badge: "Local Guide · 64 reviews",
+    timeAgo: "4 months ago",
     rating: 5,
-    location: "Jurong Lake Gardens Hub",
-    text: "Both my 5-year-old and 8-year-old joined the Sunday classes. Coaches teach discipline with high energy and smiles. The kids earned their Stage 2 certification stickers and are so proud of their medals!",
-    helpfulCount: 16,
+    location: "Jurong Lake Gardens",
+    text: "we just completed 8 sessions as a family with 0 experience and it was a great experience. the coaches are patient and very easy going. we are now able to skate with a bit more confidence!",
+    helpfulCount: 1,
     isFeatured: true
   },
   {
     id: "rev-06",
-    platform: "facebook",
-    name: "Kenji Sato",
-    avatar: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=150&auto=format&fit=crop&q=80",
-    badge: "Active Skater",
-    timeAgo: "2 months ago · 🌐",
+    platform: "google",
+    name: "Denise Ting",
+    avatar: "",
+    badge: "9 reviews · 3 photos",
+    timeAgo: "6 months ago",
     rating: 5,
-    location: "Jurong Lake Gardens Hub",
-    text: "Highly recommended for anyone looking to compete or skate recreationally. The rollercross track drills and agility cones challenge learners while building genuine core balance. Truly passionate coaches.",
-    reactions: "👍 ❤️ 34",
+    location: "Jurong Lake Gardens",
+    text: "Signed my kids up for roller skating class with dreamskates academy and they truly enjoy their lessons with Coach Leo. After each level there’s also a mini test and the kids get certificates for their hard work and achievement which makes them feel accomplished and recognised. Coaches are friendly, patient and fun.",
+    helpfulCount: 0,
     isFeatured: true
   }
 ];
@@ -220,62 +220,65 @@ export default function TestimonialsSection() {
                   </div>
                 </div>
                 <span className="text-[10px] sm:text-[11px] font-bold text-slate-500 mt-0.5 block">
-                  {googleReviews.length}+ Verified Google Reviews
+                  {googleReviews.length} Verified Google Reviews
                 </span>
               </div>
             </div>
 
-            {/* Facebook Rating Pill */}
-            <div className="flex items-center gap-3 bg-white px-4 sm:px-5 py-2.5 rounded-2xl border border-slate-200/90 shadow-2xs">
-              <FacebookIcon className="w-5 h-5 sm:w-6 sm:h-6" />
-              <div className="text-left">
-                <div className="flex items-center gap-1.5 leading-none">
-                  <span className="text-sm sm:text-base font-black text-[#1877F2]">100%</span>
-                  <span className="text-xs font-black uppercase tracking-wider text-slate-700">Recommended</span>
+            {facebookReviews.length > 0 && (
+              <div className="flex items-center gap-3 bg-white px-4 sm:px-5 py-2.5 rounded-2xl border border-slate-200/90 shadow-2xs">
+                <FacebookIcon className="w-5 h-5 sm:w-6 sm:h-6" />
+                <div className="text-left">
+                  <div className="flex items-center gap-1.5 leading-none">
+                    <span className="text-sm sm:text-base font-black text-[#1877F2]">100%</span>
+                    <span className="text-xs font-black uppercase tracking-wider text-slate-700">Recommended</span>
+                  </div>
+                  <span className="text-[10px] sm:text-[11px] font-bold text-slate-500 mt-0.5 block">
+                    {facebookReviews.length}+ Facebook Recommendations
+                  </span>
                 </div>
-                <span className="text-[10px] sm:text-[11px] font-bold text-slate-500 mt-0.5 block">
-                  {facebookReviews.length}+ Facebook Recommendations
-                </span>
               </div>
-            </div>
+            )}
 
           </div>
 
           {/* Platform Filter Buttons */}
-          <div className="pt-3 flex items-center justify-center gap-2">
-            <button
-              onClick={() => setPlatformFilter("all")}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                platformFilter === "all"
-                  ? "bg-slate-900 text-white shadow-sm"
-                  : "bg-white text-slate-600 hover:bg-slate-100 border border-slate-200"
-              }`}
-            >
-              All Reviews ({reviews.length})
-            </button>
-            <button
-              onClick={() => setPlatformFilter("google")}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
-                platformFilter === "google"
-                  ? "bg-blue-600 text-white shadow-sm"
-                  : "bg-white text-slate-600 hover:bg-slate-100 border border-slate-200"
-              }`}
-            >
-              <GoogleIcon className="w-3.5 h-3.5" />
-              <span>Google ({googleReviews.length})</span>
-            </button>
-            <button
-              onClick={() => setPlatformFilter("facebook")}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
-                platformFilter === "facebook"
-                  ? "bg-[#1877F2] text-white shadow-sm"
-                  : "bg-white text-slate-600 hover:bg-slate-100 border border-slate-200"
-              }`}
-            >
-              <FacebookIcon className="w-3.5 h-3.5" />
-              <span>Facebook ({facebookReviews.length})</span>
-            </button>
-          </div>
+          {facebookReviews.length > 0 && (
+            <div className="pt-3 flex items-center justify-center gap-2">
+              <button
+                onClick={() => setPlatformFilter("all")}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                  platformFilter === "all"
+                    ? "bg-slate-900 text-white shadow-sm"
+                    : "bg-white text-slate-600 hover:bg-slate-100 border border-slate-200"
+                }`}
+              >
+                All Reviews ({reviews.length})
+              </button>
+              <button
+                onClick={() => setPlatformFilter("google")}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
+                  platformFilter === "google"
+                    ? "bg-blue-600 text-white shadow-sm"
+                    : "bg-white text-slate-600 hover:bg-slate-100 border border-slate-200"
+                }`}
+              >
+                <GoogleIcon className="w-3.5 h-3.5" />
+                <span>Google ({googleReviews.length})</span>
+              </button>
+              <button
+                onClick={() => setPlatformFilter("facebook")}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
+                  platformFilter === "facebook"
+                    ? "bg-[#1877F2] text-white shadow-sm"
+                    : "bg-white text-slate-600 hover:bg-slate-100 border border-slate-200"
+                }`}
+              >
+                <FacebookIcon className="w-3.5 h-3.5" />
+                <span>Facebook ({facebookReviews.length})</span>
+              </button>
+            </div>
+          )}
 
         </div>
 
@@ -316,7 +319,7 @@ export default function TestimonialsSection() {
           }
         }
         .reviews-marquee {
-          animation: marqueeScroll 36s linear infinite;
+          animation: marqueeScroll 110s linear infinite;
         }
         .reviews-marquee:hover {
           animation-play-state: paused;
@@ -330,6 +333,14 @@ export default function TestimonialsSection() {
 // ---------------------------------------------------------------------------
 // GOOGLE REVIEW CARD COMPONENT (COMPACT MARQUEE FORMAT)
 // ---------------------------------------------------------------------------
+function getInitials(name: string): string {
+  const parts = name.trim().split(/\s+/);
+  if (parts.length >= 2) {
+    return (parts[0][0] + parts[1][0]).toUpperCase();
+  }
+  return name.slice(0, 2).toUpperCase();
+}
+
 function GoogleReviewCard({ review }: { review: Review }) {
   return (
     <div className="h-full bg-white rounded-2xl border border-slate-200/90 p-5 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-xl hover:border-blue-300 transition-all duration-300 flex flex-col justify-between group select-none">
@@ -338,11 +349,17 @@ function GoogleReviewCard({ review }: { review: Review }) {
         {/* Top Header: User Profile + Google Logo */}
         <div className="flex items-start justify-between gap-3 mb-2.5">
           <div className="flex items-center gap-3">
-            <img
-              src={review.avatar}
-              alt={review.name}
-              className="w-10 h-10 rounded-full object-cover border border-slate-200 shadow-2xs"
-            />
+            {review.avatar ? (
+              <img
+                src={review.avatar}
+                alt={review.name}
+                className="w-10 h-10 rounded-full object-cover border border-slate-200 shadow-2xs"
+              />
+            ) : (
+              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-600 to-cyan-500 text-white font-black text-xs flex items-center justify-center border border-blue-200 shadow-2xs shrink-0">
+                {getInitials(review.name)}
+              </div>
+            )}
             <div>
               <h4 className="text-sm font-bold text-slate-900 leading-tight group-hover:text-blue-600 transition-colors">
                 {review.name}

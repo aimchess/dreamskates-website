@@ -190,10 +190,10 @@ export default function OnlineCoachingPage() {
                         <SelectValue placeholder="Choose your level" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="beginner">Stage 01: Beginner (First-timer, balance & safe fall)</SelectItem>
-                        <SelectItem value="novice">Stage 02: Novice (Forward stride & heel braking)</SelectItem>
-                        <SelectItem value="intermediate">Stage 03: Intermediate (Parallel turns & crossovers)</SelectItem>
-                        <SelectItem value="competitive">Stage 04: Competitive / Rollercross (Speed & slalom)</SelectItem>
+                        <SelectItem value="beginner">Level 1: Beginner (First-timer, balance & safe fall)</SelectItem>
+                        <SelectItem value="novice">Level 2: Novice (Forward stride & heel braking)</SelectItem>
+                        <SelectItem value="intermediate">Level 3: Intermediate (Parallel turns & crossovers)</SelectItem>
+                        <SelectItem value="competitive">Inline Freestyle / Rollercross (Speed & slalom)</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>

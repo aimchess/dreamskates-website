@@ -77,27 +77,27 @@ const faqCategories: FAQCategory[] = [
       {
         question: "What makes DreamSkates Academy different from other schools?",
         answer:
-          "Established in Singapore in 2024 (UEN: 53497280B), DreamSkates combines certified NROC & SRF coaching standards with a structured 4-stage progression, small group ratios, and competitive pathways to the Singapore Rollersports Championships (SRSC).",
+          "Established in Singapore in 2024 (UEN: 53497280B), DreamSkates combines certified NROC & SRF coaching standards with a structured 3-level progression, small group ratios, and competitive pathways to the Singapore Rollersports Championships (SRSC).",
         highlight: "NROC & SRF Certified with SRSC Racing Pathways",
       },
       {
         question: "How quickly can a beginner learn to skate independently?",
         answer:
-          "Most learners achieve stable forward balance, stride control, and safe heel braking within 3 to 5 sessions through our step-by-step zero-fear methodology.",
+          "Most learners achieve stable forward balance, stride control, and safe heel braking within 3 to 5 sessions through our step-by-step methodology, where safety is our top priority.",
         highlight: "Independent glides in 3 to 5 sessions",
       },
       {
         question: "Are classes suitable for adults with zero sports background?",
         answer:
-          "Yes! We have dedicated adult-only beginner and intermediate batches where working adults learn at their own pace in a supportive, pressure-free environment.",
-        highlight: "Dedicated Adult Batches",
+          "Yes! We have dedicated adult-only beginner and intermediate lessons where working adults learn at their own pace in a supportive, pressure-free environment.",
+        highlight: "Dedicated Adult Lessons",
       },
     ],
   },
   {
     id: "safety",
     category: "Safety & Gear Protocol",
-    subtitle: "100% Zero-Fall-Fear Standards",
+    subtitle: "Safety Is Our Top Priority",
     icon: ShieldCheck,
     colorName: "coral",
     primaryColor: "#ff5b79",
@@ -123,19 +123,19 @@ const faqCategories: FAQCategory[] = [
       {
         question: "What protective equipment is required for training?",
         answer:
-          "Full protective gear is strictly mandatory: an impact-certified helmet, hard-shell wrist guards, elbow pads, and knee pads. Proper inline skates with working heel brakes are required for stages 1 and 2.",
+          "Full protective gear is strictly mandatory: an impact-certified helmet, hard-shell wrist guards, elbow pads, and knee pads. Proper inline skates with working heel brakes are required for levels 1 and 2.",
         highlight: "Helmet, Wrist, Elbow & Knee Pads Mandatory",
       },
       {
         question: "What happens if it rains during an outdoor session?",
         answer:
-          "In case of wet weather at outdoor park rinks, sessions are promptly rescheduled or moved to covered venues nearby to ensure skater safety on dry surfaces.",
-        highlight: "Prompt Rescheduling & Covered Backups",
+          "Lessons will continue in our indoor facility. Cancellation/rescheduling due to wet weather is not allowed.",
+        highlight: "Lessons rain or shine, cool and sheltered",
       },
       {
         question: "Are all DreamSkates instructors certified?",
         answer:
-          "Yes. Every instructor is certified under the National Registry of Coaches (NROC) and Singapore Rollersports Federation (SRF) guidelines, with active CPR & first aid training.",
+          "Yes. Every instructor is certified/trained by National Registry of Coaches (NROC) and Singapore Rollersports Federation (SRF), and trained in Standard First Aid + CPR & AED.",
         highlight: "NROC & SRF Certified with CPR / First Aid",
       },
     ],
@@ -143,7 +143,7 @@ const faqCategories: FAQCategory[] = [
   {
     id: "locations",
     category: "Locations & Schedule",
-    subtitle: "4 Premier Islandwide Hubs",
+    subtitle: "Jurong Lake Gardens Skatepark",
     icon: MapPin,
     colorName: "emerald",
     primaryColor: "#10b981",
@@ -163,26 +163,26 @@ const faqCategories: FAQCategory[] = [
       {
         question: "Where are training sessions held across Singapore?",
         answer:
-          "All our training sessions are held at our dedicated flagship grounds at Jurong Lake Gardens, featuring wide, smooth lakeside paths and sheltered pavilions.",
+          "All our training sessions are held at our dedicated indoor facility at Jurong Lake Gardens, with wide and smooth park connector paths and Singapore's largest outdoor skatepark at our doorstep.",
         highlight: "Jurong Lake Gardens Flagship Grounds",
       },
       {
         question: "Are weekend and weekday evening slots available?",
         answer:
-          "Yes! We offer Saturday and Sunday morning batches (popular with families), as well as weekday late-afternoon and evening slots for both kids and working adults.",
+          "Yes! We offer Saturday and Sunday morning lessons (popular with families), as well as weekday late-afternoon and evening slots for both kids and working adults.",
         highlight: "Weekend Mornings & Weekday Evenings",
       },
       {
         question: "Can students reschedule if their schedule changes?",
         answer:
-          "Yes. Students can easily manage and reschedule their sessions directly through the DreamSkates LMS Portal with advance notice before their scheduled class time.",
-        highlight: "Self-Service LMS Rescheduling",
+          "Students can reschedule to our next available group class time slot via WhatsApp, where our team can advise. Do note that requests must be made AT LEAST 24 HOURS IN ADVANCE as students and coaches are arranged in advance. Coaches' time is reserved for the class, so advance notice is required, or a $25 late cancellation fee applies.",
+        highlight: "24-Hour Advance WhatsApp Rescheduling",
       },
       {
         question: "What is the coach-to-student ratio per session?",
         answer:
-          "We maintain small, personalized ratios—typically 1 coach to 5–6 students for beginner gliders—ensuring close supervision and personalized correction.",
-        highlight: "Low 1:5 to 1:6 Coach Ratio",
+          "1 coach to 5 students for skaters of all levels - ensuring close supervision for safety and personalised feedback every session.",
+        highlight: "Low 1:5 Coach Ratio",
       },
     ],
   },
@@ -209,8 +209,8 @@ const faqCategories: FAQCategory[] = [
       {
         question: "Do we need our own skates and gear for the first trial session?",
         answer:
-          "If you own skates and pads, please bring them along! If you don't own equipment yet, let our team know when booking your trial and we will provide guidance on proper gear sizing or loaner sets where available.",
-        highlight: "Gear guidance & loaner options available",
+          "If you own skates and pads, please bring them along! If you don't own equipment yet, let our team know when booking your trial and we will fit you with protective gear and skates at no additional cost. Included in the trial lesson fee.",
+        highlight: "Free Rental Skates & Gear Included",
       },
       {
         question: "What should students wear to training?",
@@ -253,10 +253,10 @@ const faqCategories: FAQCategory[] = [
     dotColor: "bg-purple-600",
     items: [
       {
-        question: "Are certificates awarded upon completing curriculum stages?",
+        question: "Are certificates awarded upon completing curriculum levels?",
         answer:
-          "Yes! Skaters who successfully complete each of our 4 progressive stages receive official DreamSkates achievement certificates and skill badges recognized in Singapore rollersports.",
-        highlight: "Official 4-Stage Achievement Certificates",
+          "Yes! Skaters who successfully complete each of our 3 progressive levels receive official DreamSkates achievement certificates and skill badges recognized in Singapore rollersports.",
+        highlight: "Official Level Achievement Certificates",
       },
       {
         question: "Do you offer sibling discounts or multi-term packages?",
@@ -267,7 +267,7 @@ const faqCategories: FAQCategory[] = [
       {
         question: "What is the cancellation or rollover policy?",
         answer:
-          "Unused sessions due to medical reasons or pre-notified travel can be rolled over or made up in future batches with flexible validity periods.",
+          "Unused sessions due to medical reasons or pre-notified travel can be rolled over or made up in future lessons with flexible validity periods.",
         highlight: "Flexible Medical & Travel Rollovers",
       },
       {

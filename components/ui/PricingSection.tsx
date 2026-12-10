@@ -36,7 +36,7 @@ const plans: PricingPlan[] = [
     highlights: [
       "60-minute complete starter assessment",
       "Free rental skates & 6-piece safety gear",
-      "Zero-fear balance & fall recovery drills",
+      "Safety is our top priority: balance & fall recovery drills",
       "Instructor evaluation & syllabus placement"
     ],
     ctaLabel: "Book 1-Hour Trial",

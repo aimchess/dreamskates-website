@@ -568,10 +568,10 @@ export default function BookDemoModal() {
                       value={formData.experience}
                       onChange={(e) => setFormData({...formData, experience: e.target.value})}
                     >
-                      <option value="Beginner">Stage 01: Beginner (First-timer)</option>
-                      <option value="Intermediate">Stage 02: Intermediate (Can glide)</option>
-                      <option value="Advanced">Stage 03: Advanced (Turning &amp; Stride)</option>
-                      <option value="Competitive">Stage 04: Rollercross / Slalom</option>
+                      <option value="Beginner">Level 1: Beginner (First-timer)</option>
+                      <option value="Intermediate">Level 2: Intermediate (Can glide)</option>
+                      <option value="Advanced">Level 3: Advanced (Turning &amp; Stride)</option>
+                      <option value="Competitive">Inline Freestyle / Rollercross</option>
                     </select>
                   </div>
                 </div>

@@ -116,7 +116,7 @@ export default function HeroSection() {
 
             {/* Subtitle Value Proposition */}
             <p className="text-slate-300 text-sm sm:text-base md:text-lg font-medium max-w-xl mx-auto leading-relaxed drop-shadow-sm px-2">
-              NROC-certified coaching, zero-fear safety drills, and joyful confidence on wheels for all ages at Jurong Lake Gardens.
+              NROC-certified coaching where safety is our top priority, and joyful confidence on wheels for all ages at Jurong Lake Gardens.
             </p>
 
             {/* Dual Action Buttons */}

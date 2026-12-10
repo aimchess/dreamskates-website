@@ -232,7 +232,7 @@ export default function MissionVisionSection() {
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4 sm:gap-6 text-xs sm:text-sm font-bold text-slate-700">
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-blue-600 shrink-0" />
-              <span>Zero-Fear Fall Protocols</span>
+              <span>Safety Is Our Top Priority</span>
             </div>
             <div className="flex items-center gap-2">
               <Award className="w-4 h-4 text-blue-600 shrink-0" />

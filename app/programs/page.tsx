@@ -248,7 +248,7 @@ export default function ProgramsHubPage() {
                     </h2>
 
                     <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
-                      First-time skaters master upright stance, zero-fear safe falling, smooth glides, and reliable stops. Purpose-built slopes and weather-proof indoor/covered spaces make learning safe and enjoyable from day one.
+                      First-time skaters master upright stance, safe falling (safety is our top priority), smooth glides, and reliable stops. Purpose-built slopes and weather-proof indoor/covered spaces make learning safe and enjoyable from day one.
                     </p>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">

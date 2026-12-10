@@ -15,7 +15,7 @@ export default function TeamSection() {
     "Comprehensive 100% Protective Gear & Safe Fall Training",
     "Campus & Community Skate Group Mentorship (NTU Singapore)",
     "Outdoor Training Hub at Jurong Lake Gardens",
-    "Progressive 4-Stage Syllabus from Beginner to Competitive",
+    "Progressive 3-Level Syllabus from Beginner to Competitive",
     "Over 500+ Students Guided with Zero Injury Protocol",
     "Structured 1:1 and Small Group Interactive Workshops"
   ]

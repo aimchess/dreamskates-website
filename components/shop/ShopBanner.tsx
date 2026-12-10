@@ -86,7 +86,7 @@ export default function ShopBanner() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="text-slate-200 text-sm sm:text-base md:text-lg max-w-3xl mx-auto leading-relaxed mb-7 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] font-normal"
         >
-          Curated by Singapore&apos;s champion coaching team. From adjustable 4-size kids trainers to 110mm urban speed cruisers and CE-certified protective sets, skate with maximum speed, zero fear, and unmatched durability.
+          Curated by Singapore&apos;s champion coaching team. From adjustable 4-size kids trainers to 110mm urban speed cruisers and CE-certified protective sets, skate with maximum speed, confidence, and unmatched durability.
         </motion.p>
 
         {/* Quick Highlights Pill Row */}

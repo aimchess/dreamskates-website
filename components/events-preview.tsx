@@ -14,28 +14,28 @@ import {
 const programs = [
   {
     title: "Beginner",
-    level: "Stage 01",
+    level: "Level 01",
     icon: <ShieldCheck className="w-5 h-5 text-blue-600" />,
     bg: "bg-blue-50",
     topics: ["Balance and posture", "Basic movements", "Safe falling & recovery", "Starting and stopping", "Forward skating"]
   },
   {
     title: "Intermediate",
-    level: "Stage 02",
+    level: "Level 02",
     icon: <Activity className="w-5 h-5 text-amber-600" />,
     bg: "bg-amber-50",
     topics: ["Crossovers", "Turning techniques", "Speed control", "Backward skating", "Endurance drills"]
   },
   {
     title: "Advanced",
-    level: "Stage 03",
+    level: "Level 03",
     icon: <Zap className="w-5 h-5 text-emerald-600" />,
     bg: "bg-emerald-50",
     topics: ["Professional techniques", "Speed skating drills", "Advanced maneuvering", "Stamina training", "Competition prep"]
   },
   {
     title: "Competitive",
-    level: "Stage 04",
+    level: "Level 04",
     icon: <Trophy className="w-5 h-5 text-rose-600" />,
     bg: "bg-rose-50",
     topics: ["Race strategies", "Performance analysis", "Speed development", "Professional discipline", "Mental preparation"]
@@ -53,7 +53,7 @@ export default function TrainingCurriculum() {
             Our Training <span className="text-blue-600">Curriculum</span>
           </h2>
           <p className="text-slate-500 font-medium text-sm md:text-base">
-            From first steps to professional competitions, our structured 4-stage program ensures every student progresses safely and effectively.
+            From first steps to professional competitions, our structured 3-level program ensures every student progresses safely and effectively.
           </p>
         </div>
 

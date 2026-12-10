@@ -64,7 +64,7 @@ const CurriculumBanner: React.FC = () => {
         >
           <Layers className="w-3.5 h-3.5 text-cyan-400" />
           <span className="text-xs font-bold tracking-wide uppercase drop-shadow">
-            Progressive Pathway • <span className="text-cyan-300">4-Stage Mastery Roadmap</span>
+            Progressive Pathway • <span className="text-cyan-300">3-Level Mastery Roadmap</span>
           </span>
         </motion.div>
 
@@ -85,7 +85,7 @@ const CurriculumBanner: React.FC = () => {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="text-slate-100 text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed mb-8 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] font-medium"
         >
-          A professional 4-stage mastery program designed to take athletes from 
+          A professional 3-level mastery program designed to take athletes from 
           foundational basics to competitive speed and rollercross excellence.
         </motion.p>
 

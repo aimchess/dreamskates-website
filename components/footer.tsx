@@ -261,7 +261,7 @@ export function Footer() {
 
             {/* Short Academy Bio */}
             <p className="text-slate-300 text-xs sm:text-[13px] leading-relaxed font-normal max-w-sm">
-              Your premier inline skating &amp; roller sports academy in Singapore. Certified NROC &amp; SRF coaching, structured 4-stage progression, and zero-fall-fear safety for kids, teens, and adults.
+              Your premier inline skating &amp; roller sports academy in Singapore. Certified NROC &amp; SRF coaching, structured 3-level progression, where safety is our top priority for kids, teens, and adults.
             </p>
 
             {/* Contact Details with Circular Icon Badges (Matching reference) */}
@@ -458,10 +458,10 @@ export function Footer() {
                 </span>
               </div>
               <p className="text-[11px] leading-relaxed text-slate-300">
-                <strong className="text-slate-100 font-bold">Weekend Batches:</strong> Sat &amp; Sun: 8:00 AM – 7:30 PM
+                <strong className="text-slate-100 font-bold">Weekend Lessons:</strong> Sat &amp; Sun: 8:00 AM – 7:30 PM
               </p>
               <p className="text-[11px] leading-relaxed text-slate-300">
-                <strong className="text-slate-100 font-bold">Weekday Batches:</strong> Tue – Fri: 4:30 PM – 8:30 PM
+                <strong className="text-slate-100 font-bold">Weekday Lessons:</strong> Tue – Fri: 4:30 PM – 8:30 PM
               </p>
               <p className="text-[10px] text-slate-400 italic">
                 (Pre-booking required for trial classes)

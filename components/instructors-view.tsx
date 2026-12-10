@@ -82,7 +82,7 @@ const coachesList: CoachProfile[] = [
     rating: 5.0,
     specializations: [
       "Toddlers & Kids (Ages 4–10)",
-      "Zero-Fear Fall Drills",
+      "Safety-First Fall Drills",
       "Balance Games",
       "Confidence Building"
     ],
@@ -131,7 +131,7 @@ const coachesList: CoachProfile[] = [
     locations: "Jurong Lake Gardens Hub",
     rating: 5.0,
     specializations: [
-      "Adult Beginner Batches",
+      "Adult Beginner Lessons",
       "Joint-Friendly Posture",
       "Heel Braking Mastery",
       "PCN Cruising & Commuting"
@@ -302,7 +302,7 @@ export default function InstructorsView({ bannerVariant = "instructors" }: Instr
                     <strong className="text-slate-900 font-semibold"> Singapore Adult Figure Skating Competition</strong>, Vivien Siow established DreamSkates Academy out of a passion for athletic discipline, precision biomechanics, and outdoor agility.
                   </p>
                   <p>
-                    Honored as <strong className="text-slate-900 font-semibold">"Adult Skater of the Month"</strong> by <em>The Rink</em>, she founded DreamSkates to provide Singapore’s youth, teenagers, and adult learners with a structured, encouraging environment backed by NROC coaching standards and zero-fear fall safety protocols.
+                    Honored as <strong className="text-slate-900 font-semibold">"Adult Skater of the Month"</strong> by <em>The Rink</em>, she founded DreamSkates to provide Singapore’s youth, teenagers, and adult learners with a structured, encouraging environment backed by NROC coaching standards where safety is our top priority.
                   </p>
                 </div>
 
