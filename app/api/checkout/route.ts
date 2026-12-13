@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { CartItem } from "@/lib/types/product";
 import { createOrder } from "@/lib/orders-store";
+import { sendResendEmail, escapeHtml } from "@/lib/resend";
 
 export async function POST(req: Request) {
   try {
@@ -122,6 +123,33 @@ export async function POST(req: Request) {
         console.error("Failed to save order to store during Stripe checkout:", saveErr);
       }
 
+      const itemsListHtml = items
+        .map(
+          (i) =>
+            `<li>${escapeHtml(i.name)} × ${i.quantity} — S$ ${(i.price * i.quantity).toFixed(2)}</li>`
+        )
+        .join("");
+
+      await sendResendEmail({
+        subject: `New ${isTrial ? "Trial Booking" : "Order"} Checkout: ${customer?.name || "Customer"} (S$ ${Number(total || 0).toFixed(2)})`,
+        replyTo: customer?.email || undefined,
+        html: `
+          <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden;">
+            <div style="background: #0f172a; color: #ffffff; padding: 20px 24px;">
+              <h2 style="margin: 0; font-size: 18px;">New Checkout Initiated — DreamSkates Academy</h2>
+            </div>
+            <div style="padding: 24px; color: #1e293b; font-size: 14px; line-height: 1.6;">
+              <p><strong>Customer:</strong> ${escapeHtml(customer?.name || "Customer")}</p>
+              <p><strong>Email:</strong> ${escapeHtml(customer?.email || "N/A")}</p>
+              <p><strong>Phone:</strong> ${escapeHtml(customer?.phone || "N/A")}</p>
+              <p><strong>Total:</strong> S$ ${Number(total || 0).toFixed(2)}</p>
+              <p><strong>Items:</strong></p>
+              <ul>${itemsListHtml}</ul>
+            </div>
+          </div>
+        `,
+      });
+
       return NextResponse.json({
         url: session.url,
         sessionId: session.id,
@@ -151,6 +179,33 @@ export async function POST(req: Request) {
     } catch (saveErr) {
       console.error("Failed to save simulated order:", saveErr);
     }
+
+    const itemsListHtml = items
+      .map(
+        (i) =>
+          `<li>${escapeHtml(i.name)} × ${i.quantity} — S$ ${(i.price * i.quantity).toFixed(2)}</li>`
+      )
+      .join("");
+
+    await sendResendEmail({
+      subject: `New ${isTrial ? "Trial Booking" : "Order"} (${simulatedOrderId}): ${customer?.name || "Customer"}`,
+      replyTo: customer?.email || undefined,
+      html: `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden;">
+          <div style="background: #0f172a; color: #ffffff; padding: 20px 24px;">
+            <h2 style="margin: 0; font-size: 18px;">New Order / Booking (${escapeHtml(simulatedOrderId)})</h2>
+          </div>
+          <div style="padding: 24px; color: #1e293b; font-size: 14px; line-height: 1.6;">
+            <p><strong>Customer:</strong> ${escapeHtml(customer?.name || "Customer")}</p>
+            <p><strong>Email:</strong> ${escapeHtml(customer?.email || "N/A")}</p>
+            <p><strong>Phone:</strong> ${escapeHtml(customer?.phone || "N/A")}</p>
+            <p><strong>Total:</strong> S$ ${Number(total || 0).toFixed(2)}</p>
+            <p><strong>Items:</strong></p>
+            <ul>${itemsListHtml}</ul>
+          </div>
+        </div>
+      `,
+    });
     
     return NextResponse.json({
       url: `${appUrl}/shop/success?order_id=${simulatedOrderId}&simulated=true${isTrial ? "&type=trial" : ""}`,

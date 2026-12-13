@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { neon } from "@neondatabase/serverless";
 import crypto from "crypto";
+import { sendResendEmail, escapeHtml } from "@/lib/resend";
 
 const PLATFORM_API_URL = process.env.PLATFORM_API_URL || process.env.NEXT_PUBLIC_PLATFORM_API_URL || "https://mmos-platform.vercel.app";
 const PLATFORM_DATABASE_URL = process.env.PLATFORM_DATABASE_URL;
@@ -307,12 +308,42 @@ export async function POST(req: NextRequest) {
       }).catch(() => {});
     } catch (_) {}
 
+    const formattedDate = classDate || new Date().toISOString().split("T")[0];
+    const coachText = bookingResult?.coachName || coachName || "Assigned by LMS";
+    const centreText = bookingResult?.centreName || centreName;
+
+    // --------------------------------------------------------------------------
+    // Email Notification via Resend
+    // --------------------------------------------------------------------------
+    await sendResendEmail({
+      subject: `New Trial Class Booking: ${studentName} (${formattedDate} at ${time})`,
+      replyTo: parentEmail || undefined,
+      html: `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden;">
+          <div style="background: #0f172a; color: #ffffff; padding: 20px 24px;">
+            <h2 style="margin: 0; font-size: 18px;">New Trial Class Booking — DreamSkates Academy</h2>
+          </div>
+          <div style="padding: 24px; color: #1e293b; font-size: 14px; line-height: 1.6;">
+            <table style="width: 100%; border-collapse: collapse;">
+              <tr><td style="padding: 6px 0; font-weight: bold; width: 150px;">Student Name:</td><td>${escapeHtml(studentName)}</td></tr>
+              <tr><td style="padding: 6px 0; font-weight: bold;">Parent / Guardian:</td><td>${escapeHtml(parentName || "N/A")}</td></tr>
+              <tr><td style="padding: 6px 0; font-weight: bold;">Phone / WhatsApp:</td><td>${escapeHtml(parentPhone)}</td></tr>
+              <tr><td style="padding: 6px 0; font-weight: bold;">Email:</td><td>${escapeHtml(parentEmail || "N/A")}</td></tr>
+              <tr><td style="padding: 6px 0; font-weight: bold;">Age / Level:</td><td>${escapeHtml(age || "N/A")} yrs · ${escapeHtml(experience)}</td></tr>
+              <tr><td style="padding: 6px 0; font-weight: bold;">Centre:</td><td>${escapeHtml(centreText)}</td></tr>
+              <tr><td style="padding: 6px 0; font-weight: bold;">Session:</td><td>${escapeHtml(day)} at ${escapeHtml(time)} (${escapeHtml(formattedDate)})</td></tr>
+              <tr><td style="padding: 6px 0; font-weight: bold;">Coach:</td><td>${escapeHtml(coachText)}</td></tr>
+              <tr><td style="padding: 6px 0; font-weight: bold;">Notes:</td><td>${escapeHtml(notes || "None")}</td></tr>
+              <tr><td style="padding: 6px 0; font-weight: bold;">Sync Status:</td><td>${escapeHtml(syncMethod)}</td></tr>
+            </table>
+          </div>
+        </div>
+      `,
+    });
+
     // --------------------------------------------------------------------------
     // WhatsApp URL for instant client confirmation
     // --------------------------------------------------------------------------
-    const formattedDate = classDate || new Date().toISOString().split("T")[0];
-    const coachText = bookingResult?.coachName || coachName;
-    const centreText = bookingResult?.centreName || centreName;
 
     const whatsappMessage =
       `*New Trial Class Booking - DreamSkates Academy Singapore*%0A` +
