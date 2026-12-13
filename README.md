@@ -10,7 +10,6 @@ Official website for **DreamSkates Academy Singapore** (UEN: `53497280B`), Singa
   - Instagram: `@dreamskatesacademy`
   - TikTok: `@dreamskatesacademy`
   - Linktree: `linktr.ee/dreamskatesacademy`
-
 ## Technology Stack
 - Next.js 15+ (App Router)
 - React 19
