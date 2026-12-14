@@ -75,7 +75,7 @@ export default function Level2Banner() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-3xl sm:text-5xl md:text-6xl font-black text-white leading-[1.05] uppercase italic tracking-tight mb-5 drop-shadow-[0_4px_18px_rgba(0,0,0,0.9)]"
         >
-          LEVEL 2: <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-400 drop-shadow-[0_2px_14px_rgba(56,189,248,0.5)]">AGILITY</span> &amp; REVERSE
+          LEVEL 2: <span className="inline-block pr-2 sm:pr-3 text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-400 drop-shadow-[0_2px_14px_rgba(56,189,248,0.5)]">AGILITY</span> &amp; REVERSE
         </motion.h1>
 
         {/* Center Subtitle / Description */}

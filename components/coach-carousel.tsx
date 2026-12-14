@@ -61,7 +61,7 @@ export default function CoachCarousel() {
           </div>
           
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 uppercase italic tracking-tight leading-tight">
-            MEET OUR <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-sky-500 to-cyan-500">COACHES</span>
+            MEET OUR <span className="inline-block pr-2 sm:pr-3 text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-sky-500 to-cyan-500">COACHES</span>
           </h2>
           <p className="text-slate-500 text-sm sm:text-base mt-2 font-medium">
             Patient, dedicated instructors passionate about guiding every skater step by step.

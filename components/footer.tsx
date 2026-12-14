@@ -261,7 +261,7 @@ export function Footer() {
 
             {/* Short Academy Bio */}
             <p className="text-slate-300 text-xs sm:text-[13px] leading-relaxed font-normal max-w-sm">
-              Your premier inline skating &amp; roller sports academy in Singapore. Certified NROC &amp; SRF coaching, structured 3-level progression, where safety is our top priority for kids, teens, and adults.
+              Your premier inline skating academy in Lakeside, Singapore. Certified NROC coaches and structured progression pathways, where safety is our top priority for kids, teens, and adults alike.
             </p>
 
             {/* Contact Details with Circular Icon Badges (Matching reference) */}

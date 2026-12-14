@@ -75,7 +75,7 @@ export default function ProgramsHubPage() {
           </div>
 
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-black uppercase italic tracking-tight leading-tight mb-4">
-            ACADEMY <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-cyan-400">PROGRAMMES</span>
+            ACADEMY <span className="inline-block pr-2 sm:pr-4 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-cyan-400">PROGRAMMES</span>
           </h1>
 
           <p className="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto font-medium mb-6 leading-relaxed">
@@ -595,7 +595,7 @@ export default function ProgramsHubPage() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
                   <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100">
                     <h4 className="font-bold text-slate-900 text-sm mb-1">Inline Skating • Dreamskates Academy</h4>
-                    <p className="text-xs text-slate-500">Balance, forward glide, safe falling techniques, and basic turns.</p>
+                    <p className="text-xs text-slate-500">Forward glide, safe falling, braking techniques, and basic turns. (Kids will be grouped by skating proficiency, so non-beginners are welcome!)</p>
                   </div>
                   <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100">
                     <h4 className="font-bold text-slate-900 text-sm mb-1">Skateboarding • United Skates</h4>
@@ -679,7 +679,7 @@ export default function ProgramsHubPage() {
                 </div>
 
                 <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
-                  Celebrate the holiday season on wheels! Skaters dressed in festive costumes glide through illuminated waterfront park trails, accompanied by upbeat holiday tunes, glowing LED wheel displays, and Santa cheer. Suitable for parents, kids, and youth skaters.
+                  Celebrate the holiday season on wheels! Skaters dressed in festive costumes glide through Singapore&apos;s iconic skyline, with best-dressed prizes to be won.
                 </p>
 
                 {/* Christmas Adventure Video */}

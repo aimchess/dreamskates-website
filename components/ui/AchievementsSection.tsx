@@ -2,8 +2,23 @@
 
 import React from "react";
 
-// Images 1 to 24.webp
-const galleryImages = Array.from({ length: 24 }, (_, i) => `/${i + 1}.webp`);
+// Updated Dream Gallery photos (current Jurong Lake Gardens indoor/outdoor facility & events)
+const galleryImages = [
+  "/gallery/gallery-4.jpg",
+  "/gallery/gallery-2.jpg",
+  "/gallery/gallery-7.jpg",
+  "/gallery/gallery-5.jpg",
+  "/indoor-rink.jpg",
+  "/gallery/gallery-3.jpg",
+  "/gallery/gallery-6.jpg",
+  "/indoor-students.jpg",
+  "/gallery/gallery-8.jpg",
+  "/why-choose-family.jpg",
+  "/gallery/gallery-1.jpg",
+  "/shop-front.jpg",
+  "/pricing-cover.jpg",
+  "/srsc-speed-slalom-photo.jpeg",
+];
 
 export default function ChampionsGallery() {
   // Duplicate array for seamless infinite marquee loop
@@ -33,7 +48,7 @@ export default function ChampionsGallery() {
             >
               <img
                 src={src}
-                alt={`DreamSkates Gallery ${(index % 24) + 1}`}
+                alt={`DreamSkates Gallery ${(index % galleryImages.length) + 1}`}
                 loading="lazy"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
@@ -50,7 +65,7 @@ export default function ChampionsGallery() {
             >
               <img
                 src={src}
-                alt={`DreamSkates Gallery Duplicate ${(index % 24) + 1}`}
+                alt={`DreamSkates Gallery Duplicate ${(index % galleryImages.length) + 1}`}
                 loading="lazy"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />

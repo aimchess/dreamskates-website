@@ -236,7 +236,7 @@ export default function InstructorsView({ bannerVariant = "instructors" }: Instr
               <div className="lg:col-span-5 relative">
                 <div className="relative rounded-3xl overflow-hidden aspect-[4/5] bg-slate-900 shadow-2xl border-4 border-white group">
                   <Image
-                    src="/vivien-siow.png"
+                    src="/vivien-temp.jpg"
                     alt="Vivien Siow - Founder of DreamSkates Academy Singapore"
                     fill
                     sizes="(max-width: 1024px) 100vw, 480px"

@@ -21,7 +21,7 @@ const founders: Founder[] = [
   {
     name: "Vivien Siow",
     role: "Co-Founder & Head Coach",
-    image: "/vivien-siow.png",
+    image: "/vivien-temp.jpg",
     bio: "With 10+ years of experience in inline skating and sports coaching (since 2016), Vivien combines competitive excellence with a passion for nurturing skaters of all levels. With her background in competitive figure skating (Singapore National Figure Skating Championships 2022 & 2023), she breaks down balance, edge control, and biomechanics into clear, simple steps on wheels. Vivien is an NROC SG-Coach Level 1 certified coach with Basic First Aid (CPR + AED) certification, dedicated to helping learners of all ages overcome fear and build lasting confidence."
   },
   {
@@ -68,7 +68,7 @@ export default function FounderSection() {
             ========================================================================= */}
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 uppercase italic tracking-tight leading-tight">
-            MEET THE <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-sky-500 to-cyan-500">FOUNDERS</span>
+            MEET THE <span className="inline-block pr-2 sm:pr-3 text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-sky-500 to-cyan-500">FOUNDERS</span>
           </h2>
           <p className="text-slate-500 text-sm sm:text-base mt-2 font-medium">
             Dedicated leadership guiding every skater’s journey at Jurong Lake Gardens.

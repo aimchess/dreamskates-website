@@ -59,7 +59,7 @@ const PricingBanner: React.FC = () => {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white leading-[1.05] uppercase italic tracking-tight mb-4 drop-shadow-[0_4px_18px_rgba(0,0,0,0.9)]"
         >
-          ACADEMY <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-cyan-400 drop-shadow-[0_2px_14px_rgba(56,189,248,0.5)]">PRICING</span>
+          ACADEMY <span className="inline-block pr-2 sm:pr-4 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-cyan-400 drop-shadow-[0_2px_14px_rgba(56,189,248,0.5)]">PRICING</span>
         </motion.h1>
 
         {/* Center Subtitle / Description */}

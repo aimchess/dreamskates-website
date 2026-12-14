@@ -109,7 +109,7 @@ export default function HeroSection() {
             {/* Main Title: Dream to skate? Join Dreamskates */}
             <h1 className="text-4xl sm:text-6xl md:text-7xl font-black text-white tracking-tight uppercase italic leading-[1.08] drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
               Dream to skate? <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-cyan-300 drop-shadow-[0_0_35px_rgba(56,189,248,0.7)]">
+              <span className="inline-block pr-2 sm:pr-4 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-cyan-300 drop-shadow-[0_0_35px_rgba(56,189,248,0.7)]">
                 Join Dreamskates
               </span>
             </h1>
