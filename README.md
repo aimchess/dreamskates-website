@@ -16,7 +16,6 @@ Official website for **DreamSkates Academy Singapore** (UEN: `53497280B`), Singa
 - Tailwind CSS
 - Lucide React icons
 - Framer Motion
-
 ## Getting Started
 ```bash
 npm install
