@@ -55,10 +55,19 @@ const AboutBanner: React.FC = () => {
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6 }}
-          className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white leading-[1.05] uppercase italic tracking-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]"
+          className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white leading-[1.05] uppercase italic tracking-tight mb-4 drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]"
         >
           ABOUT <span className="inline-block pr-2 sm:pr-4 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-cyan-400 drop-shadow-[0_2px_14px_rgba(56,189,248,0.5)]">US</span>
         </motion.h1>
+
+        <motion.p 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="text-slate-100 text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] font-medium"
+        >
+          The only indoor skate school in the west of Singapore. Lessons rain or shine at Jurong Lake Gardens, a short walk from Lakeside MRT.
+        </motion.p>
       </div>
 
       {/* =========================================================================

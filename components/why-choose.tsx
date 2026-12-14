@@ -71,9 +71,9 @@ export default function WhyChooseUsSection() {
           <div className={`lg:hidden relative flex justify-center mb-6 transition-all duration-1000 ${isMounted ? 'scale-100 opacity-100' : 'scale-90 opacity-0'}`}>
             <div className="relative w-full max-w-[340px] rounded-3xl overflow-hidden border-4 border-white shadow-xl bg-slate-950">
               <img 
-                src="/1.png" 
-                alt="DreamSkates Academy Pro Inline Skate" 
-                className="w-full h-auto object-cover" 
+                src="/why-choose-family.jpg" 
+                alt="Family Inline Skating at DreamSkates Academy Singapore" 
+                className="w-full h-[300px] object-cover object-center" 
               />
             </div>
           </div>
