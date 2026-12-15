@@ -131,22 +131,9 @@ const TRAINING_HUBS = [
   "Home Delivery (Merchandise Only)",
 ];
 
-const DEFAULT_LMS_SLOTS = [
-  { id: "sat-10", day: "Sat", dayFull: "Saturday", time: "10:00", label: "Saturday • 10:00 AM" },
-  { id: "sat-11", day: "Sat", dayFull: "Saturday", time: "11:00", label: "Saturday • 11:00 AM" },
-  { id: "sat-13", day: "Sat", dayFull: "Saturday", time: "13:00", label: "Saturday • 1:00 PM" },
-  { id: "sat-14", day: "Sat", dayFull: "Saturday", time: "14:00", label: "Saturday • 2:00 PM" },
-  { id: "sat-15", day: "Sat", dayFull: "Saturday", time: "15:00", label: "Saturday • 3:00 PM" },
-  { id: "sat-16", day: "Sat", dayFull: "Saturday", time: "16:00", label: "Saturday • 4:00 PM" },
-  { id: "sun-10", day: "Sun", dayFull: "Sunday", time: "10:00", label: "Sunday • 10:00 AM" },
-  { id: "sun-11", day: "Sun", dayFull: "Sunday", time: "11:00", label: "Sunday • 11:00 AM" },
-  { id: "sun-13", day: "Sun", dayFull: "Sunday", time: "13:00", label: "Sunday • 1:00 PM" },
-  { id: "sun-14", day: "Sun", dayFull: "Sunday", time: "14:00", label: "Sunday • 2:00 PM" },
-  { id: "sun-15", day: "Sun", dayFull: "Sunday", time: "15:00", label: "Sunday • 3:00 PM" },
-  { id: "mon-17", day: "Mon", dayFull: "Monday", time: "17:00", label: "Monday • 5:00 PM" },
-  { id: "tue-16", day: "Tue", dayFull: "Tuesday", time: "16:00", label: "Tuesday • 4:00 PM" },
-  { id: "tue-17", day: "Tue", dayFull: "Tuesday", time: "17:00", label: "Tuesday • 5:00 PM" },
-];
+import { ALL_TRIAL_SLOTS, TRIAL_TIMES_BY_DAY, formatTimeTo12Hour } from "@/lib/trial-schedule";
+
+const DEFAULT_LMS_SLOTS = ALL_TRIAL_SLOTS;
 
 function getNextSaturdayString() {
   const d = new Date();
@@ -174,42 +161,10 @@ function getDayDetails(dateStr: string) {
   return { dayFull, dayShort, formattedLabel };
 }
 
-function formatTimeTo12Hour(timeStr: string) {
-  if (!timeStr) return "";
-  const [hStr, mStr] = timeStr.split(":");
-  const h = parseInt(hStr, 10);
-  const ampm = h >= 12 ? "PM" : "AM";
-  const dh = h % 12 || 12;
-  return `${dh}:${mStr || "00"} ${ampm}`;
-}
-
-function getAvailableTimesForDate(dateStr: string, allSlots: any[]) {
+function getAvailableTimesForDate(dateStr: string, _allSlots: any[]) {
   const { dayShort, dayFull } = getDayDetails(dateStr);
-  const matched = (allSlots || []).filter(
-    (s) => s.day?.toLowerCase() === dayShort.toLowerCase() ||
-           s.dayFull?.toLowerCase().startsWith(dayShort.toLowerCase())
-  );
-
-  if (matched.length > 0) {
-    const seen = new Set<string>();
-    const times: { time: string; label: string; dayFull: string; day: string }[] = [];
-    matched.forEach((s) => {
-      if (!seen.has(s.time)) {
-        seen.add(s.time);
-        times.push({
-          time: s.time,
-          label: formatTimeTo12Hour(s.time),
-          dayFull: s.dayFull || s.day,
-          day: s.day,
-        });
-      }
-    });
-    times.sort((a, b) => a.time.localeCompare(b.time));
-    return times;
-  }
-
-  const defaultTimes = ["15:00", "16:00", "17:00", "18:00"];
-  return defaultTimes.map((t) => ({
+  const allowedTimes = TRIAL_TIMES_BY_DAY[dayShort] || [];
+  return allowedTimes.map((t) => ({
     time: t,
     label: formatTimeTo12Hour(t),
     dayFull,
@@ -655,9 +610,7 @@ ${formData.notes ? `• Notes: ${formData.notes}` : ""}`;
                         const newDate = e.target.value;
                         setTrialDate(newDate);
                         const times = getAvailableTimesForDate(newDate, availableSlots);
-                        if (times.length > 0) {
-                          setSelectedSlot(times[0]);
-                        }
+                        setSelectedSlot(times.length > 0 ? times[0] : null);
                       }}
                       className="bg-slate-50 border-slate-200 text-slate-900 rounded-xl font-bold text-xs"
                     />
@@ -667,27 +620,39 @@ ${formData.notes ? `• Notes: ${formData.notes}` : ""}`;
                     <span className="text-[10px] font-black uppercase tracking-wider text-slate-500 block mb-2">
                       Select Available Time Slot for {getDayDetails(trialDate).dayFull}:
                     </span>
-                    <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
-                      {getAvailableTimesForDate(trialDate, availableSlots).map((slot) => {
-                        const isSelected = selectedSlot?.time === slot.time;
+                    {(() => {
+                      const times = getAvailableTimesForDate(trialDate, availableSlots);
+                      if (times.length === 0) {
                         return (
-                          <button
-                            key={slot.time}
-                            type="button"
-                            onClick={() => setSelectedSlot(slot)}
-                            className={`py-2 px-3 rounded-xl border text-center transition-all cursor-pointer ${
-                              isSelected
-                                ? "bg-blue-600 border-blue-600 text-white shadow-sm ring-2 ring-blue-500/20 font-black"
-                                : "bg-slate-50 border-slate-200 text-slate-800 hover:bg-slate-100 font-bold"
-                            }`}
-                          >
-                            <span className="text-xs font-black block">
-                              {slot.label}
-                            </span>
-                          </button>
+                          <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold text-center">
+                            We are CLOSED on Mondays. Please select another date (Tuesday – Sunday).
+                          </div>
                         );
-                      })}
-                    </div>
+                      }
+                      return (
+                        <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                          {times.map((slot) => {
+                            const isSelected = selectedSlot?.time === slot.time;
+                            return (
+                              <button
+                                key={slot.time}
+                                type="button"
+                                onClick={() => setSelectedSlot(slot)}
+                                className={`py-2 px-3 rounded-xl border text-center transition-all cursor-pointer ${
+                                  isSelected
+                                    ? "bg-blue-600 border-blue-600 text-white shadow-sm ring-2 ring-blue-500/20 font-black"
+                                    : "bg-slate-50 border-slate-200 text-slate-800 hover:bg-slate-100 font-bold"
+                                }`}
+                              >
+                                <span className="text-xs font-black block">
+                                  {slot.label}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      );
+                    })()}
                   </div>
                 </div>
               ) : (

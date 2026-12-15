@@ -17,24 +17,10 @@ import {
   PackageCheck
 } from "lucide-react";
 import { useDemoModal } from "@/context/DemoContext";
+import { ALL_TRIAL_SLOTS, TRIAL_TIMES_BY_DAY, formatTimeTo12Hour } from "@/lib/trial-schedule";
 
-// Fallback LMS slots if fetch is pending
-const DEFAULT_LMS_SLOTS = [
-  { id: "sat-10", day: "Sat", dayFull: "Saturday", time: "10:00", label: "Saturday • 10:00 AM", remaining: 8 },
-  { id: "sat-11", day: "Sat", dayFull: "Saturday", time: "11:00", label: "Saturday • 11:00 AM", remaining: 9 },
-  { id: "sat-13", day: "Sat", dayFull: "Saturday", time: "13:00", label: "Saturday • 1:00 PM", remaining: 8 },
-  { id: "sat-14", day: "Sat", dayFull: "Saturday", time: "14:00", label: "Saturday • 2:00 PM", remaining: 7 },
-  { id: "sat-15", day: "Sat", dayFull: "Saturday", time: "15:00", label: "Saturday • 3:00 PM", remaining: 6 },
-  { id: "sat-16", day: "Sat", dayFull: "Saturday", time: "16:00", label: "Saturday • 4:00 PM", remaining: 7 },
-  { id: "sun-10", day: "Sun", dayFull: "Sunday", time: "10:00", label: "Sunday • 10:00 AM", remaining: 8 },
-  { id: "sun-11", day: "Sun", dayFull: "Sunday", time: "11:00", label: "Sunday • 11:00 AM", remaining: 7 },
-  { id: "sun-13", day: "Sun", dayFull: "Sunday", time: "13:00", label: "Sunday • 1:00 PM", remaining: 9 },
-  { id: "sun-14", day: "Sun", dayFull: "Sunday", time: "14:00", label: "Sunday • 2:00 PM", remaining: 6 },
-  { id: "sun-15", day: "Sun", dayFull: "Sunday", time: "15:00", label: "Sunday • 3:00 PM", remaining: 10 },
-  { id: "mon-17", day: "Mon", dayFull: "Monday", time: "17:00", label: "Monday • 5:00 PM", remaining: 8 },
-  { id: "tue-16", day: "Tue", dayFull: "Tuesday", time: "16:00", label: "Tuesday • 4:00 PM", remaining: 8 },
-  { id: "tue-17", day: "Tue", dayFull: "Tuesday", time: "17:00", label: "Tuesday • 5:00 PM", remaining: 6 },
-];
+// Fallback LMS slots matching the official weekly trial schedule
+const DEFAULT_LMS_SLOTS = ALL_TRIAL_SLOTS;
 
 function getNextSaturdayString() {
   const d = new Date();
@@ -62,41 +48,10 @@ function getDayDetails(dateStr: string) {
   return { dayFull, dayShort, formattedLabel };
 }
 
-function formatTimeTo12Hour(timeStr: string) {
-  if (!timeStr) return "";
-  const [hStr, mStr] = timeStr.split(":");
-  const h = parseInt(hStr, 10);
-  const ampm = h >= 12 ? "PM" : "AM";
-  const dh = h % 12 || 12;
-  return `${dh}:${mStr || "00"} ${ampm}`;
-}
-
-function getAvailableTimesForDate(dateStr: string, allSlots: any[]) {
+function getAvailableTimesForDate(dateStr: string, _allSlots: any[]) {
   const { dayShort } = getDayDetails(dateStr);
-  const matched = (allSlots || []).filter(
-    (s) => s.day?.toLowerCase() === dayShort.toLowerCase() ||
-           s.dayFull?.toLowerCase().startsWith(dayShort.toLowerCase())
-  );
-
-  if (matched.length > 0) {
-    const seen = new Set<string>();
-    const times: { time: string; label: string }[] = [];
-    matched.forEach((s) => {
-      if (!seen.has(s.time)) {
-        seen.add(s.time);
-        times.push({
-          time: s.time,
-          label: formatTimeTo12Hour(s.time),
-        });
-      }
-    });
-    times.sort((a, b) => a.time.localeCompare(b.time));
-    return times;
-  }
-
-  // Weekday fallback slots when no regular group slot is scheduled
-  const defaultTimes = ["15:00", "16:00", "17:00", "18:00"];
-  return defaultTimes.map((t) => ({
+  const allowedTimes = TRIAL_TIMES_BY_DAY[dayShort] || [];
+  return allowedTimes.map((t) => ({
     time: t,
     label: formatTimeTo12Hour(t),
   }));
@@ -162,7 +117,7 @@ export default function BookDemoModal() {
               const { dayFull, dayShort } = getDayDetails(prev.classDate);
               const times = getAvailableTimesForDate(prev.classDate, data.slots);
               const isCurrentTimeValid = times.some((t) => t.time === prev.time);
-              const selectedTime = isCurrentTimeValid ? prev.time : (times[0]?.time || "10:00");
+              const selectedTime = isCurrentTimeValid ? prev.time : (times[0]?.time || "");
               return {
                 ...prev,
                 day: dayFull,
@@ -187,7 +142,7 @@ export default function BookDemoModal() {
     const { dayFull, dayShort } = getDayDetails(newDate);
     const times = getAvailableTimesForDate(newDate, availableSlots);
     const isCurrentTimeValid = times.some((t) => t.time === formData.time);
-    const nextTime = isCurrentTimeValid ? formData.time : (times[0]?.time || "10:00");
+    const nextTime = isCurrentTimeValid ? formData.time : (times[0]?.time || "");
 
     setFormData((prev) => ({
       ...prev,
@@ -621,27 +576,39 @@ export default function BookDemoModal() {
                       </span>
                     )}
                   </div>
-                  <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
-                    {getAvailableTimesForDate(formData.classDate, availableSlots).map((slot) => {
-                      const isSelected = formData.time === slot.time;
+                  {(() => {
+                    const times = getAvailableTimesForDate(formData.classDate, availableSlots);
+                    if (times.length === 0) {
                       return (
-                        <button
-                          key={slot.time}
-                          type="button"
-                          onClick={() => handleTimeSelect(slot.time)}
-                          className={`py-2.5 px-3 rounded-xl text-center transition-all border cursor-pointer ${
-                            isSelected
-                              ? "bg-blue-600 text-white border-blue-600 shadow-md font-black ring-2 ring-blue-500/30 scale-[1.02]"
-                              : "bg-white hover:bg-blue-50/70 text-slate-800 border-slate-200 font-bold hover:border-blue-300"
-                          }`}
-                        >
-                          <span className="text-xs sm:text-sm font-extrabold block">
-                            {slot.label}
-                          </span>
-                        </button>
+                        <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold text-center">
+                          We are CLOSED on Mondays. Please select another date (Tuesday – Sunday) to view available trial timeslots.
+                        </div>
                       );
-                    })}
-                  </div>
+                    }
+                    return (
+                      <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                        {times.map((slot) => {
+                          const isSelected = formData.time === slot.time;
+                          return (
+                            <button
+                              key={slot.time}
+                              type="button"
+                              onClick={() => handleTimeSelect(slot.time)}
+                              className={`py-2.5 px-3 rounded-xl text-center transition-all border cursor-pointer ${
+                                isSelected
+                                  ? "bg-blue-600 text-white border-blue-600 shadow-md font-black ring-2 ring-blue-500/30 scale-[1.02]"
+                                  : "bg-white hover:bg-blue-50/70 text-slate-800 border-slate-200 font-bold hover:border-blue-300"
+                              }`}
+                            >
+                              <span className="text-xs sm:text-sm font-extrabold block">
+                                {slot.label}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    );
+                  })()}
                   <p className="text-[10px] text-slate-400 mt-1.5">
                     * Certified NROC coaches are allocated automatically by the LMS for your session.
                   </p>
@@ -834,7 +801,7 @@ export default function BookDemoModal() {
               <div className="pt-1">
                 <button
                   type="submit"
-                  disabled={isSubmitting}
+                  disabled={isSubmitting || !formData.time}
                   className="w-full bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-black py-3.5 sm:py-4 rounded-2xl transition-all duration-300 disabled:opacity-60 flex items-center justify-center gap-2.5 uppercase italic tracking-wider shadow-xl shadow-blue-500/25 active:scale-[0.99] cursor-pointer text-xs sm:text-sm group"
                 >
                   {isSubmitting ? (
