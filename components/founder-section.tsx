@@ -21,13 +21,13 @@ const founders: Founder[] = [
   {
     name: "Vivien Siow",
     role: "Co-Founder & Head Coach",
-    image: "/vivien-temp.jpg",
+    image: "/coach-vivien.jpg",
     bio: "With 10+ years of experience in inline skating and sports coaching (since 2016), Vivien combines competitive excellence with a passion for nurturing skaters of all levels. With her background in competitive figure skating (Singapore National Figure Skating Championships 2022 & 2023), she breaks down balance, edge control, and biomechanics into clear, simple steps on wheels. Vivien is an NROC SG-Coach Level 1 certified coach with Basic First Aid (CPR + AED) certification, dedicated to helping learners of all ages overcome fear and build lasting confidence."
   },
   {
     name: "Leonard Tan",
     role: "Co-Founder & Head Coach",
-    image: "/leonardo.jpeg",
+    image: "/coach-leonard.jpg",
     bio: "Tapping on his 10+ years of experience in inline skating and sports coaching (since 2016), Leonard leads the coaching team at Dreamskates Academy, ensuring consistent high-quality coaching by all instructors. As a NROC SG-Coach Level 1 and Basic First Aid (CPR + AED) certified coach, he is committed to fostering a safe, structured, and encouraging environment—guiding young learners to adults as they master the fundamentals at their own pace."
   }
 ];

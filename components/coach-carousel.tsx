@@ -20,7 +20,7 @@ const coachesData: Coach[] = [
     role: "Inline Skating Coach",
     experience: "2 Years Coaching Experience",
     specialty: "Recreational slalom skater",
-    image: "/coach-jingyi.jpeg",
+    image: "/coach-jingyi.jpg",
   },
   {
     id: 2,
@@ -28,7 +28,7 @@ const coachesData: Coach[] = [
     role: "Inline Skating Coach",
     experience: "1 Year Coaching Experience",
     specialty: "Competitive slalom skater",
-    image: "/11.webp",
+    image: "/coach-jiahui.jpg",
   },
   {
     id: 3,
@@ -36,7 +36,7 @@ const coachesData: Coach[] = [
     role: "Inline Skating Coach",
     experience: "1 Year Coaching Experience",
     specialty: "Recreational inline freestyle skater",
-    image: "/17.webp",
+    image: "/coach-sweehao.jpg",
   },
   {
     id: 4,
@@ -44,7 +44,7 @@ const coachesData: Coach[] = [
     role: "Inline Skating Coach",
     experience: "1 Year Coaching Experience",
     specialty: "Recreational inline freestyle skater",
-    image: "/18.webp",
+    image: "/coach-yingzheng.jpg",
   },
 ];
 
