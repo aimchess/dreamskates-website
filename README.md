@@ -14,6 +14,7 @@ Official website for **DreamSkates Academy Singapore** (UEN: `53497280B`), Singa
 - Next.js 15+ (App Router)
 - React 19
 - Tailwind CSS
+
 - 
 - Lucide React icons
 - Framer Motion
